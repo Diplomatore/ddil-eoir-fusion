@@ -1,7 +1,7 @@
-weights: <DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/baselines/agirliklar/yolov5l.pt
+weights: <DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/rakip/agirliklar/yolov5l.pt
 cfg: /content/calisma/20261206-220242_cft_onucus_s1/cft_m3fd_transformerx3.yaml
 data: /content/gorunum/cft/sahne/cft.yaml
-hyp: <DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/baselines/cft/data/hyp.scratch.yaml
+hyp: <DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/rakip/cft/data/hyp.scratch.yaml
 epochs: 6
 batch_size: 16
 img_size:

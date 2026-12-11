@@ -1,7 +1,7 @@
 task: detect
 mode: train
-model: <WS>\baselines\yolov11rgbt\ultralytics\cfg\models\v8-RGBT\yolov8n-RGBT-midfusion.yaml
-data: <WS>\cache\gorunum\rgbt\smoke\dual.yaml
+model: <WS>\rakip\yolov11rgbt\ultralytics\cfg\models\v8-RGBT\yolov8n-RGBT-midfusion.yaml
+data: <WS>\cache\gorunum\rgbt\duman\dual.yaml
 epochs: 2
 time: null
 patience: 100

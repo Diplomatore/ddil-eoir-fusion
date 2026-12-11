@@ -91,7 +91,7 @@ Limitations: one codec setting, n = 3 seeds, synthetic packet loss, M3FD segment
 | `baselines/`, `data/` | competitor setup and patches; data manifest, splits, leakage reports (no images) |
 | `logbook/`, `notes/` | experiment log and notes (Turkish) |
 
-Folder and document names are in English. Most working documents and the Python file names are in Turkish. Record files (run stamps, queues, result JSON) keep the original Turkish paths; `PATH_MAP.json` maps them to the current names.
+Folder and document names are in English. Most working documents and the Python file names are in Turkish. Record files (run stamps, queues, result JSON) keep the original Turkish paths; `PATH_MAP.json` maps them to the current names. `PROVENANCE.json` lists, for every file, its original SHA-256 in the experiment workspace and its SHA-256 here; run records are byte-identical or differ only by path placeholders. Check with `python tools/verify_provenance.py`.
 
 ## Reproduction
 1. Environment: `env/SETUP.md` (Python 3.11, torch 2.5.1+cu121).

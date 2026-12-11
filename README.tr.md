@@ -92,7 +92,7 @@ Sınırlılıklar: tek kodek ayarı, n = 3 seed, sentetik paket kaybı, M3FD seg
 | `baselines/`, `data/` | rakip kurulumu ve yamalar; veri manifesti, bölmeler, sızıntı raporları (görüntü yok) |
 | `logbook/`, `notes/` | deney günlüğü ve notlar |
 
-Klasör ve belge adları İngilizcedir. Çalışma belgelerinin çoğu ve Python dosya adları Türkçedir. Kayıt dosyaları (koşum damgaları, kuyruklar, sonuç JSON) özgün Türkçe yolları korur; `PATH_MAP.json` bunları güncel adlarla eşler.
+Klasör ve belge adları İngilizcedir. Çalışma belgelerinin çoğu ve Python dosya adları Türkçedir. Kayıt dosyaları (koşum damgaları, kuyruklar, sonuç JSON) özgün Türkçe yolları korur; `PATH_MAP.json` bunları güncel adlarla eşler. `PROVENANCE.json` her dosyanın deney çalışma alanındaki özgün SHA-256 değerini ve buradaki değerini listeler; koşum kayıtları bayt bayt aynıdır ya da yalnız yol yer tutucularıyla ayrışır. Denetim: `python tools/verify_provenance.py`.
 
 ## Yeniden üretim
 1. Ortam: `env/SETUP.md` (Python 3.11, torch 2.5.1+cu121).
