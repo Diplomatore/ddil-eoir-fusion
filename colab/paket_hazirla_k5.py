@@ -4,11 +4,11 @@
 PAKET.json'a DOKUNMAZ — Drive'a yalnız k5-paket.zip ve k5_ood.ipynb kopyalanır; açma işini defter yapar, koşan kuyruk varsa açmaz).
 
 İçerik = k4c-paket.zip (colab/ ve PAKET.json hariç) + K5 ÜSTÜNE YAZIMLARI:
-  scripts/rakip_degerlendir.py   ← scripts/k5/_hazir/rakip_degerlendir.py (K5 OOD FPPI kuralı; M3FD'de bayt-aynı, test_fppi_ood GEÇTİ)
-  scripts/bozulma.py, BOZULMA.md ← yerel güncel (bozulma-v1 + ek-dolgu-v2; 9 ana senaryo k4b ile aynı)
+  scripts/rakip_degerlendir.py   ← scripts/k5/_ready/rakip_degerlendir.py (K5 OOD FPPI kuralı; M3FD'de bayt-aynı, test_fppi_ood GEÇTİ)
+  scripts/bozulma.py, DEGRADATION.md ← yerel güncel (bozulma-v1 + ek-dolgu-v2; 9 ana senaryo k4b ile aynı)
   scripts/k5/                    k5_degerlendir.py, k5_modeller.py, k5_kilit.py, ood_ac.py
-  sonuclar/k5-finalistler.{md,json}  (kilit belirteci bunların sha256'sını taşır)
-  kuyruk/k5-ood.{jsonl,beklenti.json}
+  results/k5-finalistler.{md,json}  (kilit belirteci bunların sha256'sını taşır)
+  queues/k5-ood.{jsonl,beklenti.json}
   data/splits/                   yerel güncel (segment-ayrık + test komşu listeleri dahil)
   data/m3fd_duman/val/           32 kare (aşama-1 dumanı; 56 MB) — test verisi DEĞİL
   orkestra/                      SK güncel kopyası
@@ -48,16 +48,16 @@ def icerik():
         for ad in z.namelist():
             if ad != "PAKET.json" and not ad.startswith("colab/"):
                 D[ad] = z.read(ad)
-    ust = {"scripts/rakip_degerlendir.py": WS / "scripts" / "k5" / "_hazir" / "rakip_degerlendir.py",
-           "scripts/bozulma.py": WS / "scripts" / "bozulma.py", "scripts/BOZULMA.md": WS / "scripts" / "BOZULMA.md",
-           "sonuclar/k5-finalistler.md": WS / "sonuclar" / "k5-finalistler.md",
-           "sonuclar/k5-finalistler.json": WS / "sonuclar" / "k5-finalistler.json",
-           "kuyruk/k5-l4.jsonl": WS / "kuyruk" / "k5-l4.jsonl", "kuyruk/k5-l4.beklenti.json": WS / "kuyruk" / "k5-l4.beklenti.json"}
-    for ad in ("h09_kapi_mudahale.py", "h09b_ayristirma.py", "h11_dolgu.py", "h13_kahin_dolgu.py", "hata_kirilim.py"):   # H13 kâhin (L4)
-        ust[f"scripts/analiz/{ad}"] = WS / "scripts" / "analiz" / ad
-    for p in sorted((WS / "varyantlar" / "h11_dolgu").glob("*")):
+    ust = {"scripts/rakip_degerlendir.py": WS / "scripts" / "k5" / "_ready" / "rakip_degerlendir.py",
+           "scripts/bozulma.py": WS / "scripts" / "bozulma.py", "scripts/DEGRADATION.md": WS / "scripts" / "DEGRADATION.md",
+           "results/k5-finalistler.md": WS / "results" / "k5-finalistler.md",
+           "results/k5-finalistler.json": WS / "results" / "k5-finalistler.json",
+           "queues/k5-l4.jsonl": WS / "queues" / "k5-l4.jsonl", "queues/k5-l4.beklenti.json": WS / "queues" / "k5-l4.beklenti.json"}
+    for ad in ("h09_gate_intervention.py", "h09b_decomposition.py", "h11_padding.py", "h13_kahin_dolgu.py", "hata_kirilim.py"):   # H13 kâhin (L4)
+        ust[f"scripts/analysis/{ad}"] = WS / "scripts" / "analysis" / ad
+    for p in sorted((WS / "variants" / "h11_padding").glob("*")):
         if p.is_file() and p.suffix in (".py", ".json", ".md"):
-            ust[f"varyantlar/h11_dolgu/{p.name}"] = p
+            ust[f"variants/h11_padding/{p.name}"] = p
     for ad in ("k5_degerlendir.py", "k5_modeller.py", "k5_kilit.py", "ood_ac.py"):
         ust[f"scripts/k5/{ad}"] = WS / "scripts" / "k5" / ad
     for ad in ORKESTRA:

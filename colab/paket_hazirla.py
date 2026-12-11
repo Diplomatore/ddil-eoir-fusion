@@ -4,30 +4,30 @@
 paket_hazirla.py — Colab (hedef D, L4) için Drive'a konacak kod paketini üretir: WS/colab/k4c-paket.zip
 ve onu (defterler + OKU-BENI ile) Drive for desktop klasörüne kopyalar:
   2026-12-09 (K4c): çıktı YENİ ADLA (k4c-paket.zip); k4b-paket.zip (sürüm 545b129aeffd; k4_h02b/k4_h07/k4_h06 ona bağlı) ARTIK
-  YAZILMAZ. k4c = k4b + YALNIZ EKLEME (k4-h05b kuyruğu + beklenti, h05_dilim_dropout/beklenti_uret_h05b.py, defter k4_h05b).
-  H11 yaması alan scripts/bozulma.py, rakip_degerlendir.py, BOZULMA.md Colab paketinde k4b SÜRÜMÜNE PİNLİ (PIN_K4B: baytlar
+  YAZILMAZ. k4c = k4b + YALNIZ EKLEME (k4-h05b kuyruğu + beklenti, h05_slice_dropout/beklenti_uret_h05b.py, defter k4_h05b).
+  H11 yaması alan scripts/bozulma.py, rakip_degerlendir.py, DEGRADATION.md Colab paketinde k4b SÜRÜMÜNE PİNLİ (PIN_K4B: baytlar
   k4b-paket.zip'ten colab/pin_k4b/'ye çıkarılır, sha256 k4b PAKET.json ile doğrulanır) → H05 s1/s2, s0 ve H01 ile aynı
   değerlendirme koduyla ölçülür; Colab'da açılan k4c, koşan/devam eden k4b defterlerinin dosyalarını DEĞİŞTİRMEZ (main'de denetlenir).
   2026-12-08 (K4b): çıktı YENİ ADLA (k4b-paket.zip). k3-paket.zip (sürüm eef690140d51; k4_h05 onu kullanır) bu betikle
   ARTIK YAZILMAZ. Sürüm = colab/ HARİÇ içerik özeti (defterler BEKLENEN_PAKET olarak sürümü gömdüğü için; tam özet
   'surum_tam'). 'kapsar' = bu paketin bayt-aynı davranışla içerdiği eski sürümler (KAPSAR; defter koruması onları kabul eder).
-  Eklenenler: k4-h02b, k4-h06 (+ uret_k4_h06_beklenti.py; beklenti seçmeli), k4-h07 kuyrukları; varyantlar h06_dilim_kapi,
-  h07_baskinlik_rgbcoco (+ agirlik/yolov8n.pt, sha256 doğrulanır); defterler k4_h02b/k4_h06/k4_h07 (+ korumalı k4_h05).
-  k4-h09 (yerel GTX) ve h09_kapi_mudahale pakete GİRMEZ.
+  Eklenenler: k4-h02b, k4-h06 (+ uret_k4_h06_beklenti.py; beklenti seçmeli), k4-h07 kuyrukları; varyantlar h06_slice_gate,
+  h07_dominance_rgbcoco (+ agirlik/yolov8n.pt, sha256 doğrulanır); defterler k4_h02b/k4_h06/k4_h07 (+ korumalı k4_h05).
+  k4-h09 (yerel GTX) ve h09_gate_intervention pakete GİRMEZ.
   <DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\  (Colab: <DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon)
 
 İçerik (zip kökü = Drive'daki çalışma kökü KOK):
   scripts/          rakip_kos.py, rakip_degerlendir.py, bozulma.py, m3fd_gorunum.py, _egit_cft.py, _egit_rgbt.py,
-                    beklenti_ozel.py, veri_hazirla.py (K2), BOZULMA.md
-  rakip/            cft/ (@fb591c9) ve yolov11rgbt/ (@9cc2e20) — .git HARİÇ, baytlar aynen; agirliklar/yolov5l.pt
-                    (CFT README ön-eğitim ağırlığı, sha256 doğrulanır); KURULUM.md, YAMALAR.md
-  kuyruk/           k3-yolo.jsonl/.beklenti.json, k3-cft.jsonl/.beklenti.json, k4-h01.jsonl/.beklenti.json,
+                    beklenti_ozel.py, veri_hazirla.py (K2), DEGRADATION.md
+  baselines/            cft/ (@fb591c9) ve yolov11rgbt/ (@9cc2e20) — .git HARİÇ, baytlar aynen; agirliklar/yolov5l.pt
+                    (CFT README ön-eğitim ağırlığı, sha256 doğrulanır); SETUP.md, PATCHES.md
+  queues/           k3-yolo.jsonl/.beklenti.json, k3-cft.jsonl/.beklenti.json, k4-h01.jsonl/.beklenti.json,
                     k4-h02.jsonl/.beklenti.json, k4-h05.jsonl/.beklenti.json (ön-kayıt); k4-h04.jsonl + uret_k4_h04_beklenti.py (beklenti.json CFT taban
                     bitince şef tarafından üretilir → varsa pakete girer, yoksa defter k4_h04 hücre 1'de DURUR)
-  varyantlar/       K4 varyant kodu: h01_modalite_dropout/ (egit.py, birim_test.py, README.md), h02_uzamsal_kapi/
-                    (moduller.py, egit.py, degerlendir.py, testler, README.md), h04_cft_ince_ayar/ (egit.py, varyant_kos.py,
-                    on_kapi.py, testler, README.md), h05_dilim_dropout/ (egit.py, beklenti_uret.py, testler, README.md);
-                    duman/ çıktıları HARİÇ
+  variants/       K4 varyant kodu: h01_modality_dropout/ (egit.py, birim_test.py, README.md), h02_spatial_gate/
+                    (moduller.py, egit.py, degerlendir.py, testler, README.md), h04_cft_finetune/ (egit.py, varyant_kos.py,
+                    on_kapi.py, testler, README.md), h05_slice_dropout/ (egit.py, beklenti_uret.py, testler, README.md);
+                    smoke/ çıktıları HARİÇ
   orkestra/         SK kopyası: kosum.py, kuyruk.py, beklenti_kontrol.py, leaderboard.py, replikasyon_kapisi.py
                     (dashboard_guncelle.py BİLEREK yok)
   data/splits/      bölme listeleri (küçük; veri_hazirla.py bunları OKUR, yeniden üretmez) + data_manifest.{json,md}
@@ -61,21 +61,21 @@ SK = WS / "tools"
 CIKTI = WS / "colab" / "k4c-paket.zip"   # k3-paket.zip (k4_h05 → eef690140d51) ve k4b-paket.zip (→ 545b129aeffd) dokunulmaz
 KAPSAR = ["eef690140d51", "545b129aeffd"]   # k3: mevcut kollar bayt-aynı (h06 geriye_uyum_testi); k4b: k4c = k4b + yalnız ekleme (main denetler)
 K4B_ZIP, K4B_SURUM = WS / "colab" / "k4b-paket.zip", "545b129aeffd"
-PIN_K4B = ["scripts/bozulma.py", "scripts/rakip_degerlendir.py", "scripts/BOZULMA.md"]   # H11 yaması Colab'a GİRMEZ (k4b baytları)
+PIN_K4B = ["scripts/bozulma.py", "scripts/rakip_degerlendir.py", "scripts/DEGRADATION.md"]   # H11 yaması Colab'a GİRMEZ (k4b baytları)
 PIN_DIR = WS / "colab" / "pin_k4b"
 DRIVE_VARSAYILAN = Path("<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon")
 ORKESTRA = ["kosum.py", "kuyruk.py", "beklenti_kontrol.py", "leaderboard.py", "replikasyon_kapisi.py"]
 SCRIPTS = ["rakip_kos.py", "rakip_degerlendir.py", "bozulma.py", "m3fd_gorunum.py", "_egit_cft.py", "_egit_rgbt.py",
-           "beklenti_ozel.py", "veri_hazirla.py", "BOZULMA.md"]
+           "beklenti_ozel.py", "veri_hazirla.py", "DEGRADATION.md"]
 HARIC_PARCA = {"__pycache__", ".git", ".venv"}
 HARIC_UZANTI = {".pyc", ".pth", ".pt", ".ckpt", ".npz", ".tmp", ".cache"}
 YOLOV5L_SHA = "3edc11d910d99b744b01138c2f05c58e81f91d9a307d5ee1409e01ac6857ddbf"
 YOLOV8N_SHA = "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"   # H07 (coco_agirlik.SHA256)
 DEFTERLER = ["k3_baseline.ipynb", "k3_cft.ipynb", "k4_h01.ipynb", "k4_h02.ipynb", "k4_h04.ipynb", "k4_h05.ipynb",
              "k4_h02b.ipynb", "k4_h06.ipynb", "k4_h07.ipynb", "k4_h05b.ipynb", "OKU-BENI.md"]
-VARYANTLAR = {"h01_modalite_dropout": {"duman"}, "h02_uzamsal_kapi": {"duman"},
-              "h04_cft_ince_ayar": {"duman"}, "h05_dilim_dropout": {"duman"},
-              "h06_dilim_kapi": {"duman"}, "h07_baskinlik_rgbcoco": {"duman", "agirlik"}}   # varyant klasörü → pakete GİRMEYEN alt klasörler (yerel duman çıktıları)
+VARYANTLAR = {"h01_modality_dropout": {"duman"}, "h02_spatial_gate": {"duman"},
+              "h04_cft_finetune": {"duman"}, "h05_slice_dropout": {"duman"},
+              "h06_slice_gate": {"duman"}, "h07_dominance_rgbcoco": {"duman", "agirlik"}}   # varyant klasörü → pakete GİRMEYEN alt klasörler (yerel duman çıktıları)
 SECMELI_BEKLENTI = {"k4-h04", "k4-h06"}   # beklenti.json'u sonradan (taban sonuçlarından) üretilen kuyruklar: varsa girer, yoksa atlanır
 
 
@@ -114,32 +114,32 @@ def topla(defterler=True):
 
     for ad in SCRIPTS:
         girdiler.append((pin.get(f"scripts/{ad}", WS / "scripts" / ad), f"scripts/{ad}"))
-    agac(WS / "rakip" / "cft", "rakip/cft")
-    agac(WS / "rakip" / "yolov11rgbt", "rakip/yolov11rgbt")
-    w = WS / "rakip" / "agirliklar" / "yolov5l.pt"
+    agac(WS / "baselines" / "cft", "baselines/cft")
+    agac(WS / "baselines" / "yolov11rgbt", "baselines/yolov11rgbt")
+    w = WS / "baselines" / "agirliklar" / "yolov5l.pt"
     if w.exists():
         assert hashlib.sha256(w.read_bytes()).hexdigest() == YOLOV5L_SHA, "yolov5l.pt sha256 uyuşmuyor"
-        girdiler.append((w, "rakip/agirliklar/yolov5l.pt"))
-    for ad in ("KURULUM.md", "YAMALAR.md"):
-        girdiler.append((WS / "rakip" / ad, f"rakip/{ad}"))
+        girdiler.append((w, "baselines/agirliklar/yolov5l.pt"))
+    for ad in ("SETUP.md", "PATCHES.md"):
+        girdiler.append((WS / "baselines" / ad, f"baselines/{ad}"))
     for ad in ("k3-yolo", "k3-yolo-v2", "k3-teshis-v1", "k3-yolo-v3", "k3-cft", "k3-cft-v2", "k4-h01", "k4-h02", "k4-h04", "k4-h05",
                "k4-h02b", "k4-h06", "k4-h07", "k4-h05b"):
-        girdiler.append((WS / "kuyruk" / f"{ad}.jsonl", f"kuyruk/{ad}.jsonl"))
-        if ad not in SECMELI_BEKLENTI or (WS / "kuyruk" / f"{ad}.beklenti.json").exists():
-            girdiler.append((WS / "kuyruk" / f"{ad}.beklenti.json", f"kuyruk/{ad}.beklenti.json"))
-    girdiler.append((WS / "kuyruk" / "uret_k4_h04_beklenti.py", "kuyruk/uret_k4_h04_beklenti.py"))
-    girdiler.append((WS / "kuyruk" / "uret_k4_h06_beklenti.py", "kuyruk/uret_k4_h06_beklenti.py"))
+        girdiler.append((WS / "queues" / f"{ad}.jsonl", f"queues/{ad}.jsonl"))
+        if ad not in SECMELI_BEKLENTI or (WS / "queues" / f"{ad}.beklenti.json").exists():
+            girdiler.append((WS / "queues" / f"{ad}.beklenti.json", f"queues/{ad}.beklenti.json"))
+    girdiler.append((WS / "queues" / "uret_k4_h04_beklenti.py", "queues/uret_k4_h04_beklenti.py"))
+    girdiler.append((WS / "queues" / "uret_k4_h06_beklenti.py", "queues/uret_k4_h06_beklenti.py"))
     for ad in ORKESTRA:
         girdiler.append((SK / ad, f"orkestra/{ad}"))
     for ad, haric in VARYANTLAR.items():
-        kok = WS / "varyantlar" / ad
+        kok = WS / "variants" / ad
         for p in sorted(kok.rglob("*")):
             rel = p.relative_to(kok)
             if p.is_file() and not (haric & set(rel.parts[:1])) and not (HARIC_PARCA & set(rel.parts))                     and p.suffix not in HARIC_UZANTI:
-                girdiler.append((p, f"varyantlar/{ad}/{rel.as_posix()}"))
-    w8 = WS / "varyantlar" / "h07_baskinlik_rgbcoco" / "agirlik" / "yolov8n.pt"
+                girdiler.append((p, f"variants/{ad}/{rel.as_posix()}"))
+    w8 = WS / "variants" / "h07_dominance_rgbcoco" / "agirlik" / "yolov8n.pt"
     assert hashlib.sha256(w8.read_bytes()).hexdigest() == YOLOV8N_SHA, "yolov8n.pt sha256 uyuşmuyor (H07 pin)"
-    girdiler.append((w8, "varyantlar/h07_baskinlik_rgbcoco/agirlik/yolov8n.pt"))
+    girdiler.append((w8, "variants/h07_dominance_rgbcoco/agirlik/yolov8n.pt"))
     agac(WS / "data" / "splits", "data/splits")
     for ad in ("data_manifest.json", "data_manifest.md"):
         if (WS / "data" / ad).exists():
@@ -204,8 +204,8 @@ def main():
             "konu": "DDIL EO/IR güvenilirlik füzyonu",
             "kuyruklar": ["k3-cft-v2", "k4-h01", "k4-h02", "k4-h04", "k4-h05", "k4-h02b", "k4-h06", "k4-h07", "k4-h05b"],
             "pin_k4b": {ad: dosyalar[ad] for ad in PIN_K4B},
-            "k4_h06_beklenti": (WS / "kuyruk" / "k4-h06.beklenti.json").exists(),
-            "k4_h04_beklenti": (WS / "kuyruk" / "k4-h04.beklenti.json").exists(),
+            "k4_h06_beklenti": (WS / "queues" / "k4-h06.beklenti.json").exists(),
+            "k4_h04_beklenti": (WS / "queues" / "k4-h04.beklenti.json").exists(),
             "rakip": {"cft": "DocF/multispectral-object-detection@fb591c9b163177c0e950db08e213e24ddc912d41",
                       "yolov11rgbt": "wandahangFY/YOLOv11-RGBT@9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7"},
             "dosyalar": dosyalar}

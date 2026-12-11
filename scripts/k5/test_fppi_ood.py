@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """K5 OOD FPPI düzeltmesi — birim test + M3FD val bayt-aynılık (CPU, test kümesine/OOD'ye DOKUNMAZ).
 
-Karşılaştırılan: ESKİ = scripts/rakip_degerlendir.py (k4 sürümü, sha 43ef2153…) · YENİ = --yeni (vars. scripts/k5/_hazir/rakip_degerlendir.py;
+Karşılaştırılan: ESKİ = scripts/rakip_degerlendir.py (k4 sürümü, sha 43ef2153…) · YENİ = --yeni (vars. scripts/k5/_ready/rakip_degerlendir.py;
 uygula.py kurduktan sonra scripts/rakip_degerlendir.py).
 
 Bölümler:
@@ -12,7 +12,7 @@ Bölümler:
             (hem eski çağrı hem kategoriler=0..5 + boş yoksay) — YENİ main'in M3FD'de seçtiği yol ile aynı sonuç
   uctan     (isteğe bağlı, --uctan) ESKİ ve YENİ betik M3FD duman val (32 kare) × 9 + 4 ek senaryo, CPU, aynı ağırlık:
             eval_ozet.json (zaman alanları hariç) ve preds_*.json.gz içerikleri bayt-aynı
-Kullanım: env/.venv/Scripts/python.exe scripts/k5/test_fppi_ood.py [--uctan] [--cikti sonuclar/analiz/k5_fppi_test.json]
+Kullanım: env/.venv/Scripts/python.exe scripts/k5/test_fppi_ood.py [--uctan] [--cikti results/analysis/k5_fppi_test.json]
 """
 import argparse
 import gzip
@@ -198,7 +198,7 @@ def uctan(yeni_yol):
     cikti = {}
     for ad, betik in (("eski", WS / "scripts" / "rakip_degerlendir.py"), ("yeni", Path(yeni_yol))):
         t0 = time.time()
-        r = subprocess.run([str(py), str(betik), "--rakip", "yolov8_dual", "--repo", str(WS / "rakip" / "yolov11rgbt"),
+        r = subprocess.run([str(py), str(betik), "--rakip", "yolov8_dual", "--repo", str(WS / "baselines" / "yolov11rgbt"),
                             "--agirlik", str(agirlik), "--bolum-dir", str(bolum), "--senaryolar", "hepsi", "--ek-senaryolar", "hepsi",
                             "--cihaz", "cpu", "--gecikme-n", "5", "--cikti", str(tmp / ad)], env=env, capture_output=True,
                            text=True, encoding="utf-8", errors="replace")
@@ -221,10 +221,10 @@ def uctan(yeni_yol):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--yeni", default=str(WS / "scripts" / "k5" / "_hazir" / "rakip_degerlendir.py"))
+    ap.add_argument("--yeni", default=str(WS / "scripts" / "k5" / "_ready" / "rakip_degerlendir.py"))
     ap.add_argument("--eski", default=str(WS / "scripts" / "rakip_degerlendir.py"))
     ap.add_argument("--uctan", action="store_true")
-    ap.add_argument("--cikti", default=str(WS / "sonuclar" / "analiz" / "k5_fppi_test.json"))
+    ap.add_argument("--cikti", default=str(WS / "results" / "analysis" / "k5_fppi_test.json"))
     a = ap.parse_args()
     try:
         sys.stdout.reconfigure(encoding="utf-8")

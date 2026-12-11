@@ -38,8 +38,8 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-    tr = [Path(x).stem for x in VH.liste_oku(SP / "kaynak" / "eme_zxsplit_train.txt")]
-    te = [Path(x).stem for x in VH.liste_oku(SP / "kaynak" / "eme_zxsplit_test.txt")]
+    tr = [Path(x).stem for x in VH.liste_oku(SP / "source" / "eme_zxsplit_train.txt")]
+    te = [Path(x).stem for x in VH.liste_oku(SP / "source" / "eme_zxsplit_test.txt")]
     seg = VH.eme_segmentleri(tr, te)
     test = VH.liste_oku(SP / "m3fd_sahne_test.txt")
     trn = VH.liste_oku(SP / "m3fd_sahne_train.txt")
@@ -53,7 +53,7 @@ def main():
     dondur(SP / "m3fd_sahne_test_segayrik_train.txt", "\n".join(a_tr) + "\n")
     dondur(SP / "m3fd_sahne_test_segayrik_trainval.txt", "\n".join(a_tv) + "\n")
     print(f"segment-ayrık: train'e göre {len(a_tr)} · train∪val'e göre {len(a_tv)}")
-    # komşu (H14 T) — val kuralı (scripts/analiz/h14_asama0.komsu_esleme_kur) test'e aynen
+    # komşu (H14 T) — val kuralı (scripts/analysis/h14_asama0.komsu_esleme_kur) test'e aynen
     gruplar = {}
     for i in sorted(test, key=int):
         gruplar.setdefault(seg[i], []).append(i)
@@ -79,7 +79,7 @@ def main():
                           "H14 kartı) birebir: aynı EME video segmentinde M3FD kimliği bir önceki TEST karesi; segmentin ilk karesinde bir "
                           "sonraki. Yalnız kimlik + segment numarası (EME zxSplit, veri_hazirla.eme_segmentleri) + görüntü boyutu; etiket ve "
                           "model çıktısı kullanılmadı. Test kilidi açılmadan ÖNCE donduruldu."),
-            "kart": "hipotezler/H14.md", "bolum": "m3fd/sahne/test", "kural": "onceki_kimlik_ayni_segment; ilk_karede_sonraki",
+            "kart": "hypotheses/H14.md", "bolum": "m3fd/sahne/test", "kural": "onceki_kimlik_ayni_segment; ilk_karede_sonraki",
             "olusturma": datetime.now().isoformat(timespec="seconds"), "n": len(esleme),
             "komsu": {str(int(i)): int(j) for i, j in sorted(esleme.items(), key=lambda x: int(x[0]))},
             "segment": {str(int(i)): s for i, s in sorted(segment.items(), key=lambda x: int(x[0]))}, "denetim": D}

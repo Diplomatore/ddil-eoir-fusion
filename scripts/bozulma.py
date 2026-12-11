@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """DDIL / sensör bozulması protokolü — TEK kaynak (CFT, YOLOv8 ve K4 varyantları AYNI fonksiyonu çağırır).
 
-Bozulma YALNIZ DEĞERLENDİRMEDE uygulanır (eğitim temiz). Gerekçe ve şiddet seçimi: scripts/BOZULMA.md.
+Bozulma YALNIZ DEĞERLENDİRMEDE uygulanır (eğitim temiz). Gerekçe ve şiddet seçimi: scripts/DEGRADATION.md.
 
 Uygulama noktası: görüntü modelin GİRİŞ ÖLÇEĞİNE (uzun kenar = imgsz) yeniden boyutlandırıldıktan SONRA,
 letterbox dolgusundan ÖNCE. Böylece piksel-ölçekli parametreler (σ, şerit yüksekliği) Michaelis vd. (2019)
@@ -74,14 +74,14 @@ PARAM = {
 # Paket kaybında DOLGU DUYARLILIĞI. SENARYOLAR'a EKLENMEZ: mPC / DDIL / paket ort. tanımları, SENARYO_KODU, PARAM, SURUM
 # ve ozet_metrikleri DEĞİŞMEZ. Ek senaryo, ANA senaryonun RNG'sini (_rng(seed, ana, id)) ve aynı çekiliş sırasını
 # (modalite → şerit seçimi) kullanır → düşen modalite, kayıp şerit kümesi ve şerit dışındaki pikseller sıfır-dolgulu ana
-# senaryoyla BAYT-AYNI; yalnız kayıp şeridin dolgusu değişir. Kart: hipotezler/H11.md.
+# senaryoyla BAYT-AYNI; yalnız kayıp şeridin dolgusu değişir. Kart: hypotheses/H11.md.
 #   gri   : kayıp şeridin bütün pikselleri 128 (RGB'de üç kanal, IR'de tek kanal)
 #   satir : kayıp şeridin her satırı, şeridin hemen üstündeki son sağlam satırın kopyası (şeritler yukarıdan aşağı
 #           işlenir → art arda kayıp şeritlerde aynı satır yayılır); en üstteki kayıp şerit(ler)de altındaki ilk sağlam satır
-#   zaman : (H14, 2026-12-09; kart hipotezler/H14.md 'Yeni değerlendirme senaryosu', kullanıcı onaylı) kayıp şeridin pikselleri,
+#   zaman : (H14, 2026-12-09; kart hypotheses/H14.md 'Yeni değerlendirme senaryosu', kullanıcı onaylı) kayıp şeridin pikselleri,
 #           AYNI modalitede komşu karenin (aynı EME video segmentinde M3FD kimliği bir önceki val karesi; segmentin ilk
 #           karesinde bir sonraki — data/splits/m3fd_sahne_val_komsu.json, DONDURULMUŞ) model ölçeğindeki konumdaş pikselleri.
-#           Komşu temiz alınır (basitleştirme, kartta beyanlı). v1'in 4 senaryosu bayt-aynı kalır (scripts/analiz/h14_asama0.py bayt).
+#           Komşu temiz alınır (basitleştirme, kartta beyanlı). v1'in 4 senaryosu bayt-aynı kalır (scripts/analysis/h14_asama0.py bayt).
 EK_SURUM = "bozulma-ek-dolgu-v2 (2026-12-09; v1 gri/satir bayt-aynı + H14 zaman)"
 EK_SENARYOLAR = {
     "paket_kaybi_p30_gri": ("paket_kaybi_p30", "gri"),

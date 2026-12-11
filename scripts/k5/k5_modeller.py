@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""K5 FİNALİST KAYDI (makine okur) — sonuclar/k5-finalistler.md ile birebir; test kilidi açılmadan ÖNCE donduruldu (2026-12-09).
+"""K5 FİNALİST KAYDI (makine okur) — results/k5-finalistler.md ile birebir; test kilidi açılmadan ÖNCE donduruldu (2026-12-09).
 Listede olmayan model teste GİREMEZ (k5_degerlendir.py anahtarı burada arar). Sonradan EKLEME YOK; değişiklik = yeni sürüm +
 gerekçe (k5-finalistler.md 'Değişiklik günlüğü') ve kilit belirteci yeniden üretilir (finalist sha256 değişir).
 
 Anahtar = <model>_s<seed>. agirlik = WS'ye göreli yol (Colab'da KOK'a göreli, aynı ağaç). run None → 'bul' kuralıyla çözülür
 (H05 s1/s2: k4-h05b Colab'da koşuyor; kimlik kuralı önceden: varyant + seed + kuyruk ailesi + rc=0, tek eşleşme şart).
 """
-H02_MODUL = "varyantlar.h02_uzamsal_kapi.moduller"
+H02_MODUL = "variants.h02_spatial_gate.moduller"
 SURUM = "k5-finalist-v1b (2026-12-09 ~14:30: OOD katman B kapsam dışı; model × seed listesi aynı)"
 
 
@@ -68,7 +68,7 @@ KAHIN = {"modeller": ["h01", "dual"], "kollar": ["noop", "K0"], "seedler": [0, 1
 KODEK = {"modeller": ["dual", "h01", "rgb", "ir", "kolA", "kolB"], "seedler": [0, 1, 2],   # H15 birincil (H01|dual, GF) + ikincil (Kol A|B); CFT taban testte YOK (süre; val satırı tanı)
          "ek": ["h05_s0"], "kahin": {"kollar": ["K0"], "seedler": [0, 1, 2]},
          "senaryolar": ["kodek_temiz", "kodek_p30_U", "kodek_p50_U", "kodek_p30_Z", "kodek_p50_Z", "kodek_p30_sifir", "kodek_p50_sifir"]}
-DAMSDET = {"run": None, "rakip": "damsdet", "agirlik": "rakip/agirliklar/damsdet/m3fd_best_model.pdparams",
+DAMSDET = {"run": None, "rakip": "damsdet", "agirlik": "baselines/agirliklar/damsdet/m3fd_best_model.pdparams",
            "agirlik_sha256": "e1a37c649d69437d3a35c545db395fdd02e18b94a8e40f0ebc70237b2a7624d3"}
 OOD_VERI = ["llvip", "flir"]
 

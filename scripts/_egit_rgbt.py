@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""YOLOv11-RGBT (wandahangFY @ 9cc2e208) eğitim SARMALAYICISI — rakip/yolov11rgbt/ içindeki hiçbir dosya değişmez.
+"""YOLOv11-RGBT (wandahangFY @ 9cc2e208) eğitim SARMALAYICISI — baselines/yolov11rgbt/ içindeki hiçbir dosya değişmez.
 
 Repo kendi Ultralytics çatalını (8.3.75, RGBT değişiklikli) içerir. Ortamdaki pip `ultralytics` (8.3.40) ile ÇAKIŞMASIN
 diye çatal `sys.path[0]`'a konur ve içe aktarılan modülün yolu DOĞRULANIR (pip sürümü gelirse koşum durur).
 Ayarlar repo'nun `train_RGBT.py` örneğiyle ve YOLOv11-RGBT makalesinin (Wan vd. 2025) protokolüyle aynıdır:
 SGD, imgsz 640, batch 16, 300 epoch, close_mosaic 10 (örnek betik; --close-mosaic ile değişir — Wan'ın yayımlanan M3FD
 checkpoint'lerinde 0), ön-eğitimsiz (yaml'dan sıfırdan), diğer hiperparametreler varsayılan.
-DİKKAT (rakip/TESHIS-kalib-2026-12-06.md): cache='ram' bu çatalda mozaik eş tamponunu dondurur; varsayılan cache=False.
+DİKKAT (baselines/DIAGNOSIS-calib-2026-12-06.md): cache='ram' bu çatalda mozaik eş tamponunu dondurur; varsayılan cache=False.
 
 Kollar:
   dual : yolov8n-RGBT-midfusion.yaml, use_simotm=RGBT, channels=4 (RGB 3 + IR 1), visible/ → infrared/ eşleme
@@ -21,7 +21,7 @@ import time
 
 import numpy as np
 
-# Y6 (rakip/YAMALAR.md): numpy ≥2.4'te `np.trapz` kaldırıldı (2.0'dan beri `np.trapezoid` takma adıydı); çatalın
+# Y6 (baselines/PATCHES.md): numpy ≥2.4'te `np.trapz` kaldırıldı (2.0'dan beri `np.trapezoid` takma adıydı); çatalın
 # utils/metrics.py compute_ap'i onu çağırır → aynı fonksiyona takma ad (sayısal sonuç birebir aynı).
 if not hasattr(np, "trapz"):
     np.trapz = np.trapezoid
@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--cache", default="False")
     ap.add_argument("--close-mosaic", type=int, default=10,
                     help="vars. 10 (train_RGBT.py örneği). Wan vd. 2025'in yayımlanan M3FD checkpoint'lerinde train_args "
-                         "close_mosaic=0 (rakip/TESHIS-kalib-2026-12-06.md H-a)")
+                         "close_mosaic=0 (baselines/DIAGNOSIS-calib-2026-12-06.md H-a)")
     ap.add_argument("--device", default="0")
     ap.add_argument("--project", required=True)
     ap.add_argument("--name", default="egitim")
@@ -66,7 +66,7 @@ def main():
     if cache in ("ram", True):
         # TESHIS-kalib-2026-12-06: çatal (8.3.75 tabanı) upstream 8.3.129 düzeltmesini (PR #20474) içermiyor →
         # cache='ram' ile Mosaic eşleri eğitim boyunca SABİT ~128 görüntülük tampondan seçilir (kalibrasyon −7 mAP50).
-        print("[_egit_rgbt] UYARI: cache=ram çatalda mozaik tamponunu dondurur (rakip/TESHIS-kalib-2026-12-06.md); "
+        print("[_egit_rgbt] UYARI: cache=ram çatalda mozaik tamponunu dondurur (baselines/DIAGNOSIS-calib-2026-12-06.md); "
               "yalnız teşhis A/B kolunda bilerek kullanılmalı", flush=True)
     print(f"[_egit_rgbt] ultralytics={ultralytics.__version__} ({ultralytics.__file__}) torch={torch.__version__} "
           f"kol={a.kol} model={yaml_rel} use_simotm={simotm} channels={kanal} amp={a.amp} cache={cache} "

@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 WS = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(WS / "scripts" / "analiz"))
+sys.path.insert(0, str(WS / "scripts" / "analysis"))
 sys.path.insert(0, str(WS / "scripts" / "k5"))
 import hata_kirilim as hk  # noqa: E402
 from k5_tahlil import bul, preds_yol, L4, LOC  # noqa: E402
@@ -42,7 +42,7 @@ def main():
     dm = O["temiz_map50"]["damsdet"]; cf = O["temiz_map50"]["cft"]
     O["acik_damsdet_eksi_cft"] = {k: dm[k] - cf[k] for k in ("tam", "A", "B", "C")}
     print("açık DAMSDet − CFT:", {k: round(v, 2) for k, v in O["acik_damsdet_eksi_cft"].items()})
-    (WS / "sonuclar" / "analiz" / "k5_cft_teshis.json").write_text(json.dumps(O, ensure_ascii=False, indent=1), encoding="utf-8")
+    (WS / "results" / "analysis" / "k5_cft_teshis.json").write_text(json.dumps(O, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

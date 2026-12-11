@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""sonuclar/k5-finalistler.json — k5_modeller.py kaydının makine okur dökümü + ağırlık sha256'ları (test kilidinden ÖNCE).
+"""results/k5-finalistler.json — k5_modeller.py kaydının makine okur dökümü + ağırlık sha256'ları (test kilidinden ÖNCE).
 Ağırlık yerelde yoksa Drive kopyasından hesaplanır (H05 s1/s2: k4-h05b). Köprü (k5_degerlendir.py) test/OOD koşumunda ağırlığın
 sha256'sını bu dosyayla karşılaştırır; uyuşmazsa DURUR. Kullanım: env/.venv/Scripts/python.exe scripts/k5/finalist_json.py
 """
@@ -43,7 +43,7 @@ def main():
             out[hedef][k] = {**{x: M[x] for x in ("rakip", "model", "seed", "grup", "senaryo_kumesi", "ood", "ek_modul")},
                              "run": run, "agirlik": rel, "agirlik_sha256": sha(p), "sha_kaynagi": kaynak}
             print(f"{k:<14} {run:<48} {out[hedef][k]['agirlik_sha256'][:12]} ({kaynak})", flush=True)
-    yol = WS / "sonuclar" / "k5-finalistler.json"
+    yol = WS / "results" / "k5-finalistler.json"
     yol.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("yazıldı:", yol, "·", len(out["modeller"]), "model +", len(out["d5_val"]), "D5 (val)")
 

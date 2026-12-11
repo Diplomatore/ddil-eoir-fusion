@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-kuyruk.py — Koşum KUYRUĞU: sub-agent'ların yazdığı kuyruk dosyasını (kuyruk/<ad>.jsonl) ŞEF
+kuyruk.py — Koşum KUYRUĞU: sub-agent'ların yazdığı kuyruk dosyasını (queues/<ad>.jsonl) ŞEF
 arka planda başlatır; her satır kosum.py ile sırayla koşar; bitişte KUYRUK DAMGASI yazılır.
 Bitişten haberdar olmanın iki kanalı bu betiktedir (bkz. references/kosum-izleme.md):
   KANAL 1 — `kos` alt komutu ŞEF tarafından Bash(run_in_background=true) ile başlatılır;
@@ -10,7 +10,7 @@ Bitişten haberdar olmanın iki kanalı bu betiktedir (bkz. references/kosum-izl
             olayını stdout'a satır satır basar, kuyruk bitince (veya kuyruk süreci ölünce) çıkar.
             Sessizlik = başarı DEĞİLDİR: çökme, asılma ve yetim koşum da olay üretir.
 
-Kuyruk dosyası: WS/kuyruk/<ad>.jsonl — her satır bir koşum:
+Kuyruk dosyası: WS/queues/<ad>.jsonl — her satır bir koşum:
   {"varyant":"baseline","seed":0,"etiket":"PatchTST resmi","hipotez":null,"ebeveyn":null,
    "gpu_zorunlu":true,"zaman_siniri_dk":90,"komut":["python","scripts/rakip_kos.py","--seed","0",
    "--out","{RUN_DIR}/metrics.json"]}
@@ -69,7 +69,7 @@ def pid_canli(pid: int) -> bool:
 
 def yollar(kok: Path, ad: str):
     return {
-        "jsonl": kok / "kuyruk" / f"{ad}.jsonl",
+        "jsonl": kok / "queues" / f"{ad}.jsonl",
         "baslat": kok / "runs" / "kuyruklar" / f"{ad}.baslat.json",
         "done": kok / "runs" / "kuyruklar" / f"{ad}.KUYRUK.done",
         "bildirim": kok / "runs" / "BILDIRIM.log",
@@ -147,7 +147,7 @@ def cmd_kos(a, kok):
     atomik_yaz(y["baslat"], {"pid": os.getpid(), "baslangic": simdi(), "toplam": len(satirlar),
                              "paralel": a.paralel, "makine": platform.node()})
     (kok / "runs").mkdir(exist_ok=True)
-    beklenti = kok / "kuyruk" / f"{a.ad}.beklenti.json"
+    beklenti = kok / "queues" / f"{a.ad}.beklenti.json"
     if a.kademeli and not beklenti.exists():
         raise SystemExit(f"HATA: --kademeli için ön-kayıtlı beklenti dosyası şart: {beklenti} "
                          f"(şablon: templates/beklenti.json). Beklentisiz kademeli koşum yapılmaz.")
@@ -196,7 +196,7 @@ def cmd_kos(a, kok):
             # AŞAMA KAPISI: ilk sonuçlar beklendiği gibi mi? Değilse büyük koşuma geçilmez.
             kapi = subprocess.run([sys.executable, str(HERE / "beklenti_kontrol.py"), "--kok", str(kok),
                                    "--kuyruk", a.ad, "--asama", str(k)], cwd=str(kok), capture_output=True, text=True)
-            rapor = kok / "sonuclar" / f"beklenti-{a.ad}-asama{k}.md"
+            rapor = kok / "results" / f"beklenti-{a.ad}-asama{k}.md"
             kapi_raporlari.append({"asama": k, "rc": kapi.returncode, "rapor": str(rapor)})
             if kapi.returncode in (2, 3):
                 durduruldu_asama = k
@@ -351,9 +351,9 @@ def cmd_bekle(a, kok):
 
 
 def cmd_liste(a, kok):
-    kd = kok / "kuyruk"
+    kd = kok / "queues"
     if not kd.exists():
-        print("kuyruk/ yok")
+        print("queues/ yok")
         return 0
     for f in sorted(kd.glob("*.jsonl")):
         ad = f.stem

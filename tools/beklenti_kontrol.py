@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 beklenti_kontrol.py — Kademeli koşumun AŞAMA KAPISI: bir aşamanın (duman=1, ön-uçuş=2, tam=3)
-damgalı koşumlarını, KOŞUMDAN ÖNCE yazılmış beklenti dosyasına (kuyruk/<ad>.beklenti.json)
+damgalı koşumlarını, KOŞUMDAN ÖNCE yazılmış beklenti dosyasına (queues/<ad>.beklenti.json)
 karşı sınar. Amaç: "ilk sonuçlar beklendiği gibi mi?" sorusunu betikle cevaplamak; değilse
 büyük koşuma GEÇİLMEZ (kuyruk.py kos --kademeli bu betiği aşamalar arasında kendisi çağırır).
 
@@ -30,9 +30,9 @@ min_kosum(n) · ikincil_aralik(metrik,alt,ust)
 Kaynaksız 'aralik'/'tavan' kuralı UYARI üretir (çıpa ilkesi: beklenti kaynaklı olmalı).
 
 Kullanım:
-  python beklenti_kontrol.py --kok WS --kuyruk k3-baseline --asama 2 [--beklenti kuyruk/x.beklenti.json]
-Çıkış: 0 GEÇTİ · 1 UYARI (geçti, eksik kaynak/az koşum) · 2 İHLAL (büyük koşuma geçilmez) · 3 veri yok
-Rapor: WS/sonuclar/beklenti-<kuyruk>-asama<k>.md
+  python beklenti_kontrol.py --kok WS --kuyruk k3-baseline --asama 2 [--beklenti queues/x.beklenti.json]
+Çıkış: 0 GEÇTİ · 1 UYARI (geçti, eksik source/az koşum) · 2 İHLAL (büyük koşuma geçilmez) · 3 veri yok
+Rapor: WS/results/beklenti-<kuyruk>-asama<k>.md
 """
 import argparse
 import json
@@ -66,7 +66,7 @@ def main():
     p.add_argument("--asama", type=int, required=True); p.add_argument("--beklenti", default=None)
     a = p.parse_args()
     kok = Path(a.kok).resolve()
-    bpath = Path(a.beklenti) if a.beklenti else kok / "kuyruk" / f"{a.kuyruk}.beklenti.json"
+    bpath = Path(a.beklenti) if a.beklenti else kok / "queues" / f"{a.kuyruk}.beklenti.json"
     if not bpath.is_absolute():
         bpath = kok / bpath
     if not bpath.exists():
@@ -75,7 +75,7 @@ def main():
     metrik, yon = B["metrik"], B.get("yon", "max")
     kurallar = (B.get("asama", {}).get(str(a.asama)) or {}).get("kurallar", [])
     K = kosumlar(kok, a.kuyruk, a.asama)
-    out = kok / "sonuclar" / f"beklenti-{a.kuyruk}-asama{a.asama}.md"; out.parent.mkdir(parents=True, exist_ok=True)
+    out = kok / "results" / f"beklenti-{a.kuyruk}-asama{a.asama}.md"; out.parent.mkdir(parents=True, exist_ok=True)
     if not K:
         out.write_text(f"# Beklenti Kapısı — VERİ YOK (kuyruk {a.kuyruk}, aşama {a.asama})\n", encoding="utf-8")
         print("VERİ YOK: bu aşamaya ait damgalı koşum bulunamadı"); return 3

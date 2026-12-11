@@ -3,7 +3,7 @@
 ile iki koşum → eval_ozet.json (süre/gecikme alanları hariç) ve bütün preds_<s>.json.gz içerikleri BAYT-AYNI olmalı; metrics.json
 (süre hariç) aynı. Ayrıca duvar süreleri raporlanır. Kullanım:
   env/.venv/Scripts/python.exe scripts/k5/test_onyukleme.py --model dual_s0 --senaryolar temiz,gurultu,paket_kaybi_p50_zaman \
-      --cihaz cuda:0 --cikti sonuclar/analiz/k5_onyukleme_test.json
+      --cihaz cuda:0 --cikti results/analysis/k5_onyukleme_test.json
 """
 import argparse
 import gzip
@@ -28,7 +28,7 @@ def main():
     ap.add_argument("--cihaz", default="cuda:0")
     ap.add_argument("--isci", type=int, default=3)
     ap.add_argument("--gecici", default=str(WS / "runs" / "_k5_onyukleme_test"))
-    ap.add_argument("--cikti", default=str(WS / "sonuclar" / "analiz" / "k5_onyukleme_test.json"))
+    ap.add_argument("--cikti", default=str(WS / "results" / "analysis" / "k5_onyukleme_test.json"))
     a = ap.parse_args()
     G = Path(a.gecici)
     sure = {}

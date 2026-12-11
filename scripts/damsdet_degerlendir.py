@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """DAMSDet (Guo vd. 2024, ECCV) ÇIKARIM UYARLAYICISI — ortak değerlendirme sözleşmesiyle (rakip_degerlendir.py) aynı çıktı.
 
-Rakip kodu DEĞİŞMEZ (rakip/damsdet @ faeed361, Apache-2.0). Bu betik PaddlePaddle ortamında (env/.venv-paddle) AYRI
+Rakip kodu DEĞİŞMEZ (baselines/damsdet @ faeed361, Apache-2.0). Bu betik PaddlePaddle ortamında (env/.venv-paddle) AYRI
 süreçte koşar; modeli resmî config'ten (`configs/damsdet/damsdet_r50vd_m3fd.yml`) ppdet `create` ile kurar, yayımlı
 `m3fd_best_model.pdparams` ağırlığını ppdet `load_weight` ile yükler (EĞİTİM YOK).
 
@@ -52,13 +52,13 @@ import sys
 import time
 from pathlib import Path
 
-sys.dont_write_bytecode = True  # rakip/damsdet ağacına __pycache__ yazma
+sys.dont_write_bytecode = True  # baselines/damsdet ağacına __pycache__ yazma
 
 BURADA = Path(__file__).resolve().parent
 WS = BURADA.parent
-VARS_REPO = WS / "rakip" / "damsdet"
+VARS_REPO = WS / "baselines" / "damsdet"
 VARS_CONFIG = "configs/damsdet/damsdet_r50vd_m3fd.yml"
-VARS_AGIRLIK = WS / "rakip" / "agirliklar" / "damsdet" / "m3fd_best_model.pdparams"
+VARS_AGIRLIK = WS / "baselines" / "agirliklar" / "damsdet" / "m3fd_best_model.pdparams"
 AGIRLIK_SHA256 = "e1a37c649d69437d3a35c545db395fdd02e18b94a8e40f0ebc70237b2a7624d3"
 REPO_COMMIT = "faeed361a0ff668550339fcf48a3b4eeeb128eb8"
 BEKLENEN_OPS = ["Multi_Decode", "Multi_Resize", "Multi_NormalizeImage", "Multi_Permute"]
@@ -119,7 +119,7 @@ def bolum_turu(bolum: Path):
         ids = {Path(g["file_name"]).stem for g in json.load(f)["images"]}
     sp = WS / "data" / "splits"
     test = set((sp / "m3fd_sahne_test.txt").read_text().split())
-    dams_train = set((sp / "kaynak" / "damsdet_train.txt").read_text().split()) if (sp / "kaynak" / "damsdet_train.txt").exists() else set()
+    dams_train = set((sp / "source" / "damsdet_train.txt").read_text().split()) if (sp / "source" / "damsdet_train.txt").exists() else set()
     dams_train = {Path(x).stem for x in dams_train}
     if ids and ids <= test:
         return "test", ids
@@ -344,8 +344,8 @@ def main():
         ozet["fp_kurali"] = {"surum": "k5-ood-fppi-v1 (2026-12-09)", "kategoriler": deg_kat, "yoksay_sayisi": n_crowd}
     kodek = None
     if any(s in KODEK_SEN for s in senaryolar):
-        sys.path.insert(0, str(BURADA / "analiz"))
-        import h15_kodek as H15
+        sys.path.insert(0, str(BURADA / "analysis"))
+        import h15_codec as H15
         kodek = H15.KodekKaynak("yolo", a.kodek_onbellek)
         ozet["kodek_onbellek"] = str(kodek.kok)
         ozet["kodek_manifest_sha256"] = sha256(kodek.kok / "manifest.json")

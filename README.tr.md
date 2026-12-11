@@ -47,7 +47,7 @@ Holm p: ön-kayıtlı T1 (M3FD) ve T2 (LLVIP/FLIR) aileleri.
 </picture>
 
 Geç füzyon sütunu ortak tahmin hattından (blok-bootstrap), kodek satırı ayrı bir koşumdan gelir (H.264 QP 23, FFmpeg
-gizleme). Tam tablolar: `sonuclar/tahlil-K5.md`; çizilen her sayı ve JSON anahtarı: `assets/data/figure_values.csv`.
+gizleme). Tam tablolar: `results/tahlil-K5.md`; çizilen her sayı ve JSON anahtarı: `assets/data/figure_values.csv`.
 
 ## Hat
 
@@ -63,43 +63,45 @@ flowchart LR
 ```
 
 ## Protokol
-- **Önce tekrarla.** Tabanlar, varyantlardan önce literatür değerlerine karşı tekrarlandı (`sonuclar/replikasyon.md`).
+- **Önce tekrarla.** Tabanlar, varyantlardan önce literatür değerlerine karşı tekrarlandı (`results/replikasyon.md`).
 - **Ön-kayıt.** Her müdahale, koşumdan önce tek değişen etkeni, beklenen etkisi ve öldürme kuralıyla kart olarak yazıldı
-  (`hipotezler/H*.md`); reddedilen kartlar saklanır.
+  (`hypotheses/H*.md`); reddedilen kartlar saklanır.
 - **Kilitli test.** Seçim yalnız val'de; test kümesi K5'te bir kez açıldı (`runs_meta/**/test_kilitli.json`).
-- **İstatistik.** 3 seed, seed-eşli testler, blok-bootstrap güven aralıkları, Holm düzeltmesi (`sonuclar/analiz/k5_tahlil.json`).
-- **Kademeli koşum.** duman → ön-uçuş → tam; her aşama beklenti dosyasına karşı denetlendi (`kuyruk/*.beklenti.json`).
+- **İstatistik.** 3 seed, seed-eşli testler, blok-bootstrap güven aralıkları, Holm düzeltmesi (`results/analysis/k5_tahlil.json`).
+- **Kademeli koşum.** duman → ön-uçuş → tam; her aşama beklenti dosyasına karşı denetlendi (`queues/*.beklenti.json`).
 
 Sınırlılıklar: tek kodek ayarı, n = 3 seed, sentetik paket kaybı, M3FD segment örtüşmesi, CFT replikasyon açığı
-(`sonuclar/karar.md`).
+(`results/karar.md`).
 
 ## Depo yapısı
 | Yol | İçerik |
 |---|---|
 | `scripts/` | veri hazırlama, DDIL/bozulma üreteci (`bozulma.py`), rakip köprüleri, değerlendirici, K5 analizi |
-| `varyantlar/` | her hipoteze bir klasör; rakip kodu hiç düzenlenmez |
-| `hipotezler/` | ön-kayıtlı hipotez kartları H01–H16 |
-| `kuyruk/` | koşum kuyrukları (`*.jsonl`) ve beklenti dosyaları |
+| `variants/` | her hipoteze bir klasör; rakip kodu hiç düzenlenmez |
+| `hypotheses/` | ön-kayıtlı hipotez kartları H01–H16 |
+| `queues/` | koşum kuyrukları (`*.jsonl`) ve beklenti dosyaları |
 | `runs_meta/` | koşum başına meta veri (metrikler, damgalar, ayarlar); tahmin ve ağırlık yok |
-| `sonuclar/` | sıralama tabloları, tahliller, K5 kararı (`karar.md`) |
+| `results/` | sıralama tabloları, tahliller, K5 kararı (`karar.md`) |
 | `assets/` | README figürleri ve üreticisi (`assets/scripts/make_figures.py`) |
 | `colab/`, `env/`, `tools/` | L4 defterleri, sabitlenmiş ortamlar, koşum sarmalayıcı / kuyruk / denetleyiciler |
-| `rakip/`, `data/` | rakip kurulumu ve yamalar; veri manifesti, bölmeler, sızıntı raporları (görüntü yok) |
-| `gunluk/`, `notlar/` | deney günlüğü ve notlar |
+| `baselines/`, `data/` | rakip kurulumu ve yamalar; veri manifesti, bölmeler, sızıntı raporları (görüntü yok) |
+| `logbook/`, `notes/` | deney günlüğü ve notlar |
+
+Klasör ve belge adları İngilizcedir. Çalışma belgelerinin çoğu ve Python dosya adları Türkçedir. Kayıt dosyaları (koşum damgaları, kuyruklar, sonuç JSON) özgün Türkçe yolları korur; `PATH_MAP.json` bunları güncel adlarla eşler.
 
 ## Yeniden üretim
-1. Ortam: `env/KURULUM.md` (Python 3.11, torch 2.5.1+cu121).
-2. Rakipler: `bash rakip/getir.sh`, ağırlıklar `rakip/KURULUM.md`'deki gibi.
+1. Ortam: `env/SETUP.md` (Python 3.11, torch 2.5.1+cu121).
+2. Rakipler: `bash baselines/fetch.sh`, ağırlıklar `baselines/SETUP.md`'deki gibi.
 3. Veri: M3FD, LLVIP, FLIR-aligned resmî kaynaklarından indirilir; `scripts/veri_hazirla.py`, `scripts/ood_hazirla.py`
    ile hazırlanır; `data/data_manifest.md` ile karşılaştırılır.
 4. Koşumlar: `python tools/kuyruk.py kos <kuyruk> --kademeli`.
-5. Figürler: `python assets/scripts/make_figures.py` (matplotlib; yalnız `sonuclar/analiz/k5_tahlil.json` okunur).
+5. Figürler: `python assets/scripts/make_figures.py` (matplotlib; yalnız `results/analysis/k5_tahlil.json` okunur).
 
 ## Veri ve lisanslar
 Veri setleri yeniden dağıtılmaz ve burada veri seti görüntüsü gösterilmez. M3FD: açık veri lisansı beyanı yok (atıf: Liu
 vd., CVPR 2022). LLVIP: ticari olmayan akademik kullanım, atıf zorunlu. FLIR-aligned: kendi koşulları. DAMSDet bölme
 listeleri: Apache-2.0. Rakip kodu: CFT ve YOLOv11-RGBT (AGPL-3.0), DAMSDet (Apache-2.0); sabit commit'lerde indirilir.
-Kişisel yollar yer tutucularla değiştirildi (`<WS>`, `<DRIVE_KOK>`); bkz. `HIJYEN_DEGISIKLIKLERI.json`. Hiçbir sayı değiştirilmedi.
+Kişisel yollar yer tutucularla değiştirildi (`<WS>`, `<DRIVE_KOK>`); bkz. `SANITIZATION_CHANGES.json`. Hiçbir sayı değiştirilmedi.
 
 ## İletişim
 Kürşat Küçükay (sorumlu yazar), OSTİM Teknik Üniversitesi.

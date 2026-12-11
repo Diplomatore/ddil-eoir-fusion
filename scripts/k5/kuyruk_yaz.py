@@ -4,8 +4,8 @@
   k5-d5-val      yerel GTX 1650: H04 D5 best.pt ikincil satırı, YALNIZ val (kilit gerekmez)
   k5-damsdet-v2  yerel GTX 1650 (Paddle): a1 resmî + ortak geometri dumanı · a3 resmî/ortak/kodek test + OOD
   k5-ood         Colab L4: a1 val dumanı (pakette m3fd_duman/val) · a3 FLIR/LLVIP sıfır-atış (katman A, sonra B)
-Satırlarda DDIL_TEST_KILIDI YOK: ortamı şef kuyruğu başlatırken verir; ayrıca kuyruk/K5_TEST_KILIDI.json belirteci gerekir.
-Aralık türetimi (kaynak alanlarında): alt = val ort − 8 (≈ 3 × val blok-bootstrap SD 2.6, sonuclar/tahlil-*); üst = YOLO ailesi 82.5
+Satırlarda DDIL_TEST_KILIDI YOK: ortamı şef kuyruğu başlatırken verir; ayrıca queues/K5_TEST_KILIDI.json belirteci gerekir.
+Aralık türetimi (kaynak alanlarında): alt = val ort − 8 (≈ 3 × val blok-bootstrap SD 2.6, results/tahlil-*); üst = YOLO ailesi 82.5
 (rastgele 8:2 sızıntılı kalibrasyon, K3) / CFT ailesi 80.2 (DAMSDet SOTA, Guo vd. 2024 T1). Val→test kayması yukarı yönlü beklenir
 (CFT literatür testi 68.2 ↔ bizim val 41.7; teşhis: val segmentleri zor) → üst sınırlar geniş, ihlal = sızıntı/protokol soruşturması.
 Kullanım: env/.venv/Scripts/python.exe scripts/k5/kuyruk_yaz.py [--sadece <ad>]
@@ -69,10 +69,10 @@ def ekle(ad, varyant, seed, etiket, asama, komut, gpu=True, dk=60, kural=None, h
 
 
 def yaz_beklenti(ad, B):
-    p = WS / "kuyruk" / f"{ad}.beklenti.json"
-    j = WS / "kuyruk" / f"{ad}.jsonl"
+    p = WS / "queues" / f"{ad}.beklenti.json"
+    j = WS / "queues" / f"{ad}.jsonl"
     if p.exists() or j.exists():
-        raise SystemExit(f"{ad}: kuyruk/beklenti zaten var — ön-kayıt üzerine yazılmaz (yeni ad: {ad}-v2)")
+        raise SystemExit(f"{ad}: queues/beklenti zaten var — ön-kayıt üzerine yazılmaz (yeni ad: {ad}-v2)")
     B = {"_aciklama": B.pop("_aciklama"), "_yazim": time.strftime("%Y-%m-%dT%H:%M:%S") + " (deney-yürütücü; koşumdan ÖNCE, test görülmeden)",
          "metrik": "k5_map50", "yon": "max", **B}
     p.write_text(json.dumps(B, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -174,8 +174,8 @@ def m3fd_test():
     o, n = val_ort(runs, "val_map50__kodek_p50_U")
     R3.append({"tur": "aralik", "varyant": "k5_kodek_kahin_K0-test", "alt": round(o - 8, 2), "ust": YOLO_UST,
                "kaynak": f"k5_map50 = kodek_p50_U mAP50; val ort {o:.2f} (n={n}, runs *_h15_kahin_K0_s*) − 8; {KAY_UST['yolo']}"})
-    yaz_beklenti(ad, {"_aciklama": "K5 M3FD kilitli test — finalist listesi sonuclar/k5-finalistler.md (k5-finalist-v1). a1 = val dumanı "
-                      "(m3fd_duman/val 32 kare; kilit gerekmez). a3 = sahne/test 831 BİR KEZ (DDIL_TEST_KILIDI=ACIK + kuyruk/K5_TEST_KILIDI.json, "
+    yaz_beklenti(ad, {"_aciklama": "K5 M3FD kilitli test — finalist listesi results/k5-finalistler.md (k5-finalist-v1). a1 = val dumanı "
+                      "(m3fd_duman/val 32 kare; kilit gerekmez). a3 = sahne/test 831 BİR KEZ (DDIL_TEST_KILIDI=ACIK + queues/K5_TEST_KILIDI.json, "
                       "'-test' varyant). Kodek hazırlık satırları k5_map50 yazmaz (metrik değil; kapı: ihlal 0, 831 kare, Kol Z = Z-a, aksi rc≠0). "
                       "H05 s1/s2 satırları k4-h05b koşumları yerele işlenmeden 'bul' ile DURUR (rc≠0; diğer satırları etkilemez).",
                       "asama": {"1": {"aciklama": "köprü dumanı (val 32 kare)", "kurallar": R1},
@@ -293,7 +293,7 @@ def ood():
             R3.append({"tur": "aralik", "varyant": f"k5_ood_{v}_{m}-test", "alt": 0.5, "ust": ust,
                        "kaynak": f"sıfır-atış; M3FD→{v} aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: {kay}"})
     yaz_beklenti(ad, {"_aciklama": "K5 OOD sıfır-atış (LLVIP test 3463, FLIR align_validation 1013) — Colab L4, k5-paket.zip. a1 = val dumanı "
-                      "(pakette data/m3fd_duman/val). a3 = kilitli (DDIL_TEST_KILIDI=ACIK; defter yalnız Drive'da kuyruk/K5_TEST_KILIDI.json "
+                      "(pakette data/m3fd_duman/val). a3 = kilitli (DDIL_TEST_KILIDI=ACIK; defter yalnız Drive'da queues/K5_TEST_KILIDI.json "
                       "varsa ortamı verir). Sıra: katman A (dual, rgb, ir, H01, CFT, Kol A, Kol B) FLIR→LLVIP, sonra katman B (H02, H05, H07). "
                       "FPPI K5 OOD kuralı (ortak sınıflar + iscrowd yok-sayma); ikinci mAP coco_cikar.json.",
                       "asama": {"1": {"aciklama": "köprü dumanı (L4)", "kurallar": R1}, "3": {"aciklama": "OOD kilitli", "kurallar": R3}}})

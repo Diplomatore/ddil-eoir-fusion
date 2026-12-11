@@ -47,7 +47,7 @@ t-test). Holm p: pre-registered families T1 (M3FD) and T2 (LLVIP/FLIR).
 </picture>
 
 Late-fusion columns come from the shared prediction pipeline (block bootstrap); the codec row from a separate run
-(H.264 QP 23, FFmpeg concealment). Full tables: `sonuclar/tahlil-K5.md`; every plotted number with its JSON key:
+(H.264 QP 23, FFmpeg concealment). Full tables: `results/tahlil-K5.md`; every plotted number with its JSON key:
 `assets/data/figure_values.csv`.
 
 ## Pipeline
@@ -64,45 +64,45 @@ flowchart LR
 ```
 
 ## Protocol
-- **Replicate first.** Baselines were reproduced against literature values before any variant (`sonuclar/replikasyon.md`).
+- **Replicate first.** Baselines were reproduced against literature values before any variant (`results/replikasyon.md`).
 - **Pre-registered.** Each manipulation was a hypothesis card with one changed factor, expected effect and kill rule,
-  written before its run (`hipotezler/H*.md`); rejected cards are kept.
+  written before its run (`hypotheses/H*.md`); rejected cards are kept.
 - **Locked test.** Selection on validation only; the test set was opened once in K5 (`runs_meta/**/test_kilitli.json`).
-- **Statistics.** 3 seeds, seed-paired tests, block-bootstrap CIs, Holm correction (`sonuclar/analiz/k5_tahlil.json`).
-- **Staged runs.** smoke → pre-flight → full, each checked against an expectation file (`kuyruk/*.beklenti.json`).
+- **Statistics.** 3 seeds, seed-paired tests, block-bootstrap CIs, Holm correction (`results/analysis/k5_tahlil.json`).
+- **Staged runs.** smoke → pre-flight → full, each checked against an expectation file (`queues/*.beklenti.json`).
 
 Limitations: one codec setting, n = 3 seeds, synthetic packet loss, M3FD segment overlap, CFT replication gap
-(`sonuclar/karar.md`).
+(`results/karar.md`).
 
 ## Repository layout
 | Path | Content |
 |---|---|
 | `scripts/` | data preparation, DDIL/degradation generator (`bozulma.py`), competitor bridges, evaluator, K5 analysis |
-| `varyantlar/` | one folder per hypothesis; competitor code is never edited |
-| `hipotezler/` | pre-registered hypothesis cards H01–H16 |
-| `kuyruk/` | run queues (`*.jsonl`) and expectation files |
+| `variants/` | one folder per hypothesis; competitor code is never edited |
+| `hypotheses/` | pre-registered hypothesis cards H01–H16 |
+| `queues/` | run queues (`*.jsonl`) and expectation files |
 | `runs_meta/` | per-run metadata (metrics, stamps, configs); no predictions or weights |
-| `sonuclar/` | leaderboards, analyses, K5 decision (`karar.md`) |
+| `results/` | leaderboards, analyses, K5 decision (`karar.md`) |
 | `assets/` | README figures and their generator (`assets/scripts/make_figures.py`) |
 | `colab/`, `env/`, `tools/` | L4 notebooks, pinned environments, run wrapper / queue runner / checkers |
-| `rakip/`, `data/` | competitor setup and patches; data manifest, splits, leakage reports (no images) |
-| `gunluk/`, `notlar/` | experiment log and notes (Turkish) |
+| `baselines/`, `data/` | competitor setup and patches; data manifest, splits, leakage reports (no images) |
+| `logbook/`, `notes/` | experiment log and notes (Turkish) |
 
-Most working documents are in Turkish; code identifiers are in English.
+Folder and document names are in English. Most working documents and the Python file names are in Turkish. Record files (run stamps, queues, result JSON) keep the original Turkish paths; `PATH_MAP.json` maps them to the current names.
 
 ## Reproduction
-1. Environment: `env/KURULUM.md` (Python 3.11, torch 2.5.1+cu121).
-2. Competitors: `bash rakip/getir.sh`, weights as in `rakip/KURULUM.md`.
+1. Environment: `env/SETUP.md` (Python 3.11, torch 2.5.1+cu121).
+2. Competitors: `bash baselines/fetch.sh`, weights as in `baselines/SETUP.md`.
 3. Data: download M3FD, LLVIP, FLIR-aligned from official sources; prepare with `scripts/veri_hazirla.py`,
    `scripts/ood_hazirla.py`; check against `data/data_manifest.md`.
 4. Runs: `python tools/kuyruk.py kos <queue> --kademeli`.
-5. Figures: `python assets/scripts/make_figures.py` (matplotlib; reads only `sonuclar/analiz/k5_tahlil.json`).
+5. Figures: `python assets/scripts/make_figures.py` (matplotlib; reads only `results/analysis/k5_tahlil.json`).
 
 ## Data and licences
 Datasets are not redistributed and no dataset images are shown here. M3FD: no explicit data licence (cite Liu et al.,
 CVPR 2022). LLVIP: non-commercial academic use, citation required. FLIR-aligned: see its terms. DAMSDet split lists:
 Apache-2.0. Competitor code: CFT and YOLOv11-RGBT (AGPL-3.0), DAMSDet (Apache-2.0), fetched at pinned commits.
-Personal paths were replaced by placeholders (`<WS>`, `<DRIVE_KOK>`); see `HIJYEN_DEGISIKLIKLERI.json`. No numbers were changed.
+Personal paths were replaced by placeholders (`<WS>`, `<DRIVE_KOK>`); see `SANITIZATION_CHANGES.json`. No numbers were changed.
 
 ## Contact
 Kürşat Küçükay (corresponding author), OSTİM Technical University.

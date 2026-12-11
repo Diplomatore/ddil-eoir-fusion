@@ -286,7 +286,7 @@ def ham_mesafe(x, y):
 # ---------------------------------------------------------------- adım: bölme
 def lit_listeleri_getir(a):
     """Literatür listelerini sabit commit URL'sinden indirir (yoksa), ID'leri 5 haneli köke normalleştirir."""
-    kd = a.splits / "kaynak"
+    kd = a.splits / "source"
     kd.mkdir(parents=True, exist_ok=True)
     out = {}
     for ad, (url, _) in LIT_LISTELER.items():
@@ -511,7 +511,7 @@ def adim_duman(a, tarama, semalar):
     ist = {}
     for b, ids in sec.items():
         liste_yaz(a.splits / f"m3fd_duman_{b}.txt", ids)
-        ist[b] = donustur_bolme(a, tarama, ids, kok / b, f"duman/{b}")
+        ist[b] = donustur_bolme(a, tarama, ids, kok / b, f"smoke/{b}")
     log("duman:", {b: v["cift"] for b, v in ist.items()})
     return ist
 

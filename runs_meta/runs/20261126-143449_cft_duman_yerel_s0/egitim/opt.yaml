@@ -1,7 +1,7 @@
-weights: <WS>\rakip\agirliklar\yolov5l.pt
+weights: <WS>\baselines\agirliklar\yolov5l.pt
 cfg: <WS>\runs\20261126-143449_cft_duman_yerel_s0\cft_m3fd_transformerx3.yaml
-data: <WS>\cache\gorunum\cft\duman\cft.yaml
-hyp: <WS>\rakip\cft\data\hyp.scratch.yaml
+data: <WS>\cache\gorunum\cft\smoke\cft.yaml
+hyp: <WS>\baselines\cft\data\hyp.scratch.yaml
 epochs: 1
 batch_size: 2
 img_size:

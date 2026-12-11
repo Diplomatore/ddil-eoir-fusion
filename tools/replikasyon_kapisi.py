@@ -15,7 +15,7 @@ Karar:
   YEŞİL  : ort. baseline, [lit-tol, lit_ust+tol] içinde → manipülasyon açılır
   SARI   : aralığın DIŞINDA ama tolerans×2 içinde → kullanıcıya bildir, gerekçeli devam olabilir
   KIRMIZI: daha kötü (kurulum hatası şüphesi) veya daha İYİ (sızıntı/protokol şüphesi) → DUR
-Çıkış kodu: 0 yeşil, 1 sarı, 2 kırmızı, 3 veri yok. Karar sonuclar/replikasyon.md'ye yazılır.
+Çıkış kodu: 0 yeşil, 1 sarı, 2 kırmızı, 3 veri yok. Karar results/replikasyon.md'ye yazılır.
 """
 import argparse
 import json
@@ -57,7 +57,7 @@ def main():
     lit_alt, lit_ust = a.lit, (a.lit_ust if a.lit_ust is not None else a.lit)
     if lit_ust < lit_alt:
         lit_alt, lit_ust = lit_ust, lit_alt
-    out = kok / "sonuclar" / "replikasyon.md"; out.parent.mkdir(parents=True, exist_ok=True)
+    out = kok / "results" / "replikasyon.md"; out.parent.mkdir(parents=True, exist_ok=True)
 
     if not vals:
         out.write_text(f"# Replikasyon Kapısı — VERİ YOK\n*{datetime.now():%Y-%m-%d %H:%M}*\n\n"

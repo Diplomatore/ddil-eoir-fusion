@@ -1,7 +1,7 @@
 # Colab (L4) pinleri — yerel env/requirements.lock ile AYNI sürümler (rakip-kurucu 2026-11-23).
 # torch/torchvision AYRI kurulur (cu121 dizini): torch==2.5.1 torchvision==0.20.1
 #   Gerekçe: CFT yolov5l.pt pickle'lı tam model; torch ≥2.6 torch.load(weights_only=True) varsayılanı onu reddeder.
-# pip `ultralytics` KURULMAZ: YOLOv8 kolları rakip/yolov11rgbt içindeki çatal (8.3.75) ile sys.path'ten koşar.
+# pip `ultralytics` KURULMAZ: YOLOv8 kolları baselines/yolov11rgbt içindeki çatal (8.3.75) ile sys.path'ten koşar.
 numpy==2.4.6
 opencv-python==5.1.0.95
 pycocotools==2.0.11

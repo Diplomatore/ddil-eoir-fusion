@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
-"""CFT (DocF/multispectral-object-detection @ fb591c9) eğitim SARMALAYICISI — rakip/cft/ içindeki hiçbir dosya değişmez.
+"""CFT (DocF/multispectral-object-detection @ fb591c9) eğitim SARMALAYICISI — baselines/cft/ içindeki hiçbir dosya değişmez.
 
 Resmî `train.py`, `runpy` ile `__main__` olarak koşturulur; aşağıdaki uyumluluk yamaları yalnız BELLEKTE uygulanır
-(gerekçe ve diff: rakip/YAMALAR.md):
+(gerekçe ve diff: baselines/PATCHES.md):
   Y1  numpy ≥1.24: `np.int`/`np.float`/`np.bool` takma adları kaldırıldı → takma adlar geri eklenir (davranış aynı).
   Y2  torch ≥1.12: utils/loss.py build_targets `gj.clamp_(0, gain[3]-1)` (long tensöre float sınır) RuntimeError →
       sınırlar int'e çevrilir (YOLOv5 upstream düzeltmesiyle aynı anlam).
   Y3  seed: train.py `init_seeds(2 + rank)` sabit (tek GPU'da hep 1) → `--seed` ile bağlanır. cudnn ayarı repo
       varsayılanı (seed≠0 dalı: benchmark=True, deterministic=False) KORUNUR; yalnız RNG tohumu değişir (R5).
   Y4  `check_requirements()` pkg_resources kullanır (setuptools ≥81'de yok) ve eksik paketi pip ile KENDİLİĞİNDEN
-      kurar → devre dışı (pinli ortam KURULUM.md'de).
+      kurar → devre dışı (pinli ortam SETUP.md'de).
   Y5  (yalnız --amp kapali, yerel GTX 16xx duman) autocast/GradScaler ve doğrulamadaki .half() kapatılır; L4'te
       repo davranışı (AMP açık) aynen kalır.
 
 Kullanım (rakip_kos.py çağırır):
-  python _egit_cft.py --repo rakip/cft --seed 0 --amp acik -- --weights W --cfg C --data D --hyp H --epochs 100 ...
+  python _egit_cft.py --repo baselines/cft --seed 0 --amp acik -- --weights W --cfg C --data D --hyp H --epochs 100 ...
 """
 import argparse
 import os
@@ -25,7 +25,7 @@ import sys
 import numpy as np
 
 # Y1 — modül düzeyinde (Windows spawn işçileri de bu modülü __mp_main__ olarak içe aktarır)
-# Y1/Y6 (rakip/YAMALAR.md): kaldırılmış numpy takma adları (aynı davranış) — np.object yalnız yoksa eklenir
+# Y1/Y6 (baselines/PATCHES.md): kaldırılmış numpy takma adları (aynı davranış) — np.object yalnız yoksa eklenir
 if not hasattr(np, "trapz"):
     np.trapz = np.trapezoid
 for _ad, _tip in (("int", int), ("float", float), ("bool", bool)):

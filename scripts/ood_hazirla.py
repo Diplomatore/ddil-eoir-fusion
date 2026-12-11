@@ -533,7 +533,7 @@ def esleme_belgesi(ad):
 
 # ---------------------------------------------------------------- DAMSDet karşılaştırması
 def adim_damsdet(a, tarama):
-    kok = WS / "rakip" / "damsdet" / "dataset"
+    kok = WS / "baselines" / "damsdet" / "dataset"
     yol = {"llvip": kok / "coco_LLVIP" / "annotations" / "val.json", "flir": kok / "coco_FLIR_align" / "annotations" / "val.json"}
     out = {}
     for ad, p in yol.items():

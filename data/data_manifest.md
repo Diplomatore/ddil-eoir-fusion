@@ -40,7 +40,7 @@ Sayıların kaynağı: `data/data_manifest.json` (betik çıktısı), `data/meta
 Tüm veri nesne sayısı: People 11.477 · Car 18.296 · Bus 700 · Motorcycle 521 · Lamp 2.405 · Truck 1.008 = **34.407** (en çok/en az = 35,1).
 
 ### Bölmeler
-Bölme listeleri `data/splits/` altında sabit dosyalar. Betik onları **okur**, yeniden üretmez (`--yeniden-bol` verilmedikçe). Literatür listeleri sabit commit'ten indirilip `data/splits/kaynak/` altında saklanır.
+Bölme listeleri `data/splits/` altında sabit dosyalar. Betik onları **okur**, yeniden üretmez (`--yeniden-bol` verilmedikçe). Literatür listeleri sabit commit'ten indirilip `data/splits/source/` altında saklanır.
 
 | şema | rol | bölüm | çift | kaynak | liste sha256 (ilk 12) |
 |---|---|---|---|---|---|
@@ -68,8 +68,8 @@ Tam sha256'lar `data_manifest.json → m3fd.bolme_sha256` içinde.
 | sahne/test | 831 | 7.074 | 2.133 | 3.623 | 144 | 106 | 751 | 317 | 34,2 | 1024×768: 823; 740×400: 8 |
 | lituyum8020/train | 3.360 | 27.528 | 9.034 | 14.692 | 576 | 417 | 2.005 | 804 | 35,2 | 9 boyut |
 | lituyum8020/test | 840 | 6.879 | 2.443 | 3.604 | 124 | 104 | 400 | 204 | 34,7 | 9 boyut |
-| duman/train | 64 | 418 | 124 | 237 | 11 | 5 | 29 | 12 | — | — |
-| duman/val | 32 | 366 | 221 | 129 | 0 | 6 | 4 | 6 | — | — |
+| smoke/train | 64 | 418 | 124 | 237 | 11 | 5 | 29 | 12 | — | — |
+| smoke/val | 32 | 366 | 221 | 129 | 0 | 6 | 4 | 6 | — | — |
 
 Etiketsiz görüntü: tüm bölmelerde 0. Görüntüye kırpma sonrası atılan dejenere kutu: 0.
 
@@ -105,7 +105,7 @@ Etiketsiz görüntü: tüm bölmelerde 0. Görüntüye kırpma sonrası atılan 
 
 Komut (WS kökünden; idempotent, ikinci koşum hiçbir şeyi yeniden üretmedi, paket sha256'ları değişmedi):
 `env/.venv/Scripts/python.exe -I scripts/ood_hazirla.py --adim hepsi` (adımlar: dogrula, ac, tara, donustur, damsdet, bozulma_uyum, paketle).
-Biçim denetimi: `env/.venv/Scripts/python.exe -I scripts/teshis/ood_bicim_denetimi.py .`
+Biçim denetimi: `env/.venv/Scripts/python.exe -I scripts/diagnosis/ood_bicim_denetimi.py .`
 Sayıların kaynağı: `data/meta/ood_llvip_tarama.json`, `ood_damsdet_karsilastirma.json`, `ood_bozulma_uyum.json`, `ood_bicim_denetimi.json`, `ood_paket.json`; `data_manifest.json → ood.llvip`.
 
 ### Kaynak ve bütünlük
@@ -215,13 +215,13 @@ FLIR ADAS v1.3'ün türevi. Erişim FLIR kayıt formu ve koşullarıyla (flir.co
 - **Literatürde M3FD→LLVIP/FLIR çapraz değerlendirme:** füzyon dedektörüyle yapılmış bir çalışma **bulunamadı** (2026-12-08'de yeniden arandı). En yakını LYNRED-MDS tanımlayıcısı [arbez_2026_lynredmds; arXiv 2607.01871]: YOLOv8n tek-modalite, yalnız person, 200 epoch, veri setleri arası çapraz tablo (`literatur-cipa.md` §OOD: M3FD→LLVIP IR 0,29 / RGB 0,23; M3FD→FLIR IR 0,67 / RGB 0,42 mAP50). Tablonun yönelimi ve hangi bölmenin test olduğu belirsiz. PDF metni bu oturumda çözülemedi, protokol doğrulanmadı. Bu yüzden bizim için doğrudan kıyas değil, yalnız büyüklük mertebesi.
 
 ## 5. Literatürle uyum
-| kalem | literatür / konu.md | ölçülen | durum |
+| kalem | literatür / topic.md | ölçülen | durum |
 |---|---|---|---|
 | M3FD çift sayısı | 4.200 (README) | 4.200 | uyumlu |
 | Etiket sayısı | 34.407 (README) | 34.407 | uyumlu |
 | Çözünürlük | "1024×768 (mostly)" | 3.926/4.200 (%93,5) 1024×768, 8 başka boyut | uyumlu |
 | Anotasyon biçimi | README "YOLO txt" | arşivde yalnız VOC XML | **uyumsuz**: README bölme-meta düzenini tarif ediyor, arşiv ham XML içeriyor |
-| Resmî bölme | konu.md: "resmî tespit bölmesi yok (literatürde rastgele bölme)" | arşivde `meta/` yok (doğrulandı). Literatürde sahne bölmesi de var (DAMSDet, EME) | konu.md'deki "literatürde rastgele" ifadesi eksik: ANA = DAMSDet sahne bölmesi (şef kararı) |
+| Resmî bölme | topic.md: "resmî tespit bölmesi yok (literatürde rastgele bölme)" | arşivde `meta/` yok (doğrulandı). Literatürde sahne bölmesi de var (DAMSDet, EME) | topic.md'deki "literatürde rastgele" ifadesi eksik: ANA = DAMSDet sahne bölmesi (şef kararı) |
 | DAMSDet bölmesi | 3.368 / 831 | 3.368 / 831 (+01300 dışlanmış = 4.199) | uyumlu. Eksik kare bulundu (bozuk çift) |
 | EME zxSplit | 2.905 / 1.295, 73 segment | 2.905 / 1.295, örtük 73 segment | uyumlu |
 | Liang 8:2 | 3.360 / 840 (liste yayımlı değil) | lituyum8020 3.360 / 840 (seed=0, **aynı liste değil**) | sayı uyumlu, kareler farklı |

@@ -1,6 +1,6 @@
 # FFmpeg sürüm sabitleme (H15 aşama 0; 2026-12-09, ilk kodlamadan önce)
 
-Makine-okur kayıt: `env/ffmpeg.json` (`h15_kodek.py arac` üretir; her `hazirla` ve kuyruk kapısı ffmpeg.exe sha256'sını buna karşı sınar).
+Makine-okur kayıt: `env/ffmpeg.json` (`h15_codec.py arac` üretir; her `hazirla` ve kuyruk kapısı ffmpeg.exe sha256'sını buna karşı sınar).
 
 | Alan | Değer |
 |---|---|

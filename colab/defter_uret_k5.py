@@ -5,7 +5,7 @@ kâhin + OOD katman A, --paralel N; hücre 4 = M3FD verisi (ORTAK_4 + sahne/test
 Ortak hücreler defter_uret.py'den İÇE AKTARILIR (ORTAK_1/2/3/5/5B/6 aynen; paket bölümü korumalı sürümle değişir).
 Ekler: (i) koşan kuyruk koruması — Drive'da başlamış ama damgasız bir kuyruk ve son 30 dk'da güncellenmiş progress.json varsa paket
 AÇILMAZ (k4_h05b ve benzeri koşarken dosyalar değişmesin); (ii) test kilidi — DDIL_TEST_KILIDI yalnız Drive'da
-kuyruk/K5_TEST_KILIDI.json (şefin k5_kilit.py ac çıktısı) varsa ortama verilir; yoksa hücre 5 kuyruğu BAŞLATMAZ;
+queues/K5_TEST_KILIDI.json (şefin k5_kilit.py ac çıktısı) varsa ortama verilir; yoksa hücre 5 kuyruğu BAŞLATMAZ;
 (iii) hücre 4 = OOD verisi (Drive data/ood/ood_<veri>_test.zip → sha256 → /content/data), M3FD zip'i GEREKMEZ.
 Kullanım: env/.venv/Scripts/python.exe colab/defter_uret_k5.py   (sürüm paket_hazirla_k5.py --surum-yaz'dan)
 """
@@ -35,13 +35,13 @@ if _kosan:
 
 KILIT = r'''
 # --- K5 test kilidi: yalnız şefin Drive'a koyduğu belirteç varsa (finalist sha256'sı köprüde yeniden denetlenir)
-BELIRTEC = KOK / 'kuyruk' / 'K5_TEST_KILIDI.json'
+BELIRTEC = KOK / 'queues' / 'K5_TEST_KILIDI.json'
 if BELIRTEC.exists():
     os.environ['DDIL_TEST_KILIDI'] = 'ACIK'
     print('K5 test kilidi: AÇIK (belirteç:', json.loads(BELIRTEC.read_text(encoding='utf-8')).get('zaman'), ')')
 else:
     os.environ.pop('DDIL_TEST_KILIDI', None)
-    print('K5 test kilidi: KAPALI — kuyruk/K5_TEST_KILIDI.json yok. Hücre 5 kuyruğu BAŞLATMAZ (şef kilidi açınca baştan çalıştır).')
+    print('K5 test kilidi: KAPALI — queues/K5_TEST_KILIDI.json yok. Hücre 5 kuyruğu BAŞLATMAZ (şef kilidi açınca baştan çalıştır).')
 '''
 
 VERI = r'''# 4b) OOD verisi: Drive data/ood/ood_<veri>_test.zip → /content (sha256) → /content/data/ood/<veri>/test. Görüntülere bakılmaz.
@@ -69,12 +69,12 @@ for v, n in (('flir', 1013), ('llvip', 3463)):
 
 BASLIK = """# K5 — Kilitli test (M3FD model + kâhin) ve OOD sıfır-atış (LLVIP + FLIR, katman A) · kuyruk `k5-l4` · NVIDIA L4
 
-DDIL EO/IR · finalist listesi `sonuclar/k5-finalistler.md` · eğitim YOK, yalnız değerlendirme · `--paralel N` (CPU çekirdeğine göre 2–4).
+DDIL EO/IR · finalist listesi `results/k5-finalistler.md` · eğitim YOK, yalnız değerlendirme · `--paralel N` (CPU çekirdeğine göre 2–4).
 
 **Tek adım:** Çalışma zamanı = L4 → **Tümünü çalıştır**. (≈ 11–13 sa; oturum koparsa yeniden Tümünü çalıştır → 5b DEVAM kaldığı yerden sürer.)
 
 * Paket `k5-paket.zip` (AYRI ad). Drive'da koşan bir kuyruk varsa hücre 1 paketi AÇMAZ ve durur.
-* **Test kilidi:** kuyruk yalnız Drive'da `kuyruk/K5_TEST_KILIDI.json` (şefin belirteci) varsa başlar. Yoksa hücre 5 hiçbir şey koşmaz.
+* **Test kilidi:** kuyruk yalnız Drive'da `queues/K5_TEST_KILIDI.json` (şefin belirteci) varsa başlar. Yoksa hücre 5 hiçbir şey koşmaz.
 * Aşama 1 = 4 satırlık köprü dumanı (val 32 kare, kilit gerekmez); kapı geçerse aşama 3 = 90 satır (M3FD 48 → FLIR 21 → LLVIP 21).
 * Bitince hücre 6 → `k5-l4_sonuc.zip` (Drive kökü) → bilgisayarda `WS/colab/gelen/` altına (açma, şef açar).
 """
@@ -89,8 +89,8 @@ def main():
     assert DU.ORTAK_1.count(DU.ORTAK_1_PAKET_ESKI) == 1
     paket_bolumu = KORUMA + DU.ORTAK_1_PAKET_KORUMALI.replace("__PAKET_ADI__", PAKET).replace("__BEKLENEN_PAKET__", surum)
     h1 = DU.ORTAK_1.replace(DU.ORTAK_1_PAKET_ESKI, paket_bolumu) + KILIT
-    on5 = ("if os.environ.get('DDIL_TEST_KILIDI') != 'ACIK' or not (KOK / 'kuyruk' / 'K5_TEST_KILIDI.json').exists():\n"
-           "    raise SystemExit('K5 test kilidi KAPALI: kuyruk başlatılmadı (şef belirteci Drive kuyruk/ altına koyunca hücre 1\\'den başla)')\n")
+    on5 = ("if os.environ.get('DDIL_TEST_KILIDI') != 'ACIK' or not (KOK / 'queues' / 'K5_TEST_KILIDI.json').exists():\n"
+           "    raise SystemExit('K5 test kilidi KAPALI: kuyruk başlatılmadı (şef belirteci Drive queues/ altına koyunca hücre 1\\'den başla)')\n")
     paralel = ("# K5: değerlendirme yalnız çıkarım → aynı L4'te eşzamanlı satırlar sonucu değiştirmez (yerel ölçüm 8 çekirdek: N=3 → 2.5×, N=4 → 2.7× (+ ön-yükleme),\n"
                "# mAP aynı). Darboğaz CPU (PNG/JPEG çözme, bozulma) → N çekirdek sayısından. GPU-meşgul denetimi yalnız hücre 2'de.\n"
                "PARALEL = int(os.environ.get('K5_PARALEL', 0)) or (4 if (os.cpu_count() or 8) >= 8 else 3 if (os.cpu_count() or 8) >= 6 else 2)\n"

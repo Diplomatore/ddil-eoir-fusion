@@ -26,8 +26,8 @@ SEED-EŞLİ kural türleri (2026-12-07, K4 H04: Kol A − Kol B aynı seed'lerle
  Eksik veri (seed/metrik yok ya da n < min_n) → `eksik_seviye` (s0 kapısı gibi DURDURAN kurallarda İHLAL verilir).
 
 Kullanım:
-  python beklenti_ozel.py --kok WS --beklenti kuyruk/k3-yolo.beklenti.json --kuyruklar k3-yolo[,k3-cft] --asama 4
-Çıkış: 0 GEÇTİ · 1 UYARI · 2 İHLAL · 3 veri yok. Rapor: sonuclar/beklenti-ozel-<ilk kuyruk>-asama<k>.md
+  python beklenti_ozel.py --kok WS --beklenti queues/k3-yolo.beklenti.json --kuyruklar k3-yolo[,k3-cft] --asama 4
+Çıkış: 0 GEÇTİ · 1 UYARI · 2 İHLAL · 3 veri yok. Rapor: results/beklenti-ozel-<ilk kuyruk>-asama<k>.md
 """
 import argparse
 import json
@@ -201,7 +201,7 @@ def main():
          "| seviye | kural | bulgu | kaynak |", "|---|---|---|---|"]
     for s, r, m in bulgular:
         L.append(f"| {s} | {r['tur']} | {m} | {r.get('kaynak', '?')} |")
-    out = kok / "sonuclar" / f"beklenti-ozel-{kuyruklar[0]}-asama{a.asama}.md"
+    out = kok / "results" / f"beklenti-ozel-{kuyruklar[0]}-asama{a.asama}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L)); print(f"yazıldı: {out}")

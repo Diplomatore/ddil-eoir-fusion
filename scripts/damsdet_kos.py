@@ -6,7 +6,7 @@ Rakip: DAMSDet (Guo vd. 2024, ECCV) — github.com/gjj45/DAMSDet @ faeed361 (Apa
 
 Modlar:
   duman  val'den 50 eşit aralıklı kare × 9 senaryo; mAP HESAPLANMAZ (ağırlık val'i eğitimde gördü). Ayrıca resmî okuyucu
-         eşdeğerlik denetimi (scripts/teshis/damsdet_esdegerlik.py). metrics.json: duman_* tanı alanları (metrik DEĞİL).
+         eşdeğerlik denetimi (scripts/diagnosis/damsdet_esdegerlik.py). metrics.json: duman_* tanı alanları (metrik DEĞİL).
   test   K5, BİR KEZ: sahne/test (831) × 9 senaryo, ortak pycocotools. YALNIZ DDIL_TEST_KILIDI=ACIK ve varyant adı
          '-test' ile biterse (deney-sozlesmesi: test_<metrik> anahtarları yalnız -test varyantlarında). Önce GT denetimi:
          bizim test coco.json ↔ DAMSDet m3fd_val_new.json (kutu/sınıf birebir) — uyuşmazsa DURUR.
@@ -17,7 +17,7 @@ Kullanım (kuyruk satırı; kosum.py {RUN_DIR}'i doldurur):
   env/.venv-paddle/Scripts/python.exe scripts/damsdet_kos.py --mod duman --seed 0 --run-dir {RUN_DIR}
   env/.venv-paddle/Scripts/python.exe scripts/damsdet_kos.py --mod test  --seed 0 --run-dir {RUN_DIR}
 K5 EKİ (2026-12-09): --geometri resmi|ortak (vars. resmi = eski davranış), --senaryolar ana|dolgu|tam|kodek|<liste>,
---veri m3fd|llvip|flir (OOD yalnız test modunda, kilitli). Test modunda kilit = DDIL_TEST_KILIDI=ACIK + kuyruk/K5_TEST_KILIDI.json
+--veri m3fd|llvip|flir (OOD yalnız test modunda, kilitli). Test modunda kilit = DDIL_TEST_KILIDI=ACIK + queues/K5_TEST_KILIDI.json
 (finalist sha'sı; scripts/k5/k5_degerlendir.kilit_denetle) + '-test' varyant. Metrik anahtarları ek senaryolar için de
 test_map50__<s> / test_map5095__<s> / test_fppi__<s> / test_tutma__<s>; nötr ana metrik k5_map50 (= temiz ya da ilk senaryo).
 --seed yalnız kayıt içindir (çıkarım deterministik; bozulma_seed=0 bütün modellerle aynı).
@@ -83,7 +83,7 @@ def gt_denetimi(test_coco: Path):
             a[fn[x["image_id"]]].append((int(x["category_id"]), tuple(round(float(v), 2) for v in x["bbox"]), int(x.get("iscrowd", 0))))
         return set(fn.values()), a
     f1, a1 = oku(test_coco)
-    f2, a2 = oku(WS / "data" / "splits" / "kaynak" / "damsdet_m3fd_val_new.json")
+    f2, a2 = oku(WS / "data" / "splits" / "source" / "damsdet_m3fd_val_new.json")
     ayni = sum(1 for f in f1 if sorted(a1[f]) == sorted(a2.get(f, [])))
     return {"bizim_kare": len(f1), "damsdet_kare": len(f2), "ayni_dosya_kumesi": f1 == f2, "gt_birebir_kare": ayni,
             "tamam": f1 == f2 and ayni == len(f1)}
@@ -140,7 +140,7 @@ def main():
     bolum = (VERI / "m3fd" / "sahne" / ("test" if a.mod == "test" else "val")) if a.veri == "m3fd" else VERI / "ood" / a.veri / "test"
     ayar = {"rakip": "damsdet", "mod": a.mod, "seed": a.seed, "bozulma_seed": a.bozulma_seed, "cihaz_istek": a.cihaz,
             "bolum": str(bolum), "n_kare": a.n_kare if a.mod == "duman" else 0, "paddle_python": py,
-            "repo_commit": REPO_COMMIT, "agirlik": "rakip/agirliklar/damsdet/m3fd_best_model.pdparams (yayımlı, eğitimsiz)",
+            "repo_commit": REPO_COMMIT, "agirlik": "baselines/agirliklar/damsdet/m3fd_best_model.pdparams (yayımlı, eğitimsiz)",
             "varyant": varyant, "baslangic": simdi(), "geometri": a.geometri, "senaryolar": senaryolar, "veri": a.veri,
             "kilit_belirteci": belirtec}
     if a.mod == "test" and a.veri == "m3fd":
@@ -199,7 +199,7 @@ def main():
             m[f"duman_c50__{s}"] = v["n_tespit_c50"]
     elif a.mod == "duman":
         es_dir = run_dir / "esdegerlik.json"
-        rc2 = akit([py, BURADA / "teshis" / "damsdet_esdegerlik.py", "--bolum-dir", bolum, "--n-kare", a.n_kare,
+        rc2 = akit([py, BURADA / "diagnosis" / "damsdet_esdegerlik.py", "--bolum-dir", bolum, "--n-kare", a.n_kare,
                     "--cihaz", a.cihaz, "--cikti", es_dir], cwd=WS)
         ES = json.loads(es_dir.read_text(encoding="utf-8")) if rc2 == 0 and es_dir.exists() else {}
         T = E.get("tani", {})

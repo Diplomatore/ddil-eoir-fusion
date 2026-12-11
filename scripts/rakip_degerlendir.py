@@ -14,7 +14,7 @@ Bu betik rakibin kendi ortamında (sys.path'e repo) AYRI süreçte koşar: CFT `
 `ultralytics`'i aynı süreçte çakışır.
 
 Kullanım:
-  python rakip_degerlendir.py --rakip yolov8_dual --repo rakip/yolov11rgbt --agirlik best.pt \
+  python rakip_degerlendir.py --rakip yolov8_dual --repo baselines/yolov11rgbt --agirlik best.pt \
       --bolum-dir data/m3fd/sahne/val --imgsz 640 --senaryolar hepsi --cikti RUN/degerlendirme
 
 H11 (2026-12-08) SEÇMELİ ek dolgu senaryoları (bozulma.EK_SENARYOLAR: paket_kaybi_p{30,50}_{gri,satir}): `--ek-senaryolar
@@ -42,7 +42,7 @@ from pathlib import Path
 
 import numpy as np
 
-# Y1/Y6 (rakip/YAMALAR.md): kaldırılmış numpy takma adları (aynı davranış) — np.object yalnız yoksa eklenir
+# Y1/Y6 (baselines/PATCHES.md): kaldırılmış numpy takma adları (aynı davranış) — np.object yalnız yoksa eklenir
 if not hasattr(np, "trapz"):
     np.trapz = np.trapezoid
 for _ad, _tip in (("int", int), ("float", float), ("bool", bool)):  # CFT eski numpy takma adları

@@ -8,7 +8,7 @@ DAMGA (.done) + BİLDİRİM satırı (runs/BILDIRIM.log) yazar.
 
 Kullanım:
   python kosum.py --kok <WS> --varyant baseline --seed 0 --etiket "PatchTST resmi" \
-      -- python rakip/run.py --seed 0 --out {RUN_DIR}/metrics.json
+      -- python baselines/run.py --seed 0 --out {RUN_DIR}/metrics.json
 
   {RUN_DIR} yer tutucusu komutta run klasörünün mutlak yoluna çevrilir. Koşulan komut
   metrics.json'ı {RUN_DIR}/metrics.json'a düz bir JSON sözlük olarak yazmalıdır:

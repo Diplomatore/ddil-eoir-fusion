@@ -2,7 +2,7 @@
 """K5 test kilidi belirteci — YALNIZ ŞEF çalıştırır (deney-yürütücü çalıştırmaz).
 
   durum   belirteç var mı, finalist dosyaları değişmiş mi
-  ac      kuyruk/K5_TEST_KILIDI.json yazar: finalist dosyalarının (sonuclar/k5-finalistler.md, scripts/k5/k5_modeller.py) sha256'sı,
+  ac      queues/K5_TEST_KILIDI.json yazar: finalist dosyalarının (results/k5-finalistler.md, scripts/k5/k5_modeller.py) sha256'sı,
           açan, zaman. Köprü (k5_degerlendir.py, damsdet_kos.py) test/OOD bölümünü ancak DDIL_TEST_KILIDI=ACIK ortamı + bu belirteç +
           sha eşleşmesiyle açar. Colab için aynı dosya Drive'daki k5 köküne kopyalanır (defter hücre 1 denetler).
 Kullanım: env/.venv/Scripts/python.exe scripts/k5/k5_kilit.py durum | ac --acan sef

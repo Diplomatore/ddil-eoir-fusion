@@ -1,6 +1,6 @@
 task: detect
 mode: train
-model: <DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/rakip/yolov11rgbt/ultralytics/cfg/models/v8-RGBT/yolov8n-RGBT-midfusion.yaml
+model: <DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/baselines/yolov11rgbt/ultralytics/cfg/models/v8-RGBT/yolov8n-RGBT-midfusion.yaml
 data: /content/gorunum/rgbt/lit8020/dual.yaml
 epochs: 300
 time: null

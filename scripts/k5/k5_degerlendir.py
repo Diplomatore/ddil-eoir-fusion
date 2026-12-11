@@ -6,14 +6,14 @@ Alt komutlar (hepsi kuyruk satırı; {RUN_DIR}/metrics.json standart şema):
                rakip_degerlendir.main() SÜREÇ İÇİ (h11/h13 deseni; dosya değişmez). Ek ölçüler (aynı tam tespit listesiyle):
                M3FD test → segment-ayrık alt kümeler (R5: train'e göre 456 = birincil; train∪val'e göre 340 = sıkı);
                OOD → coco_cikar.json (ortak olmayan GT çıkarılmış) ikinci mAP; FLIR'de Bus/Truck→Car duyarlılık satırı.
-  kahin        --model h01|dual --seed s --kol noop|K0     H13 kâhin kancası (scripts/analiz/h13_kahin_dolgu.cmd_degerlendir)
-  kodek-hazirla --boru yolo|cft                           H15 kodek önbelleği TEST için (h15_kodek.cmd_hazirla; Kol Z = Z-a sabit)
-  kodek        --model <h11 anahtarı>                      H15 kodek senaryoları (h15_kodek.cmd_degerlendir)
-  kodek-kahin  --seed s --kol K0                           H15 kodek × H13 kâhin (h15_kodek.cmd_kahin)
+  kahin        --model h01|dual --seed s --kol noop|K0     H13 kâhin kancası (scripts/analysis/h13_kahin_dolgu.cmd_degerlendir)
+  kodek-hazirla --boru yolo|cft                           H15 kodek önbelleği TEST için (h15_codec.cmd_hazirla; Kol Z = Z-a sabit)
+  kodek        --model <h11 anahtarı>                      H15 kodek senaryoları (h15_codec.cmd_degerlendir)
+  kodek-kahin  --seed s --kol K0                           H15 kodek × H13 kâhin (h15_codec.cmd_kahin)
   d5           --model kolA_s0_best ...                    H04 D5 ikincil satırı (best.pt) — YALNIZ VAL
 
 TEST KİLİDİ (deney-sozlesmesi M4/D1): test/OOD bölümleri yalnız (i) DDIL_TEST_KILIDI=ACIK ortamı ve (ii) şefin yazdığı
-kuyruk/K5_TEST_KILIDI.json belirteci (finalist dosyalarının sha256'sı ŞİMDİKİ dosyalarla aynı) birlikte varsa açılır.
+queues/K5_TEST_KILIDI.json belirteci (finalist dosyalarının sha256'sı ŞİMDİKİ dosyalarla aynı) birlikte varsa açılır.
 Bu betik kilidi AÇMAZ; ortamı şef kuyruğu başlatırken verir. Test koşumunda anahtarlar test_<metrik>, varyant '-test' son ekli.
 Test metriği yanlışlıkla val anahtarıyla yazılmaz (assert). Sessiz CPU düşüşü yok (--cihaz cuda* iken CUDA yoksa rc 97).
 """
@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 
 WS = Path(__file__).resolve().parents[2]
-for _p in (str(WS), str(WS / "scripts"), str(WS / "scripts" / "analiz"), str(WS / "varyantlar" / "h11_dolgu"), str(WS / "scripts" / "k5")):
+for _p in (str(WS), str(WS / "scripts"), str(WS / "scripts" / "analysis"), str(WS / "variants" / "h11_padding"), str(WS / "scripts" / "k5")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -44,10 +44,10 @@ SEGAYRIK = {"segayrik_train": WS / "data" / "splits" / "m3fd_sahne_test_segayrik
             "segayrik_trainval": WS / "data" / "splits" / "m3fd_sahne_test_segayrik_trainval.txt"}
 KOMSU = {"m3fd_test": WS / "data" / "splits" / "m3fd_sahne_test_komsu.json",
          "m3fd_val": WS / "data" / "splits" / "m3fd_sahne_val_komsu.json"}
-BELIRTEC = WS / "kuyruk" / "K5_TEST_KILIDI.json"
-FINALIST_DOSYALARI = [WS / "sonuclar" / "k5-finalistler.md", WS / "sonuclar" / "k5-finalistler.json", WS / "scripts" / "k5" / "k5_modeller.py"]
+BELIRTEC = WS / "queues" / "K5_TEST_KILIDI.json"
+FINALIST_DOSYALARI = [WS / "results" / "k5-finalistler.md", WS / "results" / "k5-finalistler.json", WS / "scripts" / "k5" / "k5_modeller.py"]
 ONBELLEK_TEST = WS / "data" / "kodek_onbellek_test"
-REPO = {"cft": WS / "rakip" / "cft", "yolov8": WS / "rakip" / "yolov11rgbt"}
+REPO = {"cft": WS / "baselines" / "cft", "yolov8": WS / "baselines" / "yolov11rgbt"}
 
 
 def sha256(p):
@@ -203,10 +203,10 @@ def cmd_model(a, d5=False):
     agirlik, run = KM.agirlik_yolu(M, WS)
     assert agirlik.exists(), f"ağırlık yok: {agirlik}"
     ag_sha = sha256(agirlik)
-    FJ = json.loads((WS / "sonuclar" / "k5-finalistler.json").read_text(encoding="utf-8"))
+    FJ = json.loads((WS / "results" / "k5-finalistler.json").read_text(encoding="utf-8"))
     beklenen = FJ["d5_val" if d5 else "modeller"][a.model]["agirlik_sha256"]
     if ag_sha != beklenen:
-        raise SystemExit(f"DUR: {a.model} ağırlık sha256 {ag_sha[:12]} ≠ finalist kaydı {beklenen[:12]} (sonuclar/k5-finalistler.json)")
+        raise SystemExit(f"DUR: {a.model} ağırlık sha256 {ag_sha[:12]} ≠ finalist kaydı {beklenen[:12]} (results/k5-finalistler.json)")
     senaryolar = senaryo_listesi(a.senaryolar, M)
     if a.veri in ("llvip", "flir"):
         senaryolar = [s for s in senaryolar if s in KM.SENARYO_KUMELERI["ana"]]   # OOD: 9 ana senaryo (kullanıcı onayı 2026-12-08)
@@ -375,7 +375,7 @@ def cmd_kahin(a):
 
 
 def h15_test_kur(H15, bolum, komsu_yol=None, segment_sec=None):
-    """h15_kodek'i TEST bölümüne yönlendirir (yalnız bu süreçte, bellekte; dosya değişmez): görüntü listesi + Kol Z segmentleri.
+    """h15_codec'i TEST bölümüne yönlendirir (yalnız bu süreçte, bellekte; dosya değişmez): görüntü listesi + Kol Z segmentleri.
     Segment = komşu eşlemesindeki EME segmenti (val'de bu tanım H15'in BLOK_META segmentleriyle birebir aynı: 10/10, denetlendi).
     segment_sec (yalnız duman): bu segment numaralarının kareleri."""
     coco = json.loads((Path(bolum) / "coco.json").read_text(encoding="utf-8"))
@@ -401,7 +401,7 @@ def h15_test_kur(H15, bolum, komsu_yol=None, segment_sec=None):
 def cmd_kodek_hazirla(a):
     belirtec = kilit_denetle(a.veri, a.run_dir)
     rd_yukle(a.rd_yol)
-    import h15_kodek as H15
+    import h15_codec as H15
     bolum = BOLUM[a.veri]
     h15_test_kur(H15, bolum)
     kok = ONBELLEK_TEST / a.boru
@@ -440,7 +440,7 @@ def cmd_kodek(a):
     belirtec = kilit_denetle(a.veri, a.run_dir)
     cihaz_denetle(a.cihaz)
     rd_yukle(a.rd_yol)
-    import h15_kodek as H15
+    import h15_codec as H15
     from modeller import MODELLER as H11M
     boru = "cft" if H11M[a.model]["rakip"] == "cft" else "yolo"
     if a.veri in KILITLI:
@@ -460,7 +460,7 @@ def cmd_kodek_kahin(a):
     belirtec = kilit_denetle(a.veri, a.run_dir)
     cihaz_denetle(a.cihaz)
     rd_yukle(a.rd_yol)
-    import h15_kodek as H15
+    import h15_codec as H15
     if a.veri in KILITLI:
         onbellek_bekle("yolo")
     ic = ic_dizin(a.run_dir)

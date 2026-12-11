@@ -7,25 +7,25 @@ Rakipler:
   yolov8_dual  çift-akış YOLOv8n orta-füzyon (P3/P4/P5 kanal BİRLEŞTİRME) — wandahangFY/YOLOv11-RGBT @ 9cc2e20
   yolov8_rgb   YOLOv8n yalnız RGB (aynı çatal, aynı eğitim ayarları)
   yolov8_ir    YOLOv8n yalnız IR  (aynı çatal, aynı eğitim ayarları)
-  yolov8_dual_md  K4 H01: yolov8_dual + eğitimde modalite-dropout (varyantlar/h01_modalite_dropout/egit.py;
+  yolov8_dual_md  K4 H01: yolov8_dual + eğitimde modalite-dropout (variants/h01_modality_dropout/egit.py;
                --modalite-dropout p_d, vars. 0.30 = RGB %15 + IR %15). Değerlendirme yolov8_dual ile AYNI yoldan.
                Yalnız bu kolda metrics.json'a türetilmiş alanlar eklenir (aşağıda); diğer kolların çıktısı değişmez.
   yolov8_dual_kapi  K4 H02: yolov8_dual_md (AYNI modalite-dropout) + katman 21–23 Concat → UzamsalKapiConcat
-               (varyantlar/h02_uzamsal_kapi/egit.py). Değerlendirme aynı ortak değerlendiriciyle, best.pt'nin kapı
-               sınıfını içe aktaran sarmalayıcıdan (varyantlar/h02_uzamsal_kapi/degerlendir.py; ek çıktı
+               (variants/h02_spatial_gate/egit.py). Değerlendirme aynı ortak değerlendiriciyle, best.pt'nin kapı
+               sınıfını içe aktaran sarmalayıcıdan (variants/h02_spatial_gate/degerlendir.py; ek çıktı
                degerlendirme/kapi_ozet.json). metrics.json: H01 türetilmiş alanları + kapi_ozdeslik_maks_fark +
                val_kapi_orani_p3__paket_kaybi_p50 (mekanizma metriği). Diğer kolların çıktısı değişmez.
   yolov8_dual_md_dilim  K4 H05: yolov8_dual_md ile AYNI u çekilişi, eşit bütçe (p_d 0.30); her modalitenin bozulduğu
                görüntülerin yarısında (--dilim-pay 0.5) tam sıfırlama yerine kare-blok ızgarası kısmen sıfırlanır
-               (varyantlar/h05_dilim_dropout/egit.py DilimTrainer). Değerlendirme yolov8_dual ile AYNI yoldan.
+               (variants/h05_slice_dropout/egit.py DilimTrainer). Değerlendirme yolov8_dual ile AYNI yoldan.
                metrics.json: H01 türetilmiş alanları + val_map50_paket_p30_eksi_p50 (kart tavanı (f)) + md_* sayaçları
                (egitim/md_sayim.json'dan: mod oranları, ikisi birden, blok piksel oranı, tam genişlik bant oranı).
   yolov8_dual_md_dilim_kapi  K4 H06: yolov8_dual_md_dilim (H05 DilimTrainer.preprocess_batch, AYNI argümanlar) + H02 kapısı
-               (KapiTrainer.get_model) → varyantlar/h06_dilim_kapi/egit.py. Değerlendirme H02 sarmalayıcısıyla (kapi_ozet.json).
+               (KapiTrainer.get_model) → variants/h06_slice_gate/egit.py. Değerlendirme H02 sarmalayıcısıyla (kapi_ozet.json).
                metrics.json: H05 alanları + H02 kapı alanları.
   yolov8_dual_rgbcoco / yolov8_dual_rgbcoco_md / yolov8_rgb_coco  K4 H07: RGB dalı (katman 2–10) COCO yolov8n.pt ile
                başlatılır (Kol N dropout'suz, Kol D H01 dropout'lu); tanı kolu RGB-only, Ultralytics standart aktarımı
-               (varyantlar/h07_baskinlik_rgbcoco/egit.py, sha256 pinli ağırlık). Değerlendirme yolov8_dual / yolov8_rgb ile
+               (variants/h07_dominance_rgbcoco/egit.py, sha256 pinli ağırlık). Değerlendirme yolov8_dual / yolov8_rgb ile
                aynı yoldan. metrics.json: + h07_yuklenen_tensor, h07_agirlik_pin_ok; dual kollarda val_baskinlik_D =
                tutma(rgb_karartma) − tutma(ir_karartma) (H07 kartı D).
 Bölmeler: sahne (ANA) · lit8020 (yalnız YOLOv8n kalibrasyonu; val = rastgele %20) · duman (m3fd_duman, kod yolu)
@@ -41,7 +41,7 @@ metrics.json (mAP'ler YÜZDE, 0–100; R2 kapı komutu yüzde ölçeğinde):
   degerlendirme_sure_sn, en_iyi_epoch, epoch_sayisi, cihaz (metin)
   [yalnız yolov8_dual_md] val_map50_karartma_ort = ort(rgb_karartma, ir_karartma); val_map50_paket_ort =
   ort(paket_kaybi_p30, p50); val_map50_gorulmemis_ort = ort(p30, p50, gurultu, bulaniklik, sis, ir_kontrast_kaybi)
-  (H01 kartı: s0 kapısı + "eğitimde görülmemiş bozulma ort."; kuyruk/k4-h01.beklenti.json bunlara bağlı)
+  (H01 kartı: s0 kapısı + "eğitimde görülmemiş bozulma ort."; queues/k4-h01.beklenti.json bunlara bağlı)
 TEST metriği bu dosyaya ASLA yazılmaz. `--test` (K5) yalnız DDIL_TEST_KILIDI=ACIK ortam değişkeniyle açılır ve
 sonuçları {RUN_DIR}/test_kilitli.json'a yazar.
 
@@ -72,19 +72,19 @@ sys.path.insert(0, str(BURADA))
 from bozulma import BOZULMALAR, SENARYOLAR, ozet_metrikleri  # noqa: E402
 import m3fd_gorunum  # noqa: E402
 
-REPO = {"cft": WS / "rakip" / "cft", "yolov8": WS / "rakip" / "yolov11rgbt"}
-MD_EGIT = WS / "varyantlar" / "h01_modalite_dropout" / "egit.py"   # K4 H01 (yolov8_dual_md)
+REPO = {"cft": WS / "baselines" / "cft", "yolov8": WS / "baselines" / "yolov11rgbt"}
+MD_EGIT = WS / "variants" / "h01_modality_dropout" / "egit.py"   # K4 H01 (yolov8_dual_md)
 MD_VARSAYILAN = 0.30                                               # H01 kartı p_d
-KAPI_EGIT = WS / "varyantlar" / "h02_uzamsal_kapi" / "egit.py"          # K4 H02 (yolov8_dual_kapi)
-KAPI_DEGERLENDIR = WS / "varyantlar" / "h02_uzamsal_kapi" / "degerlendir.py"
-KAPI_MODUL = "varyantlar.h02_uzamsal_kapi.moduller"                     # best.pt pickle sınıf yolu (--ek-modul)
-DILIM_EGIT = WS / "varyantlar" / "h05_dilim_dropout" / "egit.py"        # K4 H05 (yolov8_dual_md_dilim)
+KAPI_EGIT = WS / "variants" / "h02_spatial_gate" / "egit.py"          # K4 H02 (yolov8_dual_kapi)
+KAPI_DEGERLENDIR = WS / "variants" / "h02_spatial_gate" / "degerlendir.py"
+KAPI_MODUL = "variants.h02_spatial_gate.moduller"                     # best.pt pickle sınıf yolu (--ek-modul)
+DILIM_EGIT = WS / "variants" / "h05_slice_dropout" / "egit.py"        # K4 H05 (yolov8_dual_md_dilim)
 DILIM_PAY_VARSAYILAN = 0.5                                              # H05 kartı: bozma bütçesinin blok payı
-DILIMKAPI_EGIT = WS / "varyantlar" / "h06_dilim_kapi" / "egit.py"       # K4 H06 (yolov8_dual_md_dilim_kapi)
-H07_EGIT = WS / "varyantlar" / "h07_baskinlik_rgbcoco" / "egit.py"      # K4 H07 (yolov8_dual_rgbcoco[_md], yolov8_rgb_coco)
+DILIMKAPI_EGIT = WS / "variants" / "h06_slice_gate" / "egit.py"       # K4 H06 (yolov8_dual_md_dilim_kapi)
+H07_EGIT = WS / "variants" / "h07_dominance_rgbcoco" / "egit.py"      # K4 H07 (yolov8_dual_rgbcoco[_md], yolov8_rgb_coco)
 H07_KOLLAR = {"yolov8_dual_rgbcoco": ("dual", "rgbdal"), "yolov8_dual_rgbcoco_md": ("dual", "rgbdal"),
               "yolov8_rgb_coco": ("rgb", "tum")}                         # rakip → (kol, --h07-mod)
-CFT_AGIRLIK = WS / "rakip" / "agirliklar" / "yolov5l.pt"   # README "yolov5 weights (pre-train)" — yolov5l (Drive)
+CFT_AGIRLIK = WS / "baselines" / "agirliklar" / "yolov5l.pt"   # README "yolov5 weights (pre-train)" — yolov5l (Drive)
 CFT_MODEL = REPO["cft"] / "models" / "transformer" / "yolov5l_fusion_transformerx3_FLIR_aligned.yaml"  # nc yeniden yazılır
 CFT_HYP = REPO["cft"] / "data" / "hyp.scratch.yaml"
 SINIFLAR = m3fd_gorunum.SINIFLAR
@@ -211,7 +211,7 @@ def main():
     ap.add_argument("--cache", default=None,
                     help="YOLOv8: False|ram|disk (vars. False — Wan vd. 2025 checkpoint train_args ile aynı). "
                          "DİKKAT: 'ram' çatalda mozaik eş tamponunu dondurur ve sonucu DEĞİŞTİRİR "
-                         "(rakip/TESHIS-kalib-2026-12-06.md; upstream düzeltmesi 8.3.129 PR #20474 çatalda yok)")
+                         "(baselines/DIAGNOSIS-calib-2026-12-06.md; upstream düzeltmesi 8.3.129 PR #20474 çatalda yok)")
     ap.add_argument("--close-mosaic", type=int, default=None,
                     help="YOLOv8: vars. 10 (train_RGBT.py örneği). Wan'ın yayımlanan M3FD checkpoint'leri: 0")
     ap.add_argument("--modalite-dropout", type=float, default=None,
@@ -307,8 +307,8 @@ def main():
         yerel.mkdir(parents=True, exist_ok=True)
         if aile == "cft":
             if not CFT_AGIRLIK.exists():
-                raise SystemExit(f"HATA: CFT ön-eğitim ağırlığı yok: {CFT_AGIRLIK} (rakip/KURULUM.md: gdown 12OFGLF73CqTgOCMJAycZ8lB4eW19D0nb)")
-            # model yaml: repo yaml'ı nc=6 ile yerel kopyaya yazılır (rakip/ değişmez)
+                raise SystemExit(f"HATA: CFT ön-eğitim ağırlığı yok: {CFT_AGIRLIK} (baselines/SETUP.md: gdown 12OFGLF73CqTgOCMJAycZ8lB4eW19D0nb)")
+            # model yaml: repo yaml'ı nc=6 ile yerel kopyaya yazılır (baselines/ değişmez)
             import yaml
             my = yaml.safe_load(CFT_MODEL.read_text(encoding="utf-8"))
             my["nc"] = len(SINIFLAR)

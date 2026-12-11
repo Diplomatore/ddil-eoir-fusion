@@ -1,12 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-leaderboard.py — runs/*/ damgalarını tek tabloya toplar (sonuclar/leaderboard.csv) ve
+leaderboard.py — runs/*/ damgalarını tek tabloya toplar (results/leaderboard.csv) ve
 varyant bazında özet çıkarır (ortalama ± std, n seed, baseline'a göre fark, eşleştirilmiş test).
 
 Kullanım:
   python leaderboard.py --kok deney_workspace/5-1-etth1 --metrik mse --yon min
-  python leaderboard.py --kok <ws> --metrik accuracy --yon max --baseline baseline --md sonuclar/leaderboard.md
+  python leaderboard.py --kok <ws> --metrik accuracy --yon max --baseline baseline --md results/leaderboard.md
 
 Kurallar (deney-sozlesmesi.md):
   * Yalnız damgalı (.done, rc=0, metrics_var) koşumlar tabloya girer; yarım koşum girmez.
@@ -130,7 +130,7 @@ def main():
     p.add_argument("--kok", required=True); p.add_argument("--metrik", required=True)
     p.add_argument("--yon", choices=["max", "min"], default="max")
     p.add_argument("--baseline", default="baseline")
-    p.add_argument("--csv", default="sonuclar/leaderboard.csv"); p.add_argument("--md", default="sonuclar/leaderboard.md")
+    p.add_argument("--csv", default="results/leaderboard.csv"); p.add_argument("--md", default="results/leaderboard.md")
     a = p.parse_args()
     kok = Path(a.kok).resolve()
     satirlar = topla(kok)

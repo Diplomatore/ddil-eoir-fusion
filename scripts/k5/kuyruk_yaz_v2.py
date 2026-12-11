@@ -39,10 +39,10 @@ def main():
     for ad in ("k5-l4", "k5-yerel-yolo", "k5-yerel-cft"):   # aynı oturumda, HİÇ BAŞLATILMADAN yeniden üretim (kâhin dumanı eklendi)
         if not (WS / "runs" / "kuyruklar" / f"{ad}.baslat.json").exists():
             for uz in (".jsonl", ".beklenti.json"):
-                (WS / "kuyruk" / f"{ad}{uz}").unlink(missing_ok=True)
+                (WS / "queues" / f"{ad}{uz}").unlink(missing_ok=True)
     for ad in ("k5-m3fd-test", "k5-d5-val", "k5-ood"):
         for uz in (".jsonl", ".beklenti.json"):
-            p = WS / "kuyruk" / f"{ad}{uz}"
+            p = WS / "queues" / f"{ad}{uz}"
             if p.exists():
                 p.rename(p.with_name(p.name + ".IPTAL-2026-12-09b"))
     m3 = S["k5-m3fd-test"]
@@ -98,7 +98,7 @@ def main():
     R_y = kurallar(yolo, R_m3, G_m3)
     R_c = kurallar(cft, R_m3 + D5R, [r for r in G_m3 if r["tur"] != "farkli_seedler_farkli"] + [{"tur": "farkli_seedler_farkli"}])
     ortak = ("v2 bölüşüm (2026-12-09 ~14:30, şef/kullanıcı süre kararı); satır komutları ve aralık kaynakları kuyruk_yaz.py v1 ile AYNI "
-             "(v1 dosyaları başlatılmadan '.IPTAL-2026-12-09b' oldu). Test satırları DDIL_TEST_KILIDI=ACIK + kuyruk/K5_TEST_KILIDI.json ister. ")
+             "(v1 dosyaları başlatılmadan '.IPTAL-2026-12-09b' oldu). Test satırları DDIL_TEST_KILIDI=ACIK + queues/K5_TEST_KILIDI.json ister. ")
     A1 = [dict(r, n=4) if r["tur"] == "min_kosum" else r for r in B["k5-ood"]["asama"]["1"]["kurallar"]]
     yaz = [("k5-l4", l4, {"_aciklama": ortak + "Colab L4 --paralel N (sonuç-nötr: değerlendirme yalnız çıkarım; aynı GPU'da eşzamanlı süreçler "
                           "deterministik çıktıyı değiştirmez — yerel ölçüm 2026-12-09: YOLO N=1/2/3 eşzamanlı, val mAP50 aynı 33.35). "

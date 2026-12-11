@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """K5 TEST TAHLİLİ — test koşumları BİTTİKTEN sonra yalnız mevcut çıktılar (metrics.json + preds) okunur; MODEL ÇIKARIMI YOK.
 
-Kaynak plan: sonuclar/k5-finalistler.md §3–§5 (ön-kayıtlı). Bu betik testi yeniden koşmaz; yalnız toplar ve istatistik üretir.
+Kaynak plan: results/k5-finalistler.md §3–§5 (ön-kayıtlı). Bu betik testi yeniden koşmaz; yalnız toplar ve istatistik üretir.
   * Nokta tahminleri: her koşumun metrics.json'u (COCO yolu, değerlendiricinin kendi sonucu).
   * Seed-eşli fark: Δ̄ ± sd, eşleştirilmiş t (df=2, scipy), işaret k/3. H07 ΔD: kart tanımı (Welch, Kol N vs taban).
   * Blok-bootstrap %95 GA (yüzdelik, 2000, rng 0): M3FD test blok = EME video segmenti (24); LLVIP = ardışık kimlik koşusu,
@@ -9,7 +9,7 @@ Kaynak plan: sonuclar/k5-finalistler.md §3–§5 (ön-kayıtlı). Bu betik test
     Bootstrap preds düzeyinde (AgirlikliBlokAP = tur_tahlil.BlokAP eşdeğeri, blok çokluk ağırlıklı; güven kesimi yüzünden metrics.json'dan birkaç puan sapabilir → ikisi de raporlanır).
   * Holm: T1 (m=4) ve T2 (m=4) aileleri; "testte doğrulandı" = Holm p<0.05 VE GA 0'ı dışlar.
   * GF (∪+NMS, gec_fuzyon.gf_nms) test preds'inden, seed-eşli (RGB s ∪ IR s); betimleyici.
-Kullanım: env/.venv/Scripts/python.exe -X utf8 scripts/k5/k5_tahlil.py --cikti sonuclar/analiz/k5_tahlil.json [--bootstrap 2000]
+Kullanım: env/.venv/Scripts/python.exe -X utf8 scripts/k5/k5_tahlil.py --cikti results/analysis/k5_tahlil.json [--bootstrap 2000]
 """
 import argparse
 import json
@@ -22,12 +22,12 @@ import numpy as np
 from scipy import stats
 
 WS = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(WS / "scripts" / "analiz"))
+sys.path.insert(0, str(WS / "scripts" / "analysis"))
 import hata_kirilim as hk  # noqa: E402
 import gec_fuzyon as gf  # noqa: E402
 # (BlokAP yerine ağırlıklı eşdeğeri aşağıda: AgirlikliBlokAP)
 
-L4 = WS / "sonuclar" / "_gelen" / "k5-l4" / "runs"
+L4 = WS / "results" / "colab" / "k5-l4" / "runs"
 LOC = WS / "runs"
 DDIL = gf.DDIL_ALT
 BOZ = gf.BOZULMALAR
@@ -139,7 +139,7 @@ def ood_bloklar(coco_gt, L):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cikti", default=str(WS / "sonuclar" / "analiz" / "k5_tahlil.json"))
+    ap.add_argument("--cikti", default=str(WS / "results" / "analysis" / "k5_tahlil.json"))
     ap.add_argument("--bootstrap", type=int, default=2000)
     ap.add_argument("--atla-preds", action="store_true")
     a = ap.parse_args()
@@ -172,7 +172,7 @@ def main():
     O["cihaz"] = {f"{a_}|{b_}": sorted({str(m.get("cihaz", "?"))[:40] for m in v}) for (a_, b_), v in M.items()}
 
     # ------------------------------------------------------------------ val (metrics.json, aynı koşum kimlikleri)
-    F = json.loads((WS / "sonuclar" / "k5-finalistler.json").read_text(encoding="utf-8"))["modeller"]
+    F = json.loads((WS / "results" / "k5-finalistler.json").read_text(encoding="utf-8"))["modeller"]
     for mo in M3:
         vs = [ozet(met(LOC / F[f"{mo}_s{s}"]["run"]), on="val") for s in SEED]
         O["val"][mo] = {k: ms([v[k] for v in vs]) for k in vs[0] if vs[0][k] is not None}

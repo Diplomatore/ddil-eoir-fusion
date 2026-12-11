@@ -1,7 +1,7 @@
 """README figures (hero + padding ladder), light and dark SVG.
 
 Reads ONLY files inside this repository:
-  sonuclar/analiz/k5_tahlil.json   (K5 test analysis, frozen)
+  results/analysis/k5_tahlil.json   (K5 test analysis, frozen)
 Writes:
   assets/hero_light.svg, assets/hero_dark.svg
   assets/ladder_light.svg, assets/ladder_dark.svg
@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "sonuclar" / "analiz" / "k5_tahlil.json"
+SRC = ROOT / "results" / "analysis" / "k5_tahlil.json"
 OUT = ROOT / "assets"
 K5 = json.loads(SRC.read_text(encoding="utf-8"))
 
@@ -34,7 +34,7 @@ def get(path: str, fig: str) -> float:
     for key in path.split("/"):
         node = node[key]
     val = float(node)
-    ROWS.append((fig, "sonuclar/analiz/k5_tahlil.json:" + path, val))
+    ROWS.append((fig, "results/analysis/k5_tahlil.json:" + path, val))
     return val
 
 

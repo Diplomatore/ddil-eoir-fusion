@@ -52,7 +52,7 @@ def kos(cmd, **kw):
     return p.wait()
 '''
 
-ORTAK_2 = r'''# 2) Donanım: yalnız NVIDIA L4 (konu.md — karşılaştırılan TÜM koşumlar aynı sınıfta). L4 değilse DUR.
+ORTAK_2 = r'''# 2) Donanım: yalnız NVIDIA L4 (topic.md — karşılaştırılan TÜM koşumlar aynı sınıfta). L4 değilse DUR.
 gpu = subprocess.run(['nvidia-smi', '--query-gpu=name,memory.total,driver_version', '--format=csv,noheader'],
                      capture_output=True, text=True).stdout.strip()
 print(subprocess.run(['nvidia-smi'], capture_output=True, text=True).stdout)
@@ -98,12 +98,12 @@ print(json.dumps(ortam, indent=1, ensure_ascii=False))
 for k, v in {'python': '3.11', 'torch': '2.5.1','torchvision': '0.20.1', 'numpy': '2.4.6', 'timm': '1.0.31'}.items():
     assert str(ortam[k]).startswith(v), f'{k} pinli sürüm değil: {ortam[k]} ≠ {v} (kurulum hücresini tekrar çalıştır)'
 assert ortam['cuda_var'] and 'L4' in ortam['cihaz'], f'torch CUDA/L4 görmüyor: {ortam}'
-# rakip kodu bütünlüğü: paket SHA256 listesiyle rakip/ dosyaları (değiştirilmemiş olmalı — R2)
+# rakip kodu bütünlüğü: paket SHA256 listesiyle baselines/ dosyaları (değiştirilmemiş olmalı — R2)
 paket = json.loads((KOK / 'PAKET.json').read_text(encoding='utf-8'))
-bozuk = [ad for ad, h in paket['dosyalar'].items() if ad.startswith('rakip/') and
+bozuk = [ad for ad, h in paket['dosyalar'].items() if ad.startswith('baselines/') and
          hashlib.sha256((KOK / ad).read_bytes()).hexdigest() != h]
-assert not bozuk, f'rakip/ dosyaları paketten farklı (R2 ihlali?): {bozuk[:5]}'
-print('rakip/ bütünlüğü doğrulandı:', sum(1 for a in paket['dosyalar'] if a.startswith('rakip/')), 'dosya')
+assert not bozuk, f'baselines/ dosyaları paketten farklı (R2 ihlali?): {bozuk[:5]}'
+print('baselines/ bütünlüğü doğrulandı:', sum(1 for a in paket['dosyalar'] if a.startswith('baselines/')), 'dosya')
 ortam.update({'nvidia_smi': gpu, 'zaman': time.strftime('%Y-%m-%dT%H:%M:%S'), 'paket_surum': paket['surum']})
 pathlib.Path('env').mkdir(exist_ok=True)
 pathlib.Path(f'env/ortam-colab-{AD}.json').write_text(json.dumps(ortam, indent=1, ensure_ascii=False), encoding='utf-8')
@@ -191,7 +191,7 @@ else:
     rc = kos(['python', 'orkestra/kuyruk.py', '--kok', '.', 'kos', AD, '--kademeli', '--paralel', '1'])
     print(f'\nkuyruk rc={rc} · süre {(time.time() - t0) / 3600:.2f} sa  (0=hepsi başarılı, 1=başarısız koşum var, 3=aşama kapısında DURDU)')
     if rc == 3:
-        print(f'Aşama kapısı İHLAL → sonuclar/beklenti-{AD}-asama*.md. Sonraki aşama başlatılmadı. Hücre 6 ile zipla, şefe getir.')
+        print(f'Aşama kapısı İHLAL → results/beklenti-{AD}-asama*.md. Sonraki aşama başlatılmadı. Hücre 6 ile zipla, şefe getir.')
 '''
 
 ORTAK_5B_MD = r'''### 5b) DEVAM — oturum koptuysa kendiliğinden devreye girer (normal akışta hiçbir şey yapmaz)
@@ -207,7 +207,7 @@ def damga(ad):
     p = KL / f'{ad}.KUYRUK.done'
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
 
-devamlar = sorted((p.stem for p in (KOK / 'kuyruk').glob(f'{AD}-devam*.jsonl')), key=lambda a: int(a.rsplit('devam', 1)[1]))
+devamlar = sorted((p.stem for p in (KOK / 'queues').glob(f'{AD}-devam*.jsonl')), key=lambda a: int(a.rsplit('devam', 1)[1]))
 aile = [AD] + devamlar
 son = aile[-1]
 durdu = [k for k in aile if damga(k) and damga(k).get('durduruldu_asama') is not None]
@@ -224,7 +224,7 @@ def basarili():                        # (varyant, seed) → kuyruk adı  (bu ai
     return s
 
 def kapi_gecti(k):
-    for p in (KOK / 'sonuclar').glob(f'beklenti-{AD}*-asama{k}.md'):
+    for p in (KOK / 'results').glob(f'beklenti-{AD}*-asama{k}.md'):
         if 'GEÇTİ' in p.read_text(encoding='utf-8').splitlines()[0]:
             return True
     return False
@@ -239,7 +239,7 @@ elif not baslamis:
     print(f'{son} rc={rc}')
 else:
     kos(['python', 'orkestra/kosum.py', '--kok', '.', 'durum', '--yetim-damgala'])
-    satirlar = [json.loads(l) for l in open(f'kuyruk/{AD}.jsonl', encoding='utf-8') if l.strip() and not l.startswith('#')]
+    satirlar = [json.loads(l) for l in open(f'queues/{AD}.jsonl', encoding='utf-8') if l.strip() and not l.startswith('#')]
     asamalar = sorted({int(j.get('asama', 3)) for j in satirlar})
     B = basarili()
     kalan, dur = [], False
@@ -266,8 +266,8 @@ else:
         print('kalan koşum yok → hücre 6')
     else:
         YENI = f'{AD}-devam{len(devamlar) + 1}'
-        (KOK / 'kuyruk' / f'{YENI}.jsonl').write_text(''.join(json.dumps(j, ensure_ascii=False) + '\n' for j in kalan), encoding='utf-8')
-        shutil.copyfile(KOK / 'kuyruk' / f'{AD}.beklenti.json', KOK / 'kuyruk' / f'{YENI}.beklenti.json')
+        (KOK / 'queues' / f'{YENI}.jsonl').write_text(''.join(json.dumps(j, ensure_ascii=False) + '\n' for j in kalan), encoding='utf-8')
+        shutil.copyfile(KOK / 'queues' / f'{AD}.beklenti.json', KOK / 'queues' / f'{YENI}.beklenti.json')
         print(f'{YENI}: {len(kalan)} satır →', [(j['varyant'], j['seed']) for j in kalan])
         t0 = time.time()
         rc = kos(['python', 'orkestra/kuyruk.py', '--kok', '.', 'kos', YENI, '--kademeli', '--paralel', '1'])
@@ -277,13 +277,13 @@ else:
 ORTAK_6 = r'''# 6) Durum + son aşama kural raporu + §6 özel tavan kuralları (bilgi; karar verici replikasyon kapısını şef yerelde koşar) + sonuç zip'i
 kos(['python', 'orkestra/kosum.py', '--kok', '.', 'durum'])
 kos(['python', 'orkestra/kuyruk.py', '--kok', '.', 'liste'])
-aile = sorted(p.stem for p in (KOK / 'kuyruk').glob(f'{AD}*.jsonl'))
-son_asama = max(int(json.loads(l).get('asama', 3)) for l in open(f'kuyruk/{AD}.jsonl', encoding='utf-8') if l.strip())
+aile = sorted(p.stem for p in (KOK / 'queues').glob(f'{AD}*.jsonl'))
+son_asama = max(int(json.loads(l).get('asama', 3)) for l in open(f'queues/{AD}.jsonl', encoding='utf-8') if l.strip())
 for q in aile:
     if (KOK / 'runs' / 'kuyruklar' / f'{q}.KUYRUK.done').exists():
         kos(['python', 'orkestra/beklenti_kontrol.py', '--kok', '.', '--kuyruk', q, '--asama', str(son_asama)])
 for k in range(1, son_asama + 1):
-    kos(['python', 'scripts/beklenti_ozel.py', '--kok', '.', '--beklenti', f'kuyruk/{AD}.beklenti.json',
+    kos(['python', 'scripts/beklenti_ozel.py', '--kok', '.', '--beklenti', f'queues/{AD}.beklenti.json',
          '--kuyruklar', ','.join(aile + ([] if AD.startswith(('k3-yolo', 'k3-teshis')) else [YOLO_AD])), '--asama', str(k)])
 ZIP = KOK / f'{AD}_sonuc.zip'
 n = 0
@@ -348,14 +348,14 @@ YOLO_MD = """# K3 — Rakip tam koşumları · dual-stream YOLOv8n orta-füzyon 
 
 DDIL EO/IR · Colab Pro, **NVIDIA L4** · rakip: YOLOv11-RGBT @ `9cc2e20` (AGPL-3.0) · M3FD sahne bölmesi.
 Kalibrasyon v2 replikasyon kapısı **YEŞİL** (82.50 mAP50; literatür 79.7–81.16 ±1.6). Ayarlar: `cache=False`, `close_mosaic=0`
-(Wan checkpoint ayarı; rakip/TESHIS-kalib-2026-12-06.md; close_mosaic kullanıcı kararı 2026-12-06).
+(Wan checkpoint ayarı; baselines/DIAGNOSIS-calib-2026-12-06.md; close_mosaic kullanıcı kararı 2026-12-06).
 
 | aşama | varyant | seed | ayar | amaç |
 |---|---|---|---|---|
 | 1 duman | `yolov8_{dual,rgb,ir}_duman` | 0 | m3fd_duman, 2 ep, 320 | yeni bayrak yolu her kolda |
 | 2 tam | `yolov8_{rgb,ir,dual}` | 0,1,2 | sahne, 640, **100 ep** | rakip tabanları + bozulma değerlendirmesi (epoch 100: kullanıcı kararı 2026-11-26) |
 
-Kapılar `kuyruk.py kos --kademeli` içinde otomatik (`kuyruk/k3-yolo-v3.beklenti.json`, koşumdan önce yazıldı).
+Kapılar `kuyruk.py kos --kademeli` içinde otomatik (`queues/k3-yolo-v3.beklenti.json`, koşumdan önce yazıldı).
 **Tahmini süre:** ≈ 8–9 L4-saat. Sekmeyi açık tut; oturum koparsa baştan **Tümünü çalıştır** (hücre 5b devam ettirir).
 CFT ikinci defterde (`k3_cft.ipynb`) — ikinci sekmede aynı anda çalıştır.
 """
@@ -378,16 +378,16 @@ Val kapısı mekanik + patoloji/tavan; CFT replikasyonu (68.2 ±2) K5'te testte 
 
 H01_MD = """# K4 · H01 — Modalite-dropout eğitimi (p_d = 0.30) · kuyruk `k4-h01`
 
-DDIL EO/IR · Colab Pro, **NVIDIA L4** · kart `hipotezler/H01.md` (KULLANICI ONAYI 2026-12-07) · ebeveyn `yolov8_dual`
+DDIL EO/IR · Colab Pro, **NVIDIA L4** · kart `hypotheses/H01.md` (KULLANICI ONAYI 2026-12-07) · ebeveyn `yolov8_dual`
 (ön-eğitimsiz YOLOv8n orta-füzyon, sahne 100 ep, `cache=False`, `close_mosaic=0`; k3-yolo-v3 koşumları).
 
 **Değişen tek şey:** eğitimde her ön-işlenmiş (mozaik sonrası) görüntüde bağımsız olarak %15 olasılıkla RGB kanalları (0:3),
 %15 olasılıkla IR kanalı (3) sıfırlanır; ikisi birden asla. Değerlendirme, mimari (4.362.434 parametre), hiperparametreler,
-epoch, seed kümesi {0,1,2} ve best.pt seçimi ebeveynle aynı. Kod: `varyantlar/h01_modalite_dropout/egit.py`
+epoch, seed kümesi {0,1,2} ve best.pt seçimi ebeveynle aynı. Kod: `variants/h01_modality_dropout/egit.py`
 (`MDTrainer`, yalnız `preprocess_batch`), kol `scripts/rakip_kos.py --rakip yolov8_dual_md`.
 **Beklenen:** karartma ort. Δ +5…+13, DDIL ort. Δ +2.5…+8.5, temiz Δ −1.0…+0.5 (taban 3-seed ortalamalarına göre).
 
-| aşama | varyant | seed | ayar | kapı (`kuyruk/k4-h01.beklenti.json`, koşumdan önce yazıldı) |
+| aşama | varyant | seed | ayar | kapı (`queues/k4-h01.beklenti.json`, koşumdan önce yazıldı) |
 |---|---|---|---|---|
 | 1 duman | `yolov8_dual_md_duman` | 0 | m3fd_duman, 2 ep, 320 | mekanik: çalışıyor, param 4.362.434, metrik sonlu |
 | 2 ön-uçuş = s0 tam | `yolov8_dual_md` | 0 | sahne, 640, **100 ep** | **s0 kapısı:** karartma ort. ≥ 16.47 (taban s0 13.47 + 3.0), temiz ∈ [31.26, 36.26], tavanlar (a)–(e) yok |
@@ -403,18 +403,18 @@ Sekmeyi açık tut; oturum koparsa baştan **Tümünü çalıştır** (hücre 5b
 
 H02_MD = """# K4 · H02 — Uzamsal (konum başına) güvenilirlik kapısı · kuyruk `k4-h02`
 
-DDIL EO/IR · Colab Pro, **NVIDIA L4** · kart `hipotezler/H02.md` (ön koşul H01 TUT: sağlandı, `sonuclar/tahlil-tur1.md`) ·
+DDIL EO/IR · Colab Pro, **NVIDIA L4** · kart `hypotheses/H02.md` (ön koşul H01 TUT: sağlandı, `results/tahlil-tur1.md`) ·
 ebeveyn **H01** `yolov8_dual_md` (modalite-dropout p_d = 0.30; k4-h01 koşumları `20261207-044840/054530/064208`).
 
 **Değişen tek şey:** orta-füzyon modelinin P3/P4/P5 `Concat`'leri (katman 21/22/23) `Concat(w_rgb ⊙ F_rgb, w_ir ⊙ F_ir)` kapısıyla
 değişir; `[w_rgb, w_ir] = 2·σ(Conv1×1(SiLU(Conv3×3(Concat(F_rgb, F_ir)))))`, konum başına harita, son 1×1 sıfır başlangıçlı
 (başlangıçta w ≡ 1 → ağ H01 ile bit-eşit; her koşumda eğitim başında sınanır). Eğitim (H01 modalite-dropout'u dahil, aynı maskeler),
 değerlendirme, hiperparametreler, epoch, seed kümesi {0,1,2} H01 ile aynı. Parametre 4.362.434 → **4.491.608** (+%3).
-Kod: `varyantlar/h02_uzamsal_kapi/` (`egit.py` KapiTrainer, `degerlendir.py` → ek çıktı `degerlendirme/kapi_ozet.json`),
+Kod: `variants/h02_spatial_gate/` (`egit.py` KapiTrainer, `degerlendir.py` → ek çıktı `degerlendirme/kapi_ozet.json`),
 kol `scripts/rakip_kos.py --rakip yolov8_dual_kapi`.
 **Beklenen (H01'e göre):** paket ort. Δ +1…+5, DDIL ort. Δ 0…+3.5, temiz Δ −1.0…+0.5.
 
-| aşama | varyant | seed | ayar | kapı (`kuyruk/k4-h02.beklenti.json`, koşumdan önce yazıldı) |
+| aşama | varyant | seed | ayar | kapı (`queues/k4-h02.beklenti.json`, koşumdan önce yazıldı) |
 |---|---|---|---|---|
 | 1 duman | `yolov8_dual_kapi_duman` | 0 | m3fd_duman, 2 ep, 320 | mekanik: çalışıyor, param 4.491.608, özdeşlik farkı 0 |
 | 2 ön-uçuş = s0 tam | `yolov8_dual_kapi` | 0 | sahne, 640, **100 ep** | **s0 kapısı (H01 s0'a göre):** DDIL ≥ 24.96 (+0.5), paket ort. > 22.30, temiz ∈ [33.28, 38.28], tavanlar yok, epoch ≤ 46.1 s |
@@ -424,16 +424,16 @@ s0 kapısı geçilemezse kuyruk **DURUR** (rc=3), s1/s2 koşmaz (kart: ÖLDÜR, 
 **Tahmini süre:** ≈ **3.1 L4-saat** (s0 ≈ 1.0 + s1/s2 ≈ 2.0 + kurulum/duman ≈ 0.2; kapı ek yükü yerel dumanda ≈ +%7 gecikme).
 **CFT ile paralel ikinci sekme:** `k3_cft.ipynb` ile aynı anda, AYRI bir Colab oturumunda (ayrı L4) çalıştırılabilir; farklı kuyruk adları ve
 koşum klasörleri yazar. Hücre 1 yeni paket sürümünü açar: yalnız EKLEME (H02 dosyaları, k4-h02 kuyruğu, bu defter) ve `rakip_kos.py`'ye yeni
-kol; mevcut kollar (cft dahil) bayt düzeyinde aynı davranır, `rakip_degerlendir.py` ve rakip/ değişmedi.
+kol; mevcut kollar (cft dahil) bayt düzeyinde aynı davranır, `rakip_degerlendir.py` ve baselines/ değişmedi.
 Sekmeyi açık tut; oturum koparsa baştan **Tümünü çalıştır** (hücre 5b devam ettirir).
 """
 
 H04_ON_KOSUL = r'''# H04 ÖN KOŞULU (yalnız bu defter): beklenti dosyası CFT taban (k3-cft-v2) sonuçlarından ŞEF tarafından üretilir.
-BEKLENTI = KOK / 'kuyruk' / f'{AD}.beklenti.json'
+BEKLENTI = KOK / 'queues' / f'{AD}.beklenti.json'
 if not BEKLENTI.exists():
-    raise SystemExit(f'DUR: kuyruk/{BEKLENTI.name} YOK. Kartın s0 kapısı ve MDE eşiği CFT taban (k3-cft-v2) sonuçlarına bağlı; '
-                     'dosyayı k3-cft-v2 bitince ŞEF kuyruk/uret_k4_h04_beklenti.py ile üretir. Şefe haber ver; dosya Drive\'da '
-                     'kuyruk/ altına gelince (ya da yeni paket sürümüyle) defteri baştan çalıştır. Kuyruk BAŞLATILMADI.')
+    raise SystemExit(f'DUR: queues/{BEKLENTI.name} YOK. Kartın s0 kapısı ve MDE eşiği CFT taban (k3-cft-v2) sonuçlarına bağlı; '
+                     'dosyayı k3-cft-v2 bitince ŞEF queues/uret_k4_h04_beklenti.py ile üretir. Şefe haber ver; dosya Drive\'da '
+                     'queues/ altına gelince (ya da yeni paket sürümüyle) defteri baştan çalıştır. Kuyruk BAŞLATILMADI.')
 _tb = json.loads(BEKLENTI.read_text(encoding='utf-8')).get('taban', {})
 _eksik = [r for r in _tb.get('run_id', {}).values() if not (KOK / 'runs' / r / 'egitim' / 'weights' / 'best.pt').exists()]
 if not _tb.get('run_id') or _eksik:
@@ -444,17 +444,17 @@ print('H04 ön koşulu tamam: beklenti var · taban best.pt\'leri Drive\'da:', _
 
 H04_MD = """# K4 · H04 — CFT'ye modalite-dropout ince ayarı (genellik testi) · kuyruk `k4-h04`
 
-DDIL EO/IR · Colab Pro, **NVIDIA L4** · kart `hipotezler/H04.md` (KULLANICI KARARI 2026-12-07) · başlangıç ağırlıkları = CFT taban
-(`k3-cft-v2`, aynı seed) `egitim/weights/best.pt`. **Önce k3-cft-v2 bitmiş ve şef `kuyruk/k4-h04.beklenti.json`'u üretmiş olmalı**
+DDIL EO/IR · Colab Pro, **NVIDIA L4** · kart `hypotheses/H04.md` (KULLANICI KARARI 2026-12-07) · başlangıç ağırlıkları = CFT taban
+(`k3-cft-v2`, aynı seed) `egitim/weights/best.pt`. **Önce k3-cft-v2 bitmiş ve şef `queues/k4-h04.beklenti.json`'u üretmiş olmalı**
 (yoksa hücre 1 DURUR; kuyruk başlamaz).
 
 **İki kol, tek fark:** Kol A `cft_ft20_md` eğitim yükleyicisinden çıkan her (mozaik sonrası) görüntüde %15 RGB (kanal 0:3), %15 IR (3:6)
 sıfırlar (ikisi birden asla); Kol B `cft_ft20` (karar ebeveyni) aynı betik, dropout yok. İkisi de taban best.pt'den **20 epoch** ince ayar
 (hyp.scratch değişmez, `--noautoanchor` + anchor koruma, aynı batch dizisi), birincil ağırlık = **son epoch** (`last.pt`); repo-fitness
-`best.pt` ikincil (yalnız kopyalanır). Değerlendirme CFT kolunun aynı boru hattı (temiz + 8 bozulma). Kod: `varyantlar/h04_cft_ince_ayar/`.
+`best.pt` ikincil (yalnız kopyalanır). Değerlendirme CFT kolunun aynı boru hattı (temiz + 8 bozulma). Kod: `variants/h04_cft_finetune/`.
 **Beklenen (Δ̄ A−B):** karartma ort. +4…+12, DDIL +2.5…+8, temiz −2.0…+0.5.
 
-| aşama | varyant | seed | ayar | kapı (`kuyruk/k4-h04.beklenti.json`, CFT taban sonuçlarından formülle, koşumdan önce) |
+| aşama | varyant | seed | ayar | kapı (`queues/k4-h04.beklenti.json`, CFT taban sonuçlarından formülle, koşumdan önce) |
 |---|---|---|---|---|
 | 1 duman | `cft_ft20_md_duman`, `cft_ft20_duman` | 0 | m3fd_duman, 2 ep, 320 | mekanik, param, iki kol farklı |
 | 2 ön-uçuş | `cft_ft20_md`, `cft_ft20` | 0 | sahne, 640, **20 ep** | **s0 kapısı:** Δ_s0 karartma ≥ +2.0, Δ_s0 temiz ≥ −2.0, tavanlar yok, temiz(B_s0) ≥ taban s0 − 3.0, epoch oranı ≤ 1.5 |
@@ -465,7 +465,7 @@ içinde `rc=3` ile çıkar (`ON_KAPI_IHLAL.json`, 0 L4). Her iki durumda da sonu
 **Tahmini süre:** ≈ **6.8 L4-saat** (kurulum 0.3 + duman 0.2 + s0 iki kol ≈ 2.1 + s1/s2 dört koşum ≈ 4.2; kart tavanı 7.0).
 s0 kapısında durursa ≈ 2.6. **Drive:** koşum başına `last.pt` + `best.pt` (≈ 2 × 0.41 GB) → toplam ≈ 6.6 GB boş yer gerekir.
 Tek L4, paralel yok. Hücre 1 yeni paket sürümünü açar: yalnız EKLEME (H04 dosyaları, k4-h04 kuyruğu + üretici, bu defter) ve
-`beklenti_ozel.py`'ye geriye uyumlu yeni kural türleri; `rakip_kos.py`, `rakip_degerlendir.py`, rakip/ ve diğer defterler değişmedi.
+`beklenti_ozel.py`'ye geriye uyumlu yeni kural türleri; `rakip_kos.py`, `rakip_degerlendir.py`, baselines/ ve diğer defterler değişmedi.
 Sekmeyi açık tut; oturum koparsa baştan **Tümünü çalıştır** (hücre 5b devam ettirir).
 """
 
