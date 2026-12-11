@@ -1,0 +1,77 @@
+{
+ "kart": "hipotezler/H14.md",
+ "olusturma": "2026-12-09T09:15:34",
+ "seedler": [
+  0,
+  1,
+  2
+ ],
+ "seed": {
+  "0": {
+   "noop": {
+    "run": "20261209-090022_h14a0_h01_noop_s0",
+    "paket_T": 31.448814924003187,
+    "p30": 33.24079651985453,
+    "p50": 29.656833328151848,
+    "f_ihlal": 0,
+    "esleme_ihlal": 0
+   },
+   "K0": {
+    "run": "20261209-090255_h14a0_h01_K0_s0",
+    "paket_T": 31.634802577519473,
+    "p30": 32.38739618211902,
+    "p50": 30.882208972919926,
+    "f_ihlal": 0,
+    "esleme_ihlal": 0
+   },
+   "delta_kahin_T": 0.18598765351628543
+  },
+  "1": {
+   "noop": {
+    "run": "20261209-090546_h14a0_h01_noop_s1",
+    "paket_T": 32.12752314536198,
+    "p30": 33.68134058024984,
+    "p50": 30.57370571047411,
+    "f_ihlal": 0,
+    "esleme_ihlal": 0
+   },
+   "K0": {
+    "run": "20261209-090812_h14a0_h01_K0_s1",
+    "paket_T": 31.790791708531305,
+    "p30": 32.829292316619586,
+    "p50": 30.752291100443024,
+    "f_ihlal": 0,
+    "esleme_ihlal": 0
+   },
+   "delta_kahin_T": -0.3367314368306715
+  },
+  "2": {
+   "noop": {
+    "run": "20261209-091039_h14a0_h01_noop_s2",
+    "paket_T": 30.601100233458602,
+    "p30": 31.948241518097003,
+    "p50": 29.253958948820202,
+    "f_ihlal": 0,
+    "esleme_ihlal": 0
+   },
+   "K0": {
+    "run": "20261209-091307_h14a0_h01_K0_s2",
+    "paket_T": 29.22726287403199,
+    "p30": 30.408621172067846,
+    "p50": 28.045904575996133,
+    "f_ihlal": 0,
+    "esleme_ihlal": 0
+   },
+   "delta_kahin_T": -1.373837359426613
+  }
+ },
+ "eksik": [],
+ "delta_kahin_T_ort": -0.5081937142469997,
+ "delta_kahin_T_sd": 0.7939225416771927,
+ "delta_kahin_T_pozitif": 1,
+ "MDE": 2.15,
+ "kapi_adim3": "AÇILMAZ",
+ "C_T_paydasi_olculebilir": false,
+ "esik_yakin_not": false,
+ "makale_cumlesi": "Zamansal gizlemede kayıp konumunu bilmek kazandırmıyor: iletim yan bilgisinin değeri gizleme türüne bağlı (aşama 0, n = 3; Δ̄_kâhin(T) = -0.51 < 2.15)"
+}

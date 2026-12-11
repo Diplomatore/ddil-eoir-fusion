@@ -1,0 +1,37 @@
+{
+ "model": "kolB_s0_best",
+ "kayit_surum": "k5-finalist-v1b (2026-12-09 ~14:30: OOD katman B kapsam dışı; model × seed listesi aynı)",
+ "run": "20261207-230312_cft_ft20_s0",
+ "rakip": "cft",
+ "grup": "H04_D5_val",
+ "agirlik": "<WS>\\runs\\20261207-230312_cft_ft20_s0\\egitim\\weights_ikincil\\best.pt",
+ "agirlik_sha256": "5ae461bd9e9070d17b6d4b1c9c362e843b509b1f1f4a6786e174a3f0f4dcb104",
+ "veri": "m3fd_val",
+ "bolum": "<WS>\\data\\m3fd\\sahne\\val",
+ "senaryolar": [
+  "temiz",
+  "rgb_karartma",
+  "ir_karartma",
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "bozulma_seed": 0,
+ "fp_kurali": null,
+ "kilit_belirteci": null,
+ "finalist_sha256": {
+  "k5-finalistler.md": "c0415fcd0ce5ffd5c15a5a4fa1d84388dd8175682adc4d27b9951240e41d1c61",
+  "k5-finalistler.json": "1a72aa13c74048b2a637191e16b91d44047753aaad7f1918a8c9545099e1b247",
+  "k5_modeller.py": "f7f9774b0e75622054ae53c84a3f31ba6fe0df31e1f1f4beba0607751bb165bd"
+ },
+ "rakip_degerlendir_sha256": "881ec9cbf2c049c076d9cc4b28956334cb057cced9c014c60de3f695994778fc",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "alt_kume_n": {},
+ "ek_coco": [],
+ "zaman": "2026-12-10T02:41:46",
+ "onyukleme": {
+  "isci": 3,
+  "onceden": 4199,
+  "dogrudan": 1
+ },
+ "sure_sn": 274.2
+}

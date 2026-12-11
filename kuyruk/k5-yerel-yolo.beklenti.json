@@ -1,0 +1,68 @@
+{
+ "_aciklama": "v2 bölüşüm (2026-12-09 ~14:30, şef/kullanıcı süre kararı); satır komutları ve aralık kaynakları kuyruk_yaz.py v1 ile AYNI (v1 dosyaları başlatılmadan '.IPTAL-2026-12-09b' oldu). Test satırları DDIL_TEST_KILIDI=ACIK + kuyruk/K5_TEST_KILIDI.json ister. Yerel GTX 1650 --paralel 3: kodek önbelleği (YOLO, CPU/FFmpeg) önce; kodek satırları önbellek manifestini bekler (k5_degerlendir.onbellek_bekle).",
+ "_yazim": "2026-12-09T14:13:16 (deney-yürütücü; koşumdan ÖNCE, test görülmeden)",
+ "metrik": "k5_map50",
+ "yon": "max",
+ "asama": {
+  "3": {
+   "aciklama": "H15 kodek (YOLO)",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 15
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kodek_dual-test",
+     "alt": 24.7,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = kodek_temiz mAP50; val ort 32.70 (n=3, runs *_h15_dual_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kodek_h01-test",
+     "alt": 26.79,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = kodek_temiz mAP50; val ort 34.79 (n=3, runs *_h15_h01_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kodek_rgb-test",
+     "alt": 17.58,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = kodek_temiz mAP50; val ort 25.58 (n=3, runs *_h15_rgb_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kodek_ir-test",
+     "alt": 23.17,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = kodek_temiz mAP50; val ort 31.17 (n=3, runs *_h15_ir_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kodek_h05-test",
+     "alt": 26.41,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = kodek_temiz mAP50; val ort 34.41 (n=1, runs *_h15_h05_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kodek_kahin_K0-test",
+     "alt": 20.61,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = kodek_p50_U mAP50; val ort 28.61 (n=3, runs *_h15_kahin_K0_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    }
+   ]
+  }
+ }
+}

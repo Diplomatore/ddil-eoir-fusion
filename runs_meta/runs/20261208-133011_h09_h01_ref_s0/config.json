@@ -1,0 +1,31 @@
+{
+  "run_id": "20261208-133011_h09_h01_ref_s0",
+  "varyant": "h09_h01_ref",
+  "seed": "0",
+  "etiket": "H09 referans: H01 s0 best.pt yerel yeniden değerlendirme (kancasız) · val 5 senaryo",
+  "ebeveyn": "20261207-044840_yolov8_dual_md_s0",
+  "hipotez": "H09",
+  "kuyruk": "k4-h09",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "sabit_sn": 600,
+    "ilerleme_zorunlu_sn": 600
+  },
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h09_kapi_mudahale.py",
+    "degerlendir",
+    "--kosul",
+    "yok",
+    "--agirlik",
+    "runs/20261207-044840_yolov8_dual_md_s0/egitim/weights/best.pt",
+    "--karsilastir-metrics",
+    "runs/20261207-044840_yolov8_dual_md_s0/metrics.json",
+    "--run-dir",
+    "<WS>\\runs\\20261208-133011_h09_h01_ref_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T13:30:14",
+  "makine": "LAPTOP-SKK5GIC3"
+}

@@ -1,0 +1,79 @@
+{
+ "kart": "hipotezler/H11.md",
+ "model": "kolA_s1",
+ "ebeveyn_run": "20261208-000219_cft_ft20_md_s1",
+ "rakip": "cft",
+ "ek_modul": null,
+ "kume": "sifir",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "agirlik": "runs/20261208-000219_cft_ft20_md_s1/egitim/weights/last.pt",
+ "agirlik_sha256": "d3d805dba076036ff8c1787db4228315cf3f752c2cdc5c2dffa198393d5b0bd2",
+ "referans_metrics": "<WS>\\runs\\20261208-000219_cft_ft20_md_s1\\metrics.json",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": null,
+ "bozulma_sha256": "5866d01fa1567bd612b2cdf2a40a457ad8679b1b3791543b151cda2087d6365d",
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "mekanizma_tanim": "GT kutu merkezi (model girdi ölçeğinde y) düşen modalitenin kayıp 16-satır şeridinde mi; eşleme rakip_degerlendir.fp_say ile aynı (güven ≥ 0.25, IoU ≥ 0.5, sınıf-duyarlı açgözlü)",
+ "mekanizma_ham": {
+  "paket_kaybi_p30|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 152,
+   "gt_saglam": 1538,
+   "tp_saglam": 691,
+   "fp_kayip": 41,
+   "fp_saglam": 522,
+   "kare": 201
+  },
+  "paket_kaybi_p30|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 284,
+   "gt_saglam": 1625,
+   "tp_saglam": 1001,
+   "fp_kayip": 62,
+   "fp_saglam": 548,
+   "kare": 219
+  },
+  "paket_kaybi_p50|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 424,
+   "gt_saglam": 877,
+   "tp_saglam": 516,
+   "fp_kayip": 74,
+   "fp_saglam": 321,
+   "kare": 199
+  },
+  "paket_kaybi_p50|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 339,
+   "gt_saglam": 1269,
+   "tp_saglam": 483,
+   "fp_kayip": 96,
+   "fp_saglam": 379,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 25.0342116227211,
+   "ir_dustu": 35.505150739033894,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 14.222455773417265,
+   "ir_dustu": 38.14542497830468,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 0,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T01:08:40",
+ "sure_sn": 186.9
+}

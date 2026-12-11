@@ -1,0 +1,424 @@
+{
+ "beklenti": "kuyruk/k4-h05.beklenti.json",
+ "hepsi_dogru": true,
+ "senaryolar": [
+  {
+   "senaryo": "a1_duman_gecer",
+   "asama": 1,
+   "kontrol_rc": 0,
+   "ozel_rc": 3,
+   "beklenen": [
+    0,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "Colab dumanı yerel duman metrikleriyle (maskeler deterministik → aynı sayımlar)",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a2_gecer",
+   "asama": 2,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "s0: paket +2.5, karartma −1, temiz −0.3 → kapı GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a2_etkisiz_kol",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "plasebo: H05 s0 = H01 s0 → Δ paket 0 < +0.8 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | aralik | yolov8_dual_md_dilim: ort 22.3 ∉ [23.09686045140174, 30.296860451401738] (ALT: H05.md s0 kapısı Δ_s0(paket ort.) ≥ +0.8 → H01 s0 22.296860 + 0.8 (kart: tek-seed paket farkı σ ≈ 1.0; etki +2.5 ise geç",
+    "| İHLAL | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50_paket_ort − yolov8_dual_md.val_map50_paket_ort) = +0.000 (n=1; s0 +0.00) ∉ [0.8, 8.0] | H05.md s0 kapısı Δ_s0(paket ort.) ≥ +0.8; tavan (b) ≤ +8 (s0-eşli) |"
+   ]
+  },
+  {
+   "senaryo": "a2_paket_esik_alti",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "Δ_s0(paket) +0.7 < +0.8 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | aralik | yolov8_dual_md_dilim: ort 23 ∉ [23.09686045140174, 30.296860451401738] (ALT: H05.md s0 kapısı Δ_s0(paket ort.) ≥ +0.8 → H01 s0 22.296860 + 0.8 (kart: tek-seed paket farkı σ ≈ 1.0; etki +2.5 ise geçme",
+    "| İHLAL | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50_paket_ort − yolov8_dual_md.val_map50_paket_ort) = +0.700 (n=1; s0 +0.70) ∉ [0.8, 8.0] | H05.md s0 kapısı Δ_s0(paket ort.) ≥ +0.8; tavan (b) ≤ +8 (s0-eşli) |"
+   ]
+  },
+  {
+   "senaryo": "a2_paket_esikte",
+   "asama": 2,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "Δ_s0(paket) +0.85 ≥ +0.8 → GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a2_karartma_bedeli",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "Δ_s0(karartma) −3.2 < −3.0 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 val_map50_karartma_ort=23.42 ∉ [23.61897761490173,100.0] |",
+    "| İHLAL | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50_karartma_ort − yolov8_dual_md.val_map50_karartma_ort) = -3.200 (n=1; s0 -3.20) ∉ [-3.0, +∞] | H05.md s0 kapısı Δ_s0(karartma ort.) ≥ −3.0 |"
+   ]
+  },
+  {
+   "senaryo": "a2_karartma_sinirda",
+   "asama": 2,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "Δ_s0(karartma) −2.9 ≥ −3.0 → GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a2_temiz_koruma",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "Δ_s0(temiz) −2.1 < −2.0 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 val_map50=33.18 ∉ [33.28436204496438,38.28436204496438] |",
+    "| İHLAL | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50 − yolov8_dual_md.val_map50) = -2.100 (n=1; s0 -2.10) ∉ [-2.0, 3.0] | H05.md s0 kapısı Δ_s0(temiz) ≥ −2.0; tavan (d) ≤ +3 (s0-eşli) |"
+   ]
+  },
+  {
+   "senaryo": "a2_tavan_paket",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "tavan (b) s0-eşli: Δ paket +8.2 > +8 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | aralik | yolov8_dual_md_dilim: ort 30.5 ∉ [23.09686045140174, 30.296860451401738] (ALT: H05.md s0 kapısı Δ_s0(paket ort.) ≥ +0.8 → H01 s0 22.296860 + 0.8 (kart: tek-seed paket farkı σ ≈ 1.0; etki +2.5 ise geç",
+    "| İHLAL | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50_paket_ort − yolov8_dual_md.val_map50_paket_ort) = +8.200 (n=1; s0 +8.20) ∉ [0.8, 8.0] | H05.md s0 kapısı Δ_s0(paket ort.) ≥ +0.8; tavan (b) ≤ +8 (s0-eşli) |"
+   ]
+  },
+  {
+   "senaryo": "a2_tavan_temiz",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "tavan (d) s0-eşli: Δ temiz +3.2 > +3 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 val_map50=38.48 ∉ [33.28436204496438,38.28436204496438] |",
+    "| İHLAL | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50 − yolov8_dual_md.val_map50) = +3.200 (n=1; s0 +3.20) ∉ [-2.0, 3.0] | H05.md s0 kapısı Δ_s0(temiz) ≥ −2.0; tavan (d) ≤ +3 (s0-eşli) |"
+   ]
+  },
+  {
+   "senaryo": "a2_tavan_ddil",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "tavan (e) s0-eşli: Δ DDIL +5.2 > +5 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 val_map50_ddil_ort=29.66 ∉ [0.0,29.457919033151732] |",
+    "| İHLAL | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50_ddil_ort − yolov8_dual_md.val_map50_ddil_ort) = +5.200 (n=1; s0 +5.20) ∉ [-∞, 5.0] | H05.md tavan (e) Δ DDIL ≤ +5 (s0-eşli) |"
+   ]
+  },
+  {
+   "senaryo": "a2_tavan_f",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "tavan (f) s0-eşli: Δp30 − Δp50 = +3.5 > +3 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 val_map50_paket_p30_eksi_p50=5.462 ∉ [-100.0,4.961990777927134] |",
+    "| İHLAL | esli_fark_fark | Δ̄(val_map50__paket_kaybi_p30) − Δ̄(val_map50__paket_kaybi_p50) [yolov8_dual_md_dilim − yolov8_dual_md] = +3.500 (n=1; s0 +3.50) ∉ [-∞, 3.0] | H05.md tavan (f) Δp30 − Δp50 ≤ +3 (s0-eşli) |"
+   ]
+  },
+  {
+   "senaryo": "a2_f_sinirda",
+   "asama": 2,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "tavan (f): Δp30 − Δp50 = +2.8 ≤ +3 → GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a2_tavan_tutma",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "tavan (a): p50 tutma 0.96 → yerleşik İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 val_tutma__paket_kaybi_p50=0.96 ∉ [0.0,0.95] |"
+   ]
+  },
+  {
+   "senaryo": "a2_tavan_ir_karartma",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "tavan (c): IR karartma 28.0 > 27.88 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 val_map50__ir_karartma=28 ∉ [0.0,27.88] |"
+   ]
+  },
+  {
+   "senaryo": "a2_sure",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "epoch_sure_sn 38.5 > 1.25 × 30.74 = 38.425 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 epoch_sure_sn=38.5 ∉ [1,38.425] |",
+    "| İHLAL | esli_oran | yolov8_dual_md_dilim.epoch_sure_sn / yolov8_dual_md.epoch_sure_sn = 38.5/30.74 = 1.252 (n=1) ∉ [-∞, 1.25] | H05.md s0 kapısı epoch_sure_sn ≤ 1.25 × H01 s0 |"
+   ]
+  },
+  {
+   "senaryo": "a2_sure_sinirda",
+   "asama": 2,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "epoch_sure_sn 38.4 ≤ 38.425 → GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a2_blok_devrede_degil",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "plasebo: blok modu devrede değil (H01 davranışı) → yerleşik İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 md_oran_rgb_tam=0.15 ∉ [0.065,0.085] |",
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 md_oran_rgb_blok=0 ∉ [0.065,0.085] |",
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 md_oran_ir_tam=0.15 ∉ [0.065,0.085] |",
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 md_oran_ir_blok=0 ∉ [0.065,0.085] |"
+   ]
+  },
+  {
+   "senaryo": "a2_bant",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "tam genişlik bant %2 > %1 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 md_tam_genislik_bant_orani=0.02 ∉ [0.0,0.01] |"
+   ]
+  },
+  {
+   "senaryo": "a2_param",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "param değişmiş (mimari değişmemeli) → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s0 param_sayisi=4.492e+06 ∉ [4362434,4362434] |",
+    "| İHLAL | metrik_aralik | yolov8_dual_md_dilim.param_sayisi=4.492e+06 (n=1) ∉ [4362434, 4362434] | H05.md 'Yan etkiler' (değişmemeli) |"
+   ]
+  },
+  {
+   "senaryo": "a3_gecer",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "3 seed paket +2.5, DDIL +0.75 → aşama 3 ve özel kapı GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a3_tek_seed_temiz_yuksek",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "s1 temiz Δ +3.85 (tek seed > 3) ama Δ̄ = +2.38 ≤ 3 → GEÇMELİ (tur-1 sahte İHLAL'i tekrarlanmamalı)",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a3_tavan_paket_ort",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 2,
+   "beklenen": [
+    0,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "Δ̄(paket) +8.4 > 8 → özel kapı İHLAL",
+   "ihlal_satirlari": [
+    "| İHLAL | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50_paket_ort − yolov8_dual_md.val_map50_paket_ort) = +8.400 (n=3; s0 +8.40, s1 +8.40, s2 +8.40) ∉ [-∞, 8.0] | H05.md tavan (b): Δ̄(paket ort.) > +8.0 |"
+   ]
+  },
+  {
+   "senaryo": "a3_tavan_f_ort",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 2,
+   "beklenen": [
+    0,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "Δ̄p30 − Δ̄p50 = +4 > 3 → özel kapı İHLAL",
+   "ihlal_satirlari": [
+    "| İHLAL | esli_fark_fark | Δ̄(val_map50__paket_kaybi_p30) − Δ̄(val_map50__paket_kaybi_p50) [yolov8_dual_md_dilim − yolov8_dual_md] = +4.000 (n=3; s0 +4.00, s1 +4.00, s2 +4.00) ∉ [-∞, 3.0] | H05.md tavan (f) geometri tuta"
+   ]
+  },
+  {
+   "senaryo": "a3_tavan_tutma_s1",
+   "asama": 3,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "tavan (a) herhangi bir seed'de: s1 p30 tutma 0.96 → yerleşik ve özel İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_md_dilim/s1 val_tutma__paket_kaybi_p30=0.96 ∉ [0.0,0.95] |",
+    "| İHLAL | seed_aralik | yolov8_dual_md_dilim.val_tutma__paket_kaybi_p30 her seed [-∞, 0.95]: s0=0.6597, s1=0.96 ✖, s2=0.6861 | H05.md tavan (a): herhangi bir seed'de > 0.95 |"
+   ]
+  },
+  {
+   "senaryo": "a3_tavan_rgb_karartma_ort",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 2,
+   "beklenen": [
+    0,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "RGB karartma ort. 34.2 > IR-only 31.83 + 2 → özel kapı İHLAL",
+   "ihlal_satirlari": [
+    "| İHLAL | capraz_tavan | yolov8_dual_md_dilim.val_map50__rgb_karartma=34.20 (n=3) − yolov8_ir.val_map50=31.83 (n=3) = +2.37 > 2.0 → GÖRÜLMEMİŞ KADAR İYİ: bozulma uygulanmıyor/sızıntı/kol karışması soruşturması | H05.md t"
+   ]
+  },
+  {
+   "senaryo": "a3_oldur_i_mde_alti",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 1,
+   "beklenen": [
+    0,
+    1
+   ],
+   "dogru": true,
+   "aciklama": "Δ̄(paket) +1.5 < MDE 2.15 → yalnız UYARI (karar tahlilcide)",
+   "ihlal_satirlari": [
+    "| UYARI | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50_paket_ort − yolov8_dual_md.val_map50_paket_ort) = +1.500 (n=3; s0 +1.50, s1 +1.50, s2 +1.50) ∉ [2.15, +∞] | H05.md ÖLDÜR (i): Δ̄(paket ort.) < MDE_paket 2.15 (formü"
+   ]
+  },
+  {
+   "senaryo": "a3_oldur_iii_karartma",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 1,
+   "beklenen": [
+    0,
+    1
+   ],
+   "dogru": true,
+   "aciklama": "Δ̄(karartma) −2.5 < −2.0 → UYARI (ÖLDÜR (iii) adayı; karar tahlilcide)",
+   "ihlal_satirlari": [
+    "| UYARI | esli_fark | Δ̄(yolov8_dual_md_dilim.val_map50_karartma_ort − yolov8_dual_md.val_map50_karartma_ort) = -2.500 (n=3; s0 -2.50, s1 -2.50, s2 -2.50) ∉ [-2.0, +∞] | H05.md ÖLDÜR (iii): Δ̄(karartma ort.) < −2.0 (eşit"
+   ]
+  }
+ ]
+}

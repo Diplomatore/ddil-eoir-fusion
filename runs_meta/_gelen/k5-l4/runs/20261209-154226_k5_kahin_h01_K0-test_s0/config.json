@@ -1,0 +1,33 @@
+{
+  "run_id": "20261209-154226_k5_kahin_h01_K0-test_s0",
+  "varyant": "k5_kahin_h01_K0-test",
+  "seed": "0",
+  "etiket": "K5 TEST H13 kâhin yan bilgi h01 s0 K0 · 6 paket senaryosu",
+  "ebeveyn": null,
+  "hipotez": "H13",
+  "kuyruk": "k5-l4",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true
+  },
+  "komut": [
+    "python",
+    "scripts/k5/k5_degerlendir.py",
+    "kahin",
+    "--model",
+    "h01",
+    "--seed",
+    "0",
+    "--kol",
+    "K0",
+    "--veri",
+    "m3fd_test",
+    "--cihaz",
+    "cuda:0",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261209-154226_k5_kahin_h01_K0-test_s0"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-09T15:42:28",
+  "makine": "ed4879341d4a"
+}

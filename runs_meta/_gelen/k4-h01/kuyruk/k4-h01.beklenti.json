@@ -1,0 +1,65 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-07; H01.md mtime'ından SONRA, kuyruk k4-h01 hiç başlatılmadan ÖNCE). Kaynak: hipotezler/H01.md (KULLANICI ONAYI 2026-12-07) — 's0 kapısı', 'Literatürde görülmemiş kadar iyi eşiği' (a)–(e), 'Yan etkiler' satırları; ölçekleme ONCELIK.md §4.2 (kullanıcı onaylı: ayrı 50-ep eleme YOK, s0'ın 100-ep tam koşumu = ön-uçuş kapısı). Aşama eşlemesi: 1 = Colab duman (yolov8_dual_md_duman, m3fd_duman, 2 ep, 320); 2 = s0 tam (sahne, 100 ep, cache=False, close_mosaic=0) = KARTIN s0 KAPISI; 3 = s1, s2 tam. Taban (ebeveyn yolov8_dual) bu kuyrukta YOK (k3-yolo-v3'te) → yerleşik 'yon_vs'/'tavan' kuralları kullanılamaz; kartın taban-göreli eşikleri taban koşumlarının metrics.json değerlerinden SABİT sınırlara çevrildi (değerler aşağıda, 4 ondalık; kartın yuvarlanmış 13.47 / 33.26 / 15.08 değerleriyle aynı). KAPI METRİĞİ ('metrik') = val_map50_karartma_ort: s0 kapısının birincil ölçütü; yalnız yolov8_dual_md kolunda rakip_kos.py tarafından yazılan türetilmiş alan = ort(val_map50__rgb_karartma, val_map50__ir_karartma). Bunu 'metrik' yapmak, alan eksikse kapının sessizce geçmesini önler (beklenti_kontrol 'metrik' olmayan koşumu başarısız sayar). Kartın ANA metriği val_map50_ddil_ort DEĞİŞMEDİ: leaderboard/karar onunla verilir; burada (d) tavanı olarak denetlenir. 'Ebeveynden gerçekten farklı' (plasebo) denetimi: karartma ort ≥ taban+3.0 kuralı bunu içerir (değişiklik devreye girmemişse karartma tabanda kalır).",
+ "metrik": "val_map50_karartma_ort",
+ "yon": "max",
+ "taban_degerleri": {
+  "kaynak": "runs/20261206-145017_yolov8_dual_s0, runs/20261206-170559_yolov8_dual_s1, runs/20261206-192142_yolov8_dual_s2 (metrics.json; kuyruk k3-yolo-v3, L4)",
+  "s0": {"val_map50": 33.2640, "val_map50_karartma_ort": 13.4728, "val_map50_ddil_ort": 15.0804, "val_map50_bozulma_ort": 15.4375, "val_map50__ir_karartma": 8.7326, "val_map50__rgb_karartma": 18.2131, "epoch_sure_sn": 30.84},
+  "ort_3seed": {"val_map50": 32.6685, "val_map50_karartma_ort": 14.3221, "val_map50_ddil_ort": 15.1553, "val_map50_bozulma_ort": 15.2842, "val_map50__ir_karartma": 9.1096, "val_map50__rgb_karartma": 19.5346, "epoch_sure_sn": 30.6733},
+  "tek_modalite_ort_3seed": {"yolov8_rgb.val_map50": 25.88, "yolov8_ir.val_map50": 31.83, "kaynak": "sonuclar/leaderboard.md; H01.md (a)/(b)"}
+ },
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN (Colab L4) — yeni kol (yolov8_dual_md → varyantlar/h01_modalite_dropout/egit.py, MDTrainer) Colab ortamında çalışıyor mu; metrics.json standart şemada, türetilmiş alan var, test_ anahtarı yok (rakip_kos assert), param sayısı ebeveynle aynı. 2 epoch'ta mAP ≈ 0 beklenir.",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "aralik", "alt": 0.0, "ust": 100.0, "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde); 2 epoch'ta ~0 beklenir (k3 dumanları 0.00)"},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4362434, "ust": 4362434, "kaynak": "H01.md 'Yan etkiler': param_sayisi değişmemeli (4.362.434; ebeveyn s0 metrics.json)"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50_ddil_ort", "alt": 0.0, "ust": 100.0, "kaynak": "mekanik: kartın ana metriği yazılıyor ve [0,100]"},
+    {"tur": "min_kosum", "n": 1}
+   ]
+  },
+  "2": {
+   "aciklama": "ÖN-UÇUŞ = s0 TAM KOŞUM (sahne, 100 ep) = H01.md 's0 kapısı' AYNEN: Δ_s0(karartma ort.) ≥ +3.0, Δ_s0(temiz) ≥ −2.0, hiçbir tavan bayrağı yok (a)–(e). Taban s0 değerleri sabit sınırlara çevrildi. İHLAL → kuyruk DURUR (s1/s2 başlamaz), kart ÖLDÜR (n=1, erken durdurma) — kararı deney-tahlilci yazar.",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "aralik", "varyant": "yolov8_dual_md", "alt": 16.4728, "ust": 30.855, "kaynak": "ALT: H01.md s0 kapısı Δ_s0(karartma ort.) ≥ +3.0 → taban s0 13.4728 + 3.0 (eşik gerekçesi kartta: tek-seed fark σ ≈ 0.9). ÜST: kart tavanları (a) IR karartma ≤ 27.88 ve (b) RGB karartma ≤ 33.83'ün ortalaması (bileşenler ayrıca aşağıda tek tek)"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50", "alt": 31.264, "ust": 36.264, "kaynak": "ALT: H01.md s0 kapısı Δ_s0(temiz) ≥ −2.0 → taban s0 33.264 − 2.0. ÜST: kart tavanı (e) Δ temiz > +3 → KIRMIZI BAYRAK (s0'da taban s0'a göre: 33.264 + 3)"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50__ir_karartma", "alt": 0.0, "ust": 27.88, "kaynak": "H01.md tavan (a): IR karartma > 27.88 (RGB-only 25.88 + 2; literatur-cipa §6 kural 1)"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50__rgb_karartma", "alt": 0.0, "ust": 33.83, "kaynak": "H01.md tavan (b): RGB karartma > 33.83 (IR-only 31.83 + 2; cipa §6 kural 1)"},
+    {"tur": "ikincil_aralik", "metrik": "val_tutma__paket_kaybi_p50", "alt": 0.0, "ust": 0.95, "kaynak": "H01.md tavan (c): val_tutma__paket_kaybi_p50 > 0.95 (cipa §6 kural 2)"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50_ddil_ort", "alt": 0.0, "ust": 27.0804, "kaynak": "H01.md tavan (d): Δ DDIL > +12 (s0'da taban s0'a göre: 15.0804 + 12; gerekçe kartta: iki karartma tavanda + paket +8 → Δ ≈ +12.3)"},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4362434, "ust": 4362434, "kaynak": "H01.md 'Yan etkiler': param_sayisi değişmemeli (mimari değişikliği yok)"},
+    {"tur": "ikincil_aralik", "metrik": "epoch_sure_sn", "alt": 1, "ust": 75, "kaynak": "patoloji tavanı (k3-yolo-v3 beklentisiyle aynı; Wan 42.8 s/epoch cache=False). Kartın 1.25× (38.5 s) UYARI eşiği ozel_kurallar'da (seviye UYARI, kapıyı durdurmaz)"},
+    {"tur": "min_kosum", "n": 1}
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — s1, s2 (sahne, 100 ep). Son aşama: kuyruk.py bu aşamadan sonra kapı koşmaz; defter hücre 6 bilgi amaçlı koşar. Mekanik + kart tavanları + min_kosum. Tavanlar (d)/(e) kartta Δ̄ (3 seed, seed-eşli) olarak tanımlı → burada koşum başına taban 3-seed ortalamasına göre sabit sınır (koşum başına denetim, ortalamaya göre daha sıkı). Seed-eşli Δ̄, t-testi, blok tutarlılığı ve ÖLDÜR/TUT/İNCELE kararı deney-tahlilci'de (kart 'Öldürme kuralı'). Not: beklenti_kontrol yalnız bu aşamanın koşumlarını sayar (s0 aşama 2'de) → min_kosum 2 = toplam 3 seed.",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "farkli_seedler_farkli"},
+    {"tur": "min_kosum", "n": 2},
+    {"tur": "aralik", "varyant": "yolov8_dual_md", "alt": 0.0, "ust": 30.855, "kaynak": "kart tavanları (a)+(b) ortalaması (bileşenler aşağıda); alt sınır yok — karar tahlilcide"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50__ir_karartma", "alt": 0.0, "ust": 27.88, "kaynak": "H01.md tavan (a)"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50__rgb_karartma", "alt": 0.0, "ust": 33.83, "kaynak": "H01.md tavan (b)"},
+    {"tur": "ikincil_aralik", "metrik": "val_tutma__paket_kaybi_p50", "alt": 0.0, "ust": 0.95, "kaynak": "H01.md tavan (c)"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50_ddil_ort", "alt": 0.0, "ust": 27.1553, "kaynak": "H01.md tavan (d): taban 3-seed ort. 15.1553 + 12"},
+    {"tur": "ikincil_aralik", "metrik": "val_map50", "alt": 0.0, "ust": 35.6685, "kaynak": "H01.md tavan (e): taban 3-seed ort. 32.6685 + 3"},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4362434, "ust": 4362434, "kaynak": "H01.md 'Yan etkiler'"},
+    {"tur": "ikincil_aralik", "metrik": "epoch_sure_sn", "alt": 1, "ust": 75, "kaynak": "patoloji tavanı (aşama 2 ile aynı)"}
+   ]
+  }
+ },
+ "ozel_kurallar": [
+  {"tur": "capraz_tavan", "asamalar": [2, 3], "varyant": "yolov8_dual_md", "metrik": "val_map50__ir_karartma", "referans": "yolov8_rgb", "referans_metrik": "val_map50", "en_cok": 2.0, "seviye": "İHLAL", "kaynak": "H01.md tavan (a) / cipa §6 kural 1 — referans RGB-only k3-yolo-v3'te (defter hücre 6: --kuyruklar k4-h01,k3-yolo-v3)"},
+  {"tur": "capraz_tavan", "asamalar": [2, 3], "varyant": "yolov8_dual_md", "metrik": "val_map50__rgb_karartma", "referans": "yolov8_ir", "referans_metrik": "val_map50", "en_cok": 2.0, "seviye": "İHLAL", "kaynak": "H01.md tavan (b) / cipa §6 kural 1"},
+  {"tur": "capraz_tavan", "asamalar": [3], "varyant": "yolov8_dual_md", "metrik": "val_map50_ddil_ort", "referans": "yolov8_dual", "referans_metrik": "val_map50_ddil_ort", "en_cok": 12.0, "seviye": "İHLAL", "kaynak": "H01.md tavan (d) Δ̄ DDIL > +12 (aynı seed kümesi {0,1,2} → ort farkı = seed-eşli Δ̄; aşama 3 bitince 3 seed)"},
+  {"tur": "capraz_tavan", "asamalar": [3], "varyant": "yolov8_dual_md", "metrik": "val_map50", "referans": "yolov8_dual", "referans_metrik": "val_map50", "en_cok": 3.0, "seviye": "İHLAL", "kaynak": "H01.md tavan (e) Δ̄ temiz > +3"},
+  {"tur": "metrik_aralik", "asamalar": [2, 3], "varyant": "yolov8_dual_md", "metrik": "epoch_sure_sn", "alt": 1, "ust": 38.5, "seviye": "UYARI", "kaynak": "H01.md 'Yan etkiler': epoch_sure_sn ebeveyn 30.8 s; > 1.25× (38.5 s) ise uyarı"},
+  {"tur": "metrik_aralik", "asamalar": [2, 3], "varyant": "yolov8_dual_md", "metrik": "param_sayisi", "alt": 4362434, "ust": 4362434, "seviye": "İHLAL", "kaynak": "H01.md 'Yan etkiler'"}
+ ],
+ "_degisiklik_gunlugu": [
+  "2026-12-07 (deney-yürütücü): ilk ön-kayıt; kuyruk k4-h01 (4 satır: a1 duman, a2 s0, a3 s1+s2) yazıldıktan hemen sonra, hiçbir k4-h01 koşumu yokken."
+ ]
+}

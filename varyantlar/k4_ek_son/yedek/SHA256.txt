@@ -1,0 +1,2 @@
+725378473cdd48a2adc4e46155d9666fd895ceacf41976835f31834a3e57c822 *varyantlar/k4_ek_son/yedek/h14_asama0.py
+d01eeeb80116a3ae0e3a5fa8c51ba961e387164402c47b1a1ad2d1ad18419864 *varyantlar/k4_ek_son/yedek/h14_gf_T.py

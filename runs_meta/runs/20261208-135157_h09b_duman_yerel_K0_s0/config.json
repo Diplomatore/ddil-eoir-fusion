@@ -1,0 +1,29 @@
+{
+  "run_id": "20261208-135157_h09b_duman_yerel_K0_s0",
+  "varyant": "h09b_duman_yerel_K0",
+  "seed": "0",
+  "etiket": "H09b yerel duman H01-K0 (m3fd_duman/val; uçtan uca yol)",
+  "ebeveyn": "20261207-044840_yolov8_dual_md_s0",
+  "hipotez": "H09b",
+  "kuyruk": null,
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h09b_ayristirma.py",
+    "degerlendir",
+    "--kosul",
+    "K0",
+    "--bolum-dir",
+    "data/m3fd_duman/val",
+    "--agirlik",
+    "runs/20261207-044840_yolov8_dual_md_s0/egitim/weights/best.pt",
+    "--referans-metrics",
+    "runs/20261208-133011_h09_h01_ref_s0/metrics.json",
+    "--run-dir",
+    "<WS>\\runs\\20261208-135157_h09b_duman_yerel_K0_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T13:52:00",
+  "makine": "LAPTOP-SKK5GIC3"
+}

@@ -1,0 +1,512 @@
+{
+ "n_kare": 50,
+ "bolum": "<WS>\\data\\m3fd\\sahne\\val",
+ "bolum_turu": "egitimde_goruldu",
+ "cihaz": "gpu",
+ "etiket_ayni_ilk20_hepsi": true,
+ "maks_skor_fark": 0.0,
+ "maks_kutu_fark_px_ilk20": 0.0,
+ "kare": [
+  {
+   "id": 342,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 1,
+   "n_skor_ust_005_bizim": 1
+  },
+  {
+   "id": 351,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 1,
+   "n_skor_ust_005_bizim": 1
+  },
+  {
+   "id": 359,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 2,
+   "n_skor_ust_005_bizim": 2
+  },
+  {
+   "id": 368,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 1,
+   "n_skor_ust_005_bizim": 1
+  },
+  {
+   "id": 376,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 1,
+   "n_skor_ust_005_bizim": 1
+  },
+  {
+   "id": 385,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 1,
+   "n_skor_ust_005_bizim": 1
+  },
+  {
+   "id": 544,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 47,
+   "n_skor_ust_005_bizim": 47
+  },
+  {
+   "id": 553,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 47,
+   "n_skor_ust_005_bizim": 47
+  },
+  {
+   "id": 561,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 34,
+   "n_skor_ust_005_bizim": 34
+  },
+  {
+   "id": 570,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 48,
+   "n_skor_ust_005_bizim": 48
+  },
+  {
+   "id": 579,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 54,
+   "n_skor_ust_005_bizim": 54
+  },
+  {
+   "id": 587,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 26,
+   "n_skor_ust_005_bizim": 26
+  },
+  {
+   "id": 596,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 27,
+   "n_skor_ust_005_bizim": 27
+  },
+  {
+   "id": 604,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 30,
+   "n_skor_ust_005_bizim": 30
+  },
+  {
+   "id": 613,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 29,
+   "n_skor_ust_005_bizim": 29
+  },
+  {
+   "id": 621,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 23,
+   "n_skor_ust_005_bizim": 23
+  },
+  {
+   "id": 630,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 32,
+   "n_skor_ust_005_bizim": 32
+  },
+  {
+   "id": 638,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 61,
+   "n_skor_ust_005_bizim": 61
+  },
+  {
+   "id": 659,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 4,
+   "n_skor_ust_005_bizim": 4
+  },
+  {
+   "id": 667,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 8,
+   "n_skor_ust_005_bizim": 8
+  },
+  {
+   "id": 676,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 27,
+   "n_skor_ust_005_bizim": 27
+  },
+  {
+   "id": 685,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 69,
+   "n_skor_ust_005_bizim": 69
+  },
+  {
+   "id": 693,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 56,
+   "n_skor_ust_005_bizim": 56
+  },
+  {
+   "id": 702,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 58,
+   "n_skor_ust_005_bizim": 58
+  },
+  {
+   "id": 1913,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 2,
+   "n_skor_ust_005_bizim": 2
+  },
+  {
+   "id": 1922,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 2,
+   "n_skor_ust_005_bizim": 2
+  },
+  {
+   "id": 1930,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 2,
+   "n_skor_ust_005_bizim": 2
+  },
+  {
+   "id": 1939,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 245,
+   "n_skor_ust_005_bizim": 245
+  },
+  {
+   "id": 1947,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 242,
+   "n_skor_ust_005_bizim": 242
+  },
+  {
+   "id": 1956,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 233,
+   "n_skor_ust_005_bizim": 233
+  },
+  {
+   "id": 1965,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 244,
+   "n_skor_ust_005_bizim": 244
+  },
+  {
+   "id": 1973,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 226,
+   "n_skor_ust_005_bizim": 226
+  },
+  {
+   "id": 2719,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 111,
+   "n_skor_ust_005_bizim": 111
+  },
+  {
+   "id": 2727,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 38,
+   "n_skor_ust_005_bizim": 38
+  },
+  {
+   "id": 2978,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 29,
+   "n_skor_ust_005_bizim": 29
+  },
+  {
+   "id": 2986,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 34,
+   "n_skor_ust_005_bizim": 34
+  },
+  {
+   "id": 2995,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 28,
+   "n_skor_ust_005_bizim": 28
+  },
+  {
+   "id": 3003,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 61,
+   "n_skor_ust_005_bizim": 61
+  },
+  {
+   "id": 3012,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 57,
+   "n_skor_ust_005_bizim": 57
+  },
+  {
+   "id": 3020,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 77,
+   "n_skor_ust_005_bizim": 77
+  },
+  {
+   "id": 3029,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 3,
+   "n_skor_ust_005_bizim": 3
+  },
+  {
+   "id": 3038,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 77,
+   "n_skor_ust_005_bizim": 77
+  },
+  {
+   "id": 3046,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 36,
+   "n_skor_ust_005_bizim": 36
+  },
+  {
+   "id": 3319,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 56,
+   "n_skor_ust_005_bizim": 56
+  },
+  {
+   "id": 3327,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 52,
+   "n_skor_ust_005_bizim": 52
+  },
+  {
+   "id": 3336,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 56,
+   "n_skor_ust_005_bizim": 56
+  },
+  {
+   "id": 3344,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 68,
+   "n_skor_ust_005_bizim": 68
+  },
+  {
+   "id": 3723,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 6,
+   "n_skor_ust_005_bizim": 6
+  },
+  {
+   "id": 3731,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 4,
+   "n_skor_ust_005_bizim": 4
+  },
+  {
+   "id": 3740,
+   "n_resmi": 300,
+   "n_bizim": 300,
+   "etiket_ayni_ilk20": true,
+   "maks_skor_fark": 0.0,
+   "maks_kutu_fark_px_ilk20": 0.0,
+   "n_skor_ust_005_resmi": 3,
+   "n_skor_ust_005_bizim": 3
+  }
+ ],
+ "ESDEGER": true
+}

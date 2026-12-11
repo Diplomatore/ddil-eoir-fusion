@@ -1,0 +1,940 @@
+{
+ "eski": "<WS>\\scripts\\rakip_degerlendir.ONCEKI-2026-12-09-k5.py",
+ "eski_sha256": "43ef215332420df2f7005dc76e135f4baeae77da7014238aa6ade74d29e7ca74",
+ "yeni": "<WS>\\scripts\\rakip_degerlendir.py",
+ "yeni_sha256": "881ec9cbf2c049c076d9cc4b28956334cb057cced9c014c60de3f695994778fc",
+ "zaman": "2026-12-09T13:47:19",
+ "test_kumesi_kullanildi": false,
+ "birim": {
+  "a_varsayilan_esdeger_3000": true,
+  "b_eski": [
+   1,
+   2,
+   1
+  ],
+  "b_yeni": [
+   1,
+   1,
+   1
+  ],
+  "b_ok": true,
+  "c_sonuc": [
+   1,
+   3,
+   1
+  ],
+  "c_ok": true,
+  "d_ok": true,
+  "e_pycocotools": {
+   "tp": 1008,
+   "fp": 5767
+  },
+  "e_biz": {
+   "tp": 1008,
+   "fp": 5767
+  },
+  "e_ok": true,
+  "gecti": true
+ },
+ "m3fd_val": {
+  "karsilastirma_goruntu_senaryo": 30240,
+  "fark": 0,
+  "gecti": true,
+  "toplamlar": {
+   "20261206-145017_yolov8_dual_s0/preds_bulaniklik.json.gz": {
+    "eski": [
+     423,
+     184,
+     4452
+    ],
+    "yeni": [
+     423,
+     184,
+     4452
+    ]
+   },
+   "20261206-145017_yolov8_dual_s0/preds_gurultu.json.gz": {
+    "eski": [
+     215,
+     281,
+     4452
+    ],
+    "yeni": [
+     215,
+     281,
+     4452
+    ]
+   },
+   "20261206-145017_yolov8_dual_s0/preds_ir_karartma.json.gz": {
+    "eski": [
+     454,
+     59,
+     4452
+    ],
+    "yeni": [
+     454,
+     59,
+     4452
+    ]
+   },
+   "20261206-145017_yolov8_dual_s0/preds_ir_kontrast_kaybi.json.gz": {
+    "eski": [
+     1547,
+     313,
+     4452
+    ],
+    "yeni": [
+     1547,
+     313,
+     4452
+    ]
+   },
+   "20261206-145017_yolov8_dual_s0/preds_paket_kaybi_p30.json.gz": {
+    "eski": [
+     1541,
+     715,
+     4452
+    ],
+    "yeni": [
+     1541,
+     715,
+     4452
+    ]
+   },
+   "20261206-145017_yolov8_dual_s0/preds_paket_kaybi_p50.json.gz": {
+    "eski": [
+     1001,
+     427,
+     4452
+    ],
+    "yeni": [
+     1001,
+     427,
+     4452
+    ]
+   },
+   "20261206-145017_yolov8_dual_s0/preds_rgb_karartma.json.gz": {
+    "eski": [
+     1855,
+     800,
+     4452
+    ],
+    "yeni": [
+     1855,
+     800,
+     4452
+    ]
+   },
+   "20261206-145017_yolov8_dual_s0/preds_sis.json.gz": {
+    "eski": [
+     2371,
+     716,
+     4452
+    ],
+    "yeni": [
+     2371,
+     716,
+     4452
+    ]
+   },
+   "20261206-145017_yolov8_dual_s0/preds_temiz.json.gz": {
+    "eski": [
+     2967,
+     1533,
+     4452
+    ],
+    "yeni": [
+     2967,
+     1533,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_bulaniklik.json.gz": {
+    "eski": [
+     523,
+     137,
+     4452
+    ],
+    "yeni": [
+     523,
+     137,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_gurultu.json.gz": {
+    "eski": [
+     141,
+     62,
+     4452
+    ],
+    "yeni": [
+     141,
+     62,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_ir_karartma.json.gz": {
+    "eski": [
+     609,
+     203,
+     4452
+    ],
+    "yeni": [
+     609,
+     203,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_ir_kontrast_kaybi.json.gz": {
+    "eski": [
+     1401,
+     238,
+     4452
+    ],
+    "yeni": [
+     1401,
+     238,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_paket_kaybi_p30.json.gz": {
+    "eski": [
+     1552,
+     966,
+     4452
+    ],
+    "yeni": [
+     1552,
+     966,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_paket_kaybi_p50.json.gz": {
+    "eski": [
+     1137,
+     644,
+     4452
+    ],
+    "yeni": [
+     1137,
+     644,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_rgb_karartma.json.gz": {
+    "eski": [
+     1800,
+     914,
+     4452
+    ],
+    "yeni": [
+     1800,
+     914,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_sis.json.gz": {
+    "eski": [
+     2219,
+     694,
+     4452
+    ],
+    "yeni": [
+     2219,
+     694,
+     4452
+    ]
+   },
+   "20261206-170559_yolov8_dual_s1/preds_temiz.json.gz": {
+    "eski": [
+     2843,
+     1287,
+     4452
+    ],
+    "yeni": [
+     2843,
+     1287,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_bulaniklik.json.gz": {
+    "eski": [
+     366,
+     95,
+     4452
+    ],
+    "yeni": [
+     366,
+     95,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_gurultu.json.gz": {
+    "eski": [
+     89,
+     7,
+     4452
+    ],
+    "yeni": [
+     89,
+     7,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_ir_karartma.json.gz": {
+    "eski": [
+     526,
+     64,
+     4452
+    ],
+    "yeni": [
+     526,
+     64,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_ir_kontrast_kaybi.json.gz": {
+    "eski": [
+     1237,
+     139,
+     4452
+    ],
+    "yeni": [
+     1237,
+     139,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_paket_kaybi_p30.json.gz": {
+    "eski": [
+     1515,
+     841,
+     4452
+    ],
+    "yeni": [
+     1515,
+     841,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_paket_kaybi_p50.json.gz": {
+    "eski": [
+     1125,
+     626,
+     4452
+    ],
+    "yeni": [
+     1125,
+     626,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_rgb_karartma.json.gz": {
+    "eski": [
+     2305,
+     1389,
+     4452
+    ],
+    "yeni": [
+     2305,
+     1389,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_sis.json.gz": {
+    "eski": [
+     2269,
+     641,
+     4452
+    ],
+    "yeni": [
+     2269,
+     641,
+     4452
+    ]
+   },
+   "20261206-192142_yolov8_dual_s2/preds_temiz.json.gz": {
+    "eski": [
+     2906,
+     1174,
+     4452
+    ],
+    "yeni": [
+     2906,
+     1174,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_bulaniklik.json.gz": {
+    "eski": [
+     585,
+     211,
+     4452
+    ],
+    "yeni": [
+     585,
+     211,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_gurultu.json.gz": {
+    "eski": [
+     7,
+     2,
+     4452
+    ],
+    "yeni": [
+     7,
+     2,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_ir_karartma.json.gz": {
+    "eski": [
+     1895,
+     1160,
+     4452
+    ],
+    "yeni": [
+     1895,
+     1160,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_ir_kontrast_kaybi.json.gz": {
+    "eski": [
+     1671,
+     332,
+     4452
+    ],
+    "yeni": [
+     1671,
+     332,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_paket_kaybi_p30.json.gz": {
+    "eski": [
+     1755,
+     638,
+     4452
+    ],
+    "yeni": [
+     1755,
+     638,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_paket_kaybi_p50.json.gz": {
+    "eski": [
+     1519,
+     468,
+     4452
+    ],
+    "yeni": [
+     1519,
+     468,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_rgb_karartma.json.gz": {
+    "eski": [
+     2736,
+     1582,
+     4452
+    ],
+    "yeni": [
+     2736,
+     1582,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_sis.json.gz": {
+    "eski": [
+     2606,
+     936,
+     4452
+    ],
+    "yeni": [
+     2606,
+     936,
+     4452
+    ]
+   },
+   "20261207-044840_yolov8_dual_md_s0/preds_temiz.json.gz": {
+    "eski": [
+     2936,
+     1364,
+     4452
+    ],
+    "yeni": [
+     2936,
+     1364,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_bulaniklik.json.gz": {
+    "eski": [
+     226,
+     122,
+     4452
+    ],
+    "yeni": [
+     226,
+     122,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_gurultu.json.gz": {
+    "eski": [
+     277,
+     93,
+     4452
+    ],
+    "yeni": [
+     277,
+     93,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_ir_karartma.json.gz": {
+    "eski": [
+     1758,
+     835,
+     4452
+    ],
+    "yeni": [
+     1758,
+     835,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_ir_kontrast_kaybi.json.gz": {
+    "eski": [
+     1758,
+     835,
+     4452
+    ],
+    "yeni": [
+     1758,
+     835,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_paket_kaybi_p30.json.gz": {
+    "eski": [
+     1047,
+     1087,
+     4452
+    ],
+    "yeni": [
+     1047,
+     1087,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_paket_kaybi_p50.json.gz": {
+    "eski": [
+     861,
+     893,
+     4452
+    ],
+    "yeni": [
+     861,
+     893,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_rgb_karartma.json.gz": {
+    "eski": [
+     0,
+     0,
+     4452
+    ],
+    "yeni": [
+     0,
+     0,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_sis.json.gz": {
+    "eski": [
+     1071,
+     325,
+     4452
+    ],
+    "yeni": [
+     1071,
+     325,
+     4452
+    ]
+   },
+   "20261206-133058_yolov8_rgb_s0/preds_temiz.json.gz": {
+    "eski": [
+     1758,
+     835,
+     4452
+    ],
+    "yeni": [
+     1758,
+     835,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_bulaniklik.json.gz": {
+    "eski": [
+     345,
+     239,
+     4452
+    ],
+    "yeni": [
+     345,
+     239,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_gurultu.json.gz": {
+    "eski": [
+     2,
+     0,
+     4452
+    ],
+    "yeni": [
+     2,
+     0,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_ir_karartma.json.gz": {
+    "eski": [
+     0,
+     0,
+     4452
+    ],
+    "yeni": [
+     0,
+     0,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_ir_kontrast_kaybi.json.gz": {
+    "eski": [
+     655,
+     102,
+     4452
+    ],
+    "yeni": [
+     655,
+     102,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_paket_kaybi_p30.json.gz": {
+    "eski": [
+     1424,
+     714,
+     4452
+    ],
+    "yeni": [
+     1424,
+     714,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_paket_kaybi_p50.json.gz": {
+    "eski": [
+     1385,
+     640,
+     4452
+    ],
+    "yeni": [
+     1385,
+     640,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_rgb_karartma.json.gz": {
+    "eski": [
+     2405,
+     1117,
+     4452
+    ],
+    "yeni": [
+     2405,
+     1117,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_sis.json.gz": {
+    "eski": [
+     2405,
+     1117,
+     4452
+    ],
+    "yeni": [
+     2405,
+     1117,
+     4452
+    ]
+   },
+   "20261206-141059_yolov8_ir_s0/preds_temiz.json.gz": {
+    "eski": [
+     2405,
+     1117,
+     4452
+    ],
+    "yeni": [
+     2405,
+     1117,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_bulaniklik.json.gz": {
+    "eski": [
+     665,
+     185,
+     4452
+    ],
+    "yeni": [
+     665,
+     185,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_gurultu.json.gz": {
+    "eski": [
+     194,
+     77,
+     4452
+    ],
+    "yeni": [
+     194,
+     77,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_ir_karartma.json.gz": {
+    "eski": [
+     1563,
+     313,
+     4452
+    ],
+    "yeni": [
+     1563,
+     313,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_ir_kontrast_kaybi.json.gz": {
+    "eski": [
+     2121,
+     576,
+     4452
+    ],
+    "yeni": [
+     2121,
+     576,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_paket_kaybi_p30.json.gz": {
+    "eski": [
+     2044,
+     1404,
+     4452
+    ],
+    "yeni": [
+     2044,
+     1404,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_paket_kaybi_p50.json.gz": {
+    "eski": [
+     1431,
+     1127,
+     4452
+    ],
+    "yeni": [
+     1431,
+     1127,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_rgb_karartma.json.gz": {
+    "eski": [
+     1303,
+     2602,
+     4452
+    ],
+    "yeni": [
+     1303,
+     2602,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_sis.json.gz": {
+    "eski": [
+     2648,
+     1128,
+     4452
+    ],
+    "yeni": [
+     2648,
+     1128,
+     4452
+    ]
+   },
+   "20261207-081613_cft_s0/preds_temiz.json.gz": {
+    "eski": [
+     3024,
+     1592,
+     4452
+    ],
+    "yeni": [
+     3024,
+     1592,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_bulaniklik.json.gz": {
+    "eski": [
+     669,
+     109,
+     4452
+    ],
+    "yeni": [
+     669,
+     109,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_gurultu.json.gz": {
+    "eski": [
+     55,
+     20,
+     4452
+    ],
+    "yeni": [
+     55,
+     20,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_ir_karartma.json.gz": {
+    "eski": [
+     2507,
+     1488,
+     4452
+    ],
+    "yeni": [
+     2507,
+     1488,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_ir_kontrast_kaybi.json.gz": {
+    "eski": [
+     2540,
+     920,
+     4452
+    ],
+    "yeni": [
+     2540,
+     920,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_paket_kaybi_p30.json.gz": {
+    "eski": [
+     2206,
+     1205,
+     4452
+    ],
+    "yeni": [
+     2206,
+     1205,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_paket_kaybi_p50.json.gz": {
+    "eski": [
+     1815,
+     894,
+     4452
+    ],
+    "yeni": [
+     1815,
+     894,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_rgb_karartma.json.gz": {
+    "eski": [
+     2306,
+     1659,
+     4452
+    ],
+    "yeni": [
+     2306,
+     1659,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_sis.json.gz": {
+    "eski": [
+     2633,
+     1037,
+     4452
+    ],
+    "yeni": [
+     2633,
+     1037,
+     4452
+    ]
+   },
+   "20261207-220321_cft_ft20_md_s0/preds_temiz.json.gz": {
+    "eski": [
+     3035,
+     1644,
+     4452
+    ],
+    "yeni": [
+     3035,
+     1644,
+     4452
+    ]
+   }
+  }
+ },
+ "uctan_cpu": {
+  "gecti": true,
+  "eval_ozet_ayni_zaman_haric": true,
+  "preds_icerik_ayni": true,
+  "preds_sayisi": 13,
+  "sure_sn": {
+   "eski": 75.9,
+   "yeni": 70.1
+  },
+  "anahtarlar_yeni": [
+   "agirlik",
+   "bolum",
+   "bozulma_ek_surum",
+   "bozulma_seed",
+   "bozulma_surum",
+   "cihaz",
+   "fp_guven_esigi",
+   "imgsz",
+   "n_goruntu",
+   "param_sayisi",
+   "rakip",
+   "senaryo"
+  ],
+  "fp_temiz": [
+   149,
+   149
+  ],
+  "gecici": "<EV>\\AppData\\Local\\Temp\\k5_fppi_elsorb87"
+ },
+ "gecti": true
+}

@@ -1,0 +1,79 @@
+{
+ "kart": "hipotezler/H11.md",
+ "model": "cft_s2",
+ "ebeveyn_run": "20261207-170535_cft_s2",
+ "rakip": "cft",
+ "ek_modul": null,
+ "kume": "sifir",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "agirlik": "runs/20261207-170535_cft_s2/egitim/weights/best.pt",
+ "agirlik_sha256": "d424f6b8442f3dcdfda95d491aca7057dcd4df6ec261f329a0e6035a615895c2",
+ "referans_metrics": "<WS>\\runs\\20261207-170535_cft_s2\\metrics.json",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": null,
+ "bozulma_sha256": "5866d01fa1567bd612b2cdf2a40a457ad8679b1b3791543b151cda2087d6365d",
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "mekanizma_tanim": "GT kutu merkezi (model girdi ölçeğinde y) düşen modalitenin kayıp 16-satır şeridinde mi; eşleme rakip_degerlendir.fp_say ile aynı (güven ≥ 0.25, IoU ≥ 0.5, sınıf-duyarlı açgözlü)",
+ "mekanizma_ham": {
+  "paket_kaybi_p30|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 153,
+   "gt_saglam": 1538,
+   "tp_saglam": 678,
+   "fp_kayip": 130,
+   "fp_saglam": 683,
+   "kare": 201
+  },
+  "paket_kaybi_p30|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 290,
+   "gt_saglam": 1625,
+   "tp_saglam": 999,
+   "fp_kayip": 76,
+   "fp_saglam": 624,
+   "kare": 219
+  },
+  "paket_kaybi_p50|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 428,
+   "gt_saglam": 877,
+   "tp_saglam": 531,
+   "fp_kayip": 105,
+   "fp_saglam": 371,
+   "kare": 199
+  },
+  "paket_kaybi_p50|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 277,
+   "gt_saglam": 1269,
+   "tp_saglam": 473,
+   "fp_kayip": 409,
+   "fp_saglam": 563,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 19.9487731283282,
+   "ir_dustu": 32.9891810751237,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 10.266563702913446,
+   "ir_dustu": 36.76218269157132,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 0,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T01:02:18",
+ "sure_sn": 191.4
+}

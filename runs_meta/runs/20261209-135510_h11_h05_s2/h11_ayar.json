@@ -1,0 +1,129 @@
+{
+ "kart": "hipotezler/H11.md",
+ "model": "h05_s2",
+ "ebeveyn_run": "20261209-081111_yolov8_dual_md_dilim_s2",
+ "rakip": "yolov8_dual",
+ "ek_modul": null,
+ "kume": "ek",
+ "senaryolar": [
+  "paket_kaybi_p30_gri",
+  "paket_kaybi_p50_gri",
+  "paket_kaybi_p30_satir",
+  "paket_kaybi_p50_satir"
+ ],
+ "agirlik": "runs/20261209-081111_yolov8_dual_md_dilim_s2/egitim/weights/best.pt",
+ "agirlik_sha256": "02c1203a45a868f4384a2bce813e45232412cb0b242d0ed69eabcb6b51acc184",
+ "referans_metrics": "<WS>\\runs\\20261209-081111_yolov8_dual_md_dilim_s2\\metrics.json",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": "bozulma-ek-dolgu-v2 (2026-12-09; v1 gri/satir bayt-aynı + H14 zaman)",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "mekanizma_tanim": "GT kutu merkezi (model girdi ölçeğinde y) düşen modalitenin kayıp 16-satır şeridinde mi; eşleme rakip_degerlendir.fp_say ile aynı (güven ≥ 0.25, IoU ≥ 0.5, sınıf-duyarlı açgözlü)",
+ "mekanizma_ham": {
+  "paket_kaybi_p30_gri|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 242,
+   "gt_saglam": 1538,
+   "tp_saglam": 714,
+   "fp_kayip": 77,
+   "fp_saglam": 296,
+   "kare": 201
+  },
+  "paket_kaybi_p30_gri|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 183,
+   "gt_saglam": 1625,
+   "tp_saglam": 789,
+   "fp_kayip": 44,
+   "fp_saglam": 398,
+   "kare": 219
+  },
+  "paket_kaybi_p50_gri|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 196,
+   "gt_saglam": 877,
+   "tp_saglam": 345,
+   "fp_kayip": 27,
+   "fp_saglam": 232,
+   "kare": 199
+  },
+  "paket_kaybi_p50_gri|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 451,
+   "gt_saglam": 1269,
+   "tp_saglam": 515,
+   "fp_kayip": 137,
+   "fp_saglam": 179,
+   "kare": 221
+  },
+  "paket_kaybi_p30_satir|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 258,
+   "gt_saglam": 1538,
+   "tp_saglam": 830,
+   "fp_kayip": 87,
+   "fp_saglam": 346,
+   "kare": 201
+  },
+  "paket_kaybi_p30_satir|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 263,
+   "gt_saglam": 1625,
+   "tp_saglam": 906,
+   "fp_kayip": 73,
+   "fp_saglam": 347,
+   "kare": 219
+  },
+  "paket_kaybi_p50_satir|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 285,
+   "gt_saglam": 877,
+   "tp_saglam": 446,
+   "fp_kayip": 65,
+   "fp_saglam": 177,
+   "kare": 199
+  },
+  "paket_kaybi_p50_satir|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 431,
+   "gt_saglam": 1269,
+   "tp_saglam": 648,
+   "fp_kayip": 136,
+   "fp_saglam": 295,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30_gri": {
+   "rgb_dustu": 28.74736044554742,
+   "ir_dustu": 25.29440523881269,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50_gri": {
+   "rgb_dustu": 23.301828792618334,
+   "ir_dustu": 24.02859558686617,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  },
+  "paket_kaybi_p30_satir": {
+   "rgb_dustu": 31.776172345916386,
+   "ir_dustu": 29.081121732908414,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50_satir": {
+   "rgb_dustu": 24.163651517408237,
+   "ir_dustu": 27.880250919882705,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 1680,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T13:57:18",
+ "sure_sn": 125.3
+}

@@ -1,0 +1,217 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+paket_hazirla.py — Colab (hedef D, L4) için Drive'a konacak kod paketini üretir: WS/colab/k4b-paket.zip
+ve onu (defterler + OKU-BENI ile) Drive for desktop klasörüne kopyalar:
+  2026-12-08 (K4b): çıktı YENİ ADLA (k4b-paket.zip). k3-paket.zip (sürüm eef690140d51; k4_h05 onu kullanır) bu betikle
+  ARTIK YAZILMAZ. Sürüm = colab/ HARİÇ içerik özeti (defterler BEKLENEN_PAKET olarak sürümü gömdüğü için; tam özet
+  'surum_tam'). 'kapsar' = bu paketin bayt-aynı davranışla içerdiği eski sürümler (KAPSAR; defter koruması onları kabul eder).
+  Eklenenler: k4-h02b, k4-h06 (+ uret_k4_h06_beklenti.py; beklenti seçmeli), k4-h07 kuyrukları; varyantlar h06_dilim_kapi,
+  h07_baskinlik_rgbcoco (+ agirlik/yolov8n.pt, sha256 doğrulanır); defterler k4_h02b/k4_h06/k4_h07 (+ korumalı k4_h05).
+  k4-h09 (yerel GTX) ve h09_kapi_mudahale pakete GİRMEZ.
+  <DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\  (Colab: <DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon)
+
+İçerik (zip kökü = Drive'daki çalışma kökü KOK):
+  scripts/          rakip_kos.py, rakip_degerlendir.py, bozulma.py, m3fd_gorunum.py, _egit_cft.py, _egit_rgbt.py,
+                    beklenti_ozel.py, veri_hazirla.py (K2), BOZULMA.md
+  rakip/            cft/ (@fb591c9) ve yolov11rgbt/ (@9cc2e20) — .git HARİÇ, baytlar aynen; agirliklar/yolov5l.pt
+                    (CFT README ön-eğitim ağırlığı, sha256 doğrulanır); KURULUM.md, YAMALAR.md
+  kuyruk/           k3-yolo.jsonl/.beklenti.json, k3-cft.jsonl/.beklenti.json, k4-h01.jsonl/.beklenti.json,
+                    k4-h02.jsonl/.beklenti.json, k4-h05.jsonl/.beklenti.json (ön-kayıt); k4-h04.jsonl + uret_k4_h04_beklenti.py (beklenti.json CFT taban
+                    bitince şef tarafından üretilir → varsa pakete girer, yoksa defter k4_h04 hücre 1'de DURUR)
+  varyantlar/       K4 varyant kodu: h01_modalite_dropout/ (egit.py, birim_test.py, README.md), h02_uzamsal_kapi/
+                    (moduller.py, egit.py, degerlendir.py, testler, README.md), h04_cft_ince_ayar/ (egit.py, varyant_kos.py,
+                    on_kapi.py, testler, README.md), h05_dilim_dropout/ (egit.py, beklenti_uret.py, testler, README.md);
+                    duman/ çıktıları HARİÇ
+  orkestra/         SK kopyası: kosum.py, kuyruk.py, beklenti_kontrol.py, leaderboard.py, replikasyon_kapisi.py
+                    (dashboard_guncelle.py BİLEREK yok)
+  data/splits/      bölme listeleri (küçük; veri_hazirla.py bunları OKUR, yeniden üretmez) + data_manifest.{json,md}
+  env/              requirements.lock, requirements-colab.txt
+  colab/            k3_baseline.ipynb, k3_cft.ipynb, k4_h01.ipynb, k4_h02.ipynb, k4_h04.ipynb, k4_h05.ipynb, OKU-BENI.md
+  PAKET.json        sürüm (içerik özeti) + dosya SHA256 listesi
+HARİÇ: data/ görüntüleri ve raw zip (Colab'da Drive'daki M3FD_Detection.zip ya da gdown), env/.venv, runs/, cache/,
+       __pycache__, .git, *.pt (yolov5l.pt dışında)
+
+Drive'a kopyalama: k3-paket.zip her zaman; defterler (Drive kökündeki .ipynb) YALNIZ Drive'da yoksa kopyalanır. Var olan bir
+defter (Colab'da açık/koşan defter çıktılarıyla otomatik kaydedilir; ör. koşan CFT oturumunun k3_cft.ipynb'si) üzerine
+YAZILMAZ — farklıysa uyarı verilir; bilerek değiştirmek için --defter-uzerine-yaz (2026-12-07, K4 H02).
+
+Kullanım (uv Python 3.11):
+  PYTHONIOENCODING=utf-8 <uv-python> colab/paket_hazirla.py [--drive "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon"] [--drive-yok]
+      [--defter-uzerine-yaz]
+"""
+import argparse
+import hashlib
+import json
+import shutil
+import sys
+import zipfile
+from datetime import datetime
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+WS = Path(__file__).resolve().parents[1]
+SK = WS / "tools"
+CIKTI = WS / "colab" / "k4b-paket.zip"   # k3-paket.zip'e dokunulmaz (k4_h05 → eef690140d51)
+KAPSAR = ["eef690140d51"]   # k3-paket.zip: mevcut kollar bayt-aynı (varyantlar/h06_dilim_kapi/geriye_uyum_testi.py), k4-h05 dosyaları aynı
+DRIVE_VARSAYILAN = Path("<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon")
+ORKESTRA = ["kosum.py", "kuyruk.py", "beklenti_kontrol.py", "leaderboard.py", "replikasyon_kapisi.py"]
+SCRIPTS = ["rakip_kos.py", "rakip_degerlendir.py", "bozulma.py", "m3fd_gorunum.py", "_egit_cft.py", "_egit_rgbt.py",
+           "beklenti_ozel.py", "veri_hazirla.py", "BOZULMA.md"]
+HARIC_PARCA = {"__pycache__", ".git", ".venv"}
+HARIC_UZANTI = {".pyc", ".pth", ".pt", ".ckpt", ".npz", ".tmp", ".cache"}
+YOLOV5L_SHA = "3edc11d910d99b744b01138c2f05c58e81f91d9a307d5ee1409e01ac6857ddbf"
+YOLOV8N_SHA = "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"   # H07 (coco_agirlik.SHA256)
+DEFTERLER = ["k3_baseline.ipynb", "k3_cft.ipynb", "k4_h01.ipynb", "k4_h02.ipynb", "k4_h04.ipynb", "k4_h05.ipynb",
+             "k4_h02b.ipynb", "k4_h06.ipynb", "k4_h07.ipynb", "OKU-BENI.md"]
+VARYANTLAR = {"h01_modalite_dropout": {"duman"}, "h02_uzamsal_kapi": {"duman"},
+              "h04_cft_ince_ayar": {"duman"}, "h05_dilim_dropout": {"duman"},
+              "h06_dilim_kapi": {"duman"}, "h07_baskinlik_rgbcoco": {"duman", "agirlik"}}   # varyant klasörü → pakete GİRMEYEN alt klasörler (yerel duman çıktıları)
+SECMELI_BEKLENTI = {"k4-h04", "k4-h06"}   # beklenti.json'u sonradan (taban sonuçlarından) üretilen kuyruklar: varsa girer, yoksa atlanır
+
+
+def topla(defterler=True):
+    girdiler = []
+
+    def agac(kok: Path, onek: str):
+        for p in sorted(kok.rglob("*")):
+            if not p.is_file():
+                continue
+            rel = p.relative_to(kok)
+            if HARIC_PARCA & set(rel.parts) or p.suffix in HARIC_UZANTI:
+                continue
+            girdiler.append((p, f"{onek}/{rel.as_posix()}"))
+
+    for ad in SCRIPTS:
+        girdiler.append((WS / "scripts" / ad, f"scripts/{ad}"))
+    agac(WS / "rakip" / "cft", "rakip/cft")
+    agac(WS / "rakip" / "yolov11rgbt", "rakip/yolov11rgbt")
+    w = WS / "rakip" / "agirliklar" / "yolov5l.pt"
+    if w.exists():
+        assert hashlib.sha256(w.read_bytes()).hexdigest() == YOLOV5L_SHA, "yolov5l.pt sha256 uyuşmuyor"
+        girdiler.append((w, "rakip/agirliklar/yolov5l.pt"))
+    for ad in ("KURULUM.md", "YAMALAR.md"):
+        girdiler.append((WS / "rakip" / ad, f"rakip/{ad}"))
+    for ad in ("k3-yolo", "k3-yolo-v2", "k3-teshis-v1", "k3-yolo-v3", "k3-cft", "k3-cft-v2", "k4-h01", "k4-h02", "k4-h04", "k4-h05",
+               "k4-h02b", "k4-h06", "k4-h07"):
+        girdiler.append((WS / "kuyruk" / f"{ad}.jsonl", f"kuyruk/{ad}.jsonl"))
+        if ad not in SECMELI_BEKLENTI or (WS / "kuyruk" / f"{ad}.beklenti.json").exists():
+            girdiler.append((WS / "kuyruk" / f"{ad}.beklenti.json", f"kuyruk/{ad}.beklenti.json"))
+    girdiler.append((WS / "kuyruk" / "uret_k4_h04_beklenti.py", "kuyruk/uret_k4_h04_beklenti.py"))
+    girdiler.append((WS / "kuyruk" / "uret_k4_h06_beklenti.py", "kuyruk/uret_k4_h06_beklenti.py"))
+    for ad in ORKESTRA:
+        girdiler.append((SK / ad, f"orkestra/{ad}"))
+    for ad, haric in VARYANTLAR.items():
+        kok = WS / "varyantlar" / ad
+        for p in sorted(kok.rglob("*")):
+            rel = p.relative_to(kok)
+            if p.is_file() and not (haric & set(rel.parts[:1])) and not (HARIC_PARCA & set(rel.parts))                     and p.suffix not in HARIC_UZANTI:
+                girdiler.append((p, f"varyantlar/{ad}/{rel.as_posix()}"))
+    w8 = WS / "varyantlar" / "h07_baskinlik_rgbcoco" / "agirlik" / "yolov8n.pt"
+    assert hashlib.sha256(w8.read_bytes()).hexdigest() == YOLOV8N_SHA, "yolov8n.pt sha256 uyuşmuyor (H07 pin)"
+    girdiler.append((w8, "varyantlar/h07_baskinlik_rgbcoco/agirlik/yolov8n.pt"))
+    agac(WS / "data" / "splits", "data/splits")
+    for ad in ("data_manifest.json", "data_manifest.md"):
+        if (WS / "data" / ad).exists():
+            girdiler.append((WS / "data" / ad, f"data/{ad}"))
+    girdiler.append((WS / "env" / "requirements.lock", "env/requirements.lock"))
+    girdiler.append((WS / "env" / "requirements-colab.txt", "env/requirements-colab.txt"))
+    for ad in (DEFTERLER if defterler else []):
+        girdiler.append((WS / "colab" / ad, f"colab/{ad}"))
+    eksik = [str(k) for k, _ in girdiler if not k.exists()]
+    if eksik:
+        raise SystemExit("HATA: eksik dosya(lar):\n  " + "\n  ".join(eksik))
+    return girdiler
+
+
+def surum_hesapla(girdiler):
+    """Sürüm = colab/ HARİÇ dosyaların SHA256 listesinin özeti (defterler sürümü gömer → döngü olmasın)."""
+    d = {ad: hashlib.sha256(k.read_bytes()).hexdigest() for k, ad in girdiler if not ad.startswith("colab/")}
+    return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def defter_surumleri():
+    """Korumalı defterlerin gömülü BEKLENEN_PAKET'i → {defter: (paket adı, sürüm)}."""
+    import re
+    out = {}
+    for ad in DEFTERLER:
+        if not ad.endswith(".ipynb"):
+            continue
+        kod = "".join("".join(c["source"]) for c in json.loads((WS / "colab" / ad).read_text(encoding="utf-8"))["cells"])
+        b = re.search(r"BEKLENEN_PAKET = '([0-9a-f]+)'", kod)
+        p = re.search(r"PAKET = KOK / '([^']+)'", kod)
+        if b:
+            out[ad] = (p.group(1), b.group(1))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--drive", default=str(DRIVE_VARSAYILAN))
+    ap.add_argument("--drive-yok", action="store_true", help="yalnız WS/colab/k3-paket.zip üret, Drive'a kopyalama")
+    ap.add_argument("--defter-uzerine-yaz", action="store_true",
+                    help="Drive'da var olan defterlerin üzerine yaz (vars.: yazma — Colab'da açık defterin çıktıları korunur)")
+    ap.add_argument("--defter-guncelle", default="",
+                    help="virgüllü defter adları: Drive'da varsa da üzerine yazılır (ör. k4_h05.ipynb; korumalı yeniden üretim)")
+    a = ap.parse_args()
+    assert CIKTI.name != "k3-paket.zip", "k3-paket.zip bu betikle yazılmaz (k4_h05 eef690140d51'e bağlı)"
+    girdiler = topla()
+    dosyalar = {ad: hashlib.sha256(k.read_bytes()).hexdigest() for k, ad in girdiler}
+    surum = surum_hesapla(girdiler)
+    surum_tam = hashlib.sha256(json.dumps(dosyalar, sort_keys=True).encode()).hexdigest()[:12]
+    gomulu = defter_surumleri()
+    yanlis = {d: v for d, v in gomulu.items() if v[0] == CIKTI.name and v[1] != surum}
+    assert not yanlis, f"defterlere gömülü BEKLENEN_PAKET bu paketin sürümü ({surum}) değil: {yanlis} → önce colab/defter_uret.py"
+    meta = {"surum": surum, "surum_tam": surum_tam, "surum_kapsami": "colab/ hariç içerik özeti", "kapsar": KAPSAR,
+            "olusturma": datetime.now().isoformat(timespec="seconds"), "defter_paketleri": gomulu,
+            "konu": "DDIL EO/IR güvenilirlik füzyonu",
+            "kuyruklar": ["k3-cft-v2", "k4-h01", "k4-h02", "k4-h04", "k4-h05", "k4-h02b", "k4-h06", "k4-h07"],
+            "k4_h06_beklenti": (WS / "kuyruk" / "k4-h06.beklenti.json").exists(),
+            "k4_h04_beklenti": (WS / "kuyruk" / "k4-h04.beklenti.json").exists(),
+            "rakip": {"cft": "DocF/multispectral-object-detection@fb591c9b163177c0e950db08e213e24ddc912d41",
+                      "yolov11rgbt": "wandahangFY/YOLOv11-RGBT@9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7"},
+            "dosyalar": dosyalar}
+    CIKTI.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(CIKTI, "w", zipfile.ZIP_DEFLATED) as z:
+        for k, ad in girdiler:
+            z.write(k, ad)
+        z.writestr("PAKET.json", json.dumps(meta, ensure_ascii=False, indent=1))
+    with zipfile.ZipFile(CIKTI) as z:
+        bozuk = [ad for ad, h in dosyalar.items() if hashlib.sha256(z.read(ad)).hexdigest() != h]
+        assert not bozuk, f"zip doğrulaması başarısız: {bozuk}"
+        adlar = z.namelist()
+    assert not any(x.startswith(("runs/", "cache/")) or "/.git/" in x or "/.venv/" in x for x in adlar)
+    assert not any(x.startswith("data/") and not (x.startswith("data/splits/") or x.startswith("data/data_manifest"))
+                   for x in adlar), "veri görüntüsü pakete girmemeli"
+    print(f"yazıldı: {CIKTI}")
+    print(f"sürüm {surum} · {len(adlar)} dosya · {CIKTI.stat().st_size / 1e6:.1f} MB")
+    for ust in sorted({x.split('/')[0] for x in adlar}):
+        print(f"  {ust:<10} {sum(1 for x in adlar if x.split('/')[0] == ust)} dosya")
+    if not a.drive_yok:
+        d = Path(a.drive)
+        if not d.parent.exists():
+            print(f"UYARI: Drive klasörü yok/bağlı değil: {d.parent} → elle yükle (OKU-BENI.md)")
+            return 0
+        d.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(CIKTI, d / CIKTI.name)
+        h_yerel, h_drive = (hashlib.sha256(p.read_bytes()).hexdigest() for p in (CIKTI, d / CIKTI.name))
+        assert h_yerel == h_drive, f"Drive kopyası sha256 farklı: {h_drive} ≠ {h_yerel}"
+        print(f"Drive kopyası sha256 eşleşti: {h_yerel}")
+        kopya, atlanan = [CIKTI.name], []
+        for ad in DEFTERLER:
+            hedef = d / ad
+            if hedef.exists() and not a.defter_uzerine_yaz and ad not in set(filter(None, a.defter_guncelle.split(","))):
+                ayni = hedef.read_bytes() == (WS / "colab" / ad).read_bytes()
+                atlanan.append(f"{ad} ({'aynı' if ayni else 'FARKLI — Colab kaydı olabilir; üzerine yazılmadı'})")
+                continue
+            shutil.copy2(WS / "colab" / ad, hedef)
+            kopya.append(ad)
+        print(f"Drive'a kopyalandı: {d} ← {', '.join(kopya)}")
+        if atlanan:
+            print("Drive'da zaten var, dokunulmadı: " + "; ".join(atlanan))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,240 @@
+{
+ "rakip": "damsdet",
+ "repo_commit": "faeed361a0ff668550339fcf48a3b4eeeb128eb8",
+ "config": "configs/damsdet/damsdet_r50vd_m3fd.yml",
+ "agirlik": "<WS>\\rakip\\agirliklar\\damsdet\\m3fd_best_model.pdparams",
+ "agirlik_sha256": "e1a37c649d69437d3a35c545db395fdd02e18b94a8e40f0ebc70237b2a7624d3",
+ "agirlik_eslesme": {
+  "model_anahtar": 1191,
+  "dosya_anahtar": 1191,
+  "eslesen": 1191,
+  "eksik": [],
+  "fazla": []
+ },
+ "bolum": "<WS>\\data\\ood\\llvip\\test",
+ "bolum_turu": "test",
+ "n_goruntu": 3463,
+ "eval_reader": [
+  {
+   "Multi_Decode": {}
+  },
+  {
+   "Multi_Resize": {
+    "target_size": [
+     640,
+     640
+    ],
+    "keep_ratio": false,
+    "interp": 2
+   }
+  },
+  {
+   "Multi_NormalizeImage": {
+    "mean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "std": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "norm_type": "none"
+   }
+  },
+  {
+   "Multi_Permute": {}
+  }
+ ],
+ "sinif_eslemesi": {
+  "0": "People",
+  "1": "Car",
+  "2": "Bus",
+  "3": "Motorcycle",
+  "4": "Lamp",
+  "5": "Truck"
+ },
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "bozulma_olcegi": "YOLO model-girdi ölçeği (uzun kenar 640, ceil, INTER_LINEAR) → sonra resmî Multi_Resize 640x640",
+ "geometri": "ortak",
+ "cihaz": "gpu:0 / NVIDIA GeForce GTX 1650",
+ "paddle": "2.5.2",
+ "param_sayisi": 79062150,
+ "fp_guven_esigi": 0.25,
+ "metrik": "var",
+ "kurulum_sn": 24.0,
+ "dll_yollari": [
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cudnn\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cublas\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cuda_runtime\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cuda_nvrtc\\bin"
+ ],
+ "senaryo": {
+  "temiz": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 15279,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 1184.1,
+   "map50": 89.7779443039108,
+   "map5095": 59.32928917148782,
+   "ap50_sinif": {
+    "People": 89.7779443039108
+   },
+   "fp": 1893,
+   "fppi": 0.5466358648570604,
+   "duyarlilik_c25": 0.8706335822693327
+  },
+  "rgb_karartma": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 6076,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 825.7,
+   "map50": 81.50667028467707,
+   "map5095": 52.33550741995724,
+   "ap50_sinif": {
+    "People": 81.50667028467707
+   },
+   "fp": 1602,
+   "fppi": 0.46260467802483396,
+   "duyarlilik_c25": 0.7507829438689473
+  },
+  "ir_karartma": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 5143,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 816.9,
+   "map50": 37.10461882914937,
+   "map5095": 16.683892391345047,
+   "ap50_sinif": {
+    "People": 37.10461882914937
+   },
+   "fp": 342,
+   "fppi": 0.09875830205024545,
+   "duyarlilik_c25": 0.18862924596482775
+  },
+  "paket_kaybi_p30": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 12792,
+   "dusen_modalite": {
+    "rgb": 1763,
+    "ir": 1700
+   },
+   "sure_sn": 808.5,
+   "map50": 74.00990262102273,
+   "map5095": 41.99305946773028,
+   "ap50_sinif": {
+    "People": 74.00990262102273
+   },
+   "fp": 4582,
+   "fppi": 1.3231302339012416,
+   "duyarlilik_c25": 0.7537942664418212
+  },
+  "paket_kaybi_p50": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 11447,
+   "dusen_modalite": {
+    "rgb": 1785,
+    "ir": 1678
+   },
+   "sure_sn": 760.1,
+   "map50": 65.10058805542431,
+   "map5095": 36.30985130610747,
+   "ap50_sinif": {
+    "People": 65.10058805542431
+   },
+   "fp": 5773,
+   "fppi": 1.6670516892867455,
+   "duyarlilik_c25": 0.6829679595278246
+  },
+  "gurultu": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 9184,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 867.3,
+   "map50": 62.051355909349795,
+   "map5095": 33.10381693174408,
+   "ap50_sinif": {
+    "People": 62.051355909349795
+   },
+   "fp": 4699,
+   "fppi": 1.3569159688131678,
+   "duyarlilik_c25": 0.6585160202360877
+  },
+  "bulaniklik": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 10541,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 775.6,
+   "map50": 81.30768747192555,
+   "map5095": 49.26609968321639,
+   "ap50_sinif": {
+    "People": 81.30768747192555
+   },
+   "fp": 2062,
+   "fppi": 0.5954374819520647,
+   "duyarlilik_c25": 0.7801734521801975
+  },
+  "sis": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 15374,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 963.6,
+   "map50": 89.18737769190162,
+   "map5095": 58.72530835098304,
+   "ap50_sinif": {
+    "People": 89.18737769190162
+   },
+   "fp": 2398,
+   "fppi": 0.6924631822119549,
+   "duyarlilik_c25": 0.872801734521802
+  },
+  "ir_kontrast_kaybi": {
+   "n_tespit": 1038900,
+   "n_tespit_c50": 14847,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 783.7,
+   "map50": 89.22003822886016,
+   "map5095": 58.20781401387695,
+   "ap50_sinif": {
+    "People": 89.22003822886016
+   },
+   "fp": 1090,
+   "fppi": 0.31475599191452497,
+   "duyarlilik_c25": 0.8473861720067454
+  }
+ },
+ "fp_kurali": {
+  "surum": "k5-ood-fppi-v1 (2026-12-09)",
+  "kategoriler": [
+   0
+  ],
+  "yoksay_sayisi": 0
+ },
+ "gecikme_ms": 377.1926499999836,
+ "gecikme_ucuca_ms": 497.82690000000684,
+ "gecikme_n": 100,
+ "degerlendirme_sure_sn": 8064.8
+}

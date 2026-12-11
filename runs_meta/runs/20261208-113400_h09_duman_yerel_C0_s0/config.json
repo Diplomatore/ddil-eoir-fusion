@@ -1,0 +1,31 @@
+{
+  "run_id": "20261208-113400_h09_duman_yerel_C0_s0",
+  "varyant": "h09_duman_yerel_C0",
+  "seed": "0",
+  "etiket": "H09 yerel duman C0 (m3fd_duman/val 32 kare; uçtan uca yol)",
+  "ebeveyn": "20261208-051836_yolov8_dual_kapi_s0",
+  "hipotez": "H09",
+  "kuyruk": null,
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h09_kapi_mudahale.py",
+    "degerlendir",
+    "--kosul",
+    "C0",
+    "--senaryolar",
+    "h09",
+    "--bolum-dir",
+    "data/m3fd_duman/val",
+    "--agirlik",
+    "runs/20261208-051836_yolov8_dual_kapi_s0/egitim/weights/best.pt",
+    "--karsilastir-metrics",
+    "runs/20261208-051836_yolov8_dual_kapi_s0/metrics.json",
+    "--run-dir",
+    "<WS>\\runs\\20261208-113400_h09_duman_yerel_C0_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T11:34:03",
+  "makine": "LAPTOP-SKK5GIC3"
+}

@@ -1,0 +1,152 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-09 08:58; hipotezler/H14.md mtime'ından SONRA, k4-h14-a0'ın hiçbir koşumundan ÖNCE). H14 kartı 'Açılma koşulu' adım 3 (yerel, 0 L4): T senaryosu yaması + bayt testi; H01 + noop / H01 + K0 (H13'ün seçtiği kanca: KR ÜSTÜN tutmadı → K0) × T × s0–s2; GF için RGB/IR-only × T (betimleyici). Kapı: Δ̄_kâhin(T) = ort_s[paket_T(H01+K0) − paket_T(H01+noop)] ≥ 2.15 → eğitim açılır; değilse açılmaz (sonuclar/analiz/h14_asama0.json, `scripts/analiz/h14_asama0.py ozet`; betik kararı, bu dosya değil). Aşama kapıları yalnız mekanik/uygulama; sonucun yönü durdurmaz.",
+ "kart": "hipotezler/H14.md",
+ "kart_mtime": "2026-12-08T23:34:03",
+ "komsu_esleme": {
+  "yol": "data/splits/m3fd_sahne_val_komsu.json",
+  "sha256": "1d9a620e47ce54941c51e3141b1b089c8cbf333602395cca79b31b28010e1652",
+  "dondurma": "ilk değerlendirmeden önce (kart)"
+ },
+ "metrik": "h14_ana",
+ "metrik_tanim": "bayt satırında 1 = geçti; değerlendirme satırlarında paket_T = ort(p30_T, p50_T) mAP50",
+ "yon": "max",
+ "kapi_adim3": {
+  "olcu": "Δ̄_kâhin(T)",
+  "esik": 2.15,
+  "kaynak": "hipotezler/H14.md 'Açılma koşulu' adım 3 (MDE_paket)"
+ },
+ "asama": {
+  "1": {
+   "aciklama": "T yaması bayt testi (CPU)",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h14a0_bayt",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "hipotezler/H14.md uygulama notu: ana 9 + H11 4 senaryo BAYT-AYNI kalmalı (H11 bayt testi genişletilir); duman testi (6)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h14_T_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "kart duman testi (6)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h14_dolgu_modulu_farkli",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "Colab dolgu.py yerel bozulma.py ile bayt-aynı (s0 kapısı maske kalitesi aynı dolguyla ölçülsün)"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "H01 s0 noop/K0 × T — mekanik + uygulama",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "mAP50 tanımı (yüzde)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_f_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_f_ihlal; H13 makinesi)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_esleme_ihlal; H13 makinesi)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_tp_tutarsiz; H13 makinesi)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_c_oran_fark_maks",
+     "alt": 0.0,
+     "ust": 0.001,
+     "kaynak": "H13 tavan (c) eşiği: T'de maske (ana senaryonun şerit kümesi) H09b H01-K0 değişen hücre oranından ± 0.001 — T şeritleri ana senaryoyla aynı (kart 'bayt-aynı')"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "H01 s1/s2 noop/K0 × T + GF tek-modalite × T — mekanik",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "mAP50 tanımı (yüzde)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_f_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_f_ihlal; H13 makinesi)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_esleme_ihlal; H13 makinesi)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_tp_tutarsiz; H13 makinesi)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_c_oran_fark_maks",
+     "alt": 0.0,
+     "ust": 0.001,
+     "kaynak": "H13 tavan (c) eşiği: T'de maske (ana senaryonun şerit kümesi) H09b H01-K0 değişen hücre oranından ± 0.001 — T şeritleri ana senaryoyla aynı (kart 'bayt-aynı')"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 4
+    }
+   ]
+  }
+ },
+ "_degisiklik_gunlugu": []
+}

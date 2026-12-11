@@ -1,0 +1,54 @@
+{
+ "_aciklama": "v2 bölüşüm (2026-12-09 ~14:30, şef/kullanıcı süre kararı); satır komutları ve aralık kaynakları kuyruk_yaz.py v1 ile AYNI (v1 dosyaları başlatılmadan '.IPTAL-2026-12-09b' oldu). Test satırları DDIL_TEST_KILIDI=ACIK + kuyruk/K5_TEST_KILIDI.json ister. Yerel GTX 1650 --paralel 1 (CFT bellek): kodek önbelleği (CFT) + kodek Kol A/B + H04 D5 (s0, val, temiz + DDIL 4 senaryo; ≤15 dk/satır).",
+ "_yazim": "2026-12-09T14:13:18 (deney-yürütücü; koşumdan ÖNCE, test görülmeden)",
+ "metrik": "k5_map50",
+ "yon": "max",
+ "asama": {
+  "3": {
+   "aciklama": "H15 kodek (CFT) + D5",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 7
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kodek_kolA-test",
+     "alt": 32.2,
+     "ust": 80.2,
+     "kaynak": "k5_map50 = kodek_temiz mAP50; val ort 40.20 (n=3, runs *_h15_kolA_s*) − 8; üst 80.2 = DAMSDet M3FD mAP50 (Guo vd. 2024 T1, SOTA) — CFT ailesi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kodek_kolB-test",
+     "alt": 30.6,
+     "ust": 80.2,
+     "kaynak": "k5_map50 = kodek_temiz mAP50; val ort 38.60 (n=3, runs *_h15_kolB_s*) − 8; üst 80.2 = DAMSDet M3FD mAP50 (Guo vd. 2024 T1, SOTA) — CFT ailesi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_d5_kolA_best",
+     "alt": 35.45,
+     "ust": 45.45,
+     "kaynak": "aynı koşumun last.pt val temiz ort 40.45 (n=3) ± 5 (ft20 val salınımı, tahlil-H04 §3.4)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_d5_kolB_best",
+     "alt": 34.34,
+     "ust": 44.34,
+     "kaynak": "aynı koşumun last.pt val temiz ort 39.34 (n=3) ± 5 (ft20 val salınımı, tahlil-H04 §3.4)"
+    }
+   ]
+  }
+ }
+}

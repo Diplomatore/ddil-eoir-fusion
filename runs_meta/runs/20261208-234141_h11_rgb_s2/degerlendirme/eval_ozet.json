@@ -1,0 +1,96 @@
+{
+ "rakip": "yolov8_rgb",
+ "agirlik": "<WS>\\runs\\20261206-180202_yolov8_rgb_s2\\egitim\\weights\\best.pt",
+ "bolum": "<WS>\\data\\m3fd\\sahne\\val",
+ "n_goruntu": 420,
+ "imgsz": 640,
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "cihaz": "NVIDIA GeForce GTX 1650",
+ "param_sayisi": 3006818,
+ "fp_guven_esigi": 0.25,
+ "senaryo": {
+  "paket_kaybi_p30_gri": {
+   "map50": 16.751124080970637,
+   "map5095": 9.380795745282782,
+   "ap50_sinif": {
+    "People": 20.502142646653223,
+    "Car": 50.2283693290253,
+    "Bus": 12.754844606085832,
+    "Motorcycle": 1.351131181270158,
+    "Lamp": 2.082418189582699,
+    "Truck": 13.58783853320661
+   },
+   "fp": 786,
+   "fppi": 1.8714285714285714,
+   "duyarlilik_c25": 0.28683737646001795,
+   "n_tespit": 42830,
+   "dusen_modalite": {
+    "rgb": 201,
+    "ir": 219
+   }
+  },
+  "paket_kaybi_p50_gri": {
+   "map50": 14.891933173349049,
+   "map5095": 8.66386913595667,
+   "ap50_sinif": {
+    "People": 15.286925210932855,
+    "Car": 40.69080467651723,
+    "Bus": 13.217801279272,
+    "Motorcycle": 6.498701416964502,
+    "Lamp": 2.220690896496603,
+    "Truck": 11.436675559911098
+   },
+   "fp": 587,
+   "fppi": 1.3976190476190475,
+   "duyarlilik_c25": 0.2288858939802336,
+   "n_tespit": 34510,
+   "dusen_modalite": {
+    "rgb": 221,
+    "ir": 199
+   }
+  },
+  "paket_kaybi_p30_satir": {
+   "map50": 20.183492827205825,
+   "map5095": 11.153346407014517,
+   "ap50_sinif": {
+    "People": 24.829879639586288,
+    "Car": 55.47901389911195,
+    "Bus": 17.885616127637054,
+    "Motorcycle": 3.7755557672097164,
+    "Lamp": 2.1305991710753815,
+    "Truck": 17.000292358614537
+   },
+   "fp": 875,
+   "fppi": 2.0833333333333335,
+   "duyarlilik_c25": 0.3238993710691824,
+   "n_tespit": 49932,
+   "dusen_modalite": {
+    "rgb": 201,
+    "ir": 219
+   }
+  },
+  "paket_kaybi_p50_satir": {
+   "map50": 15.372817250034892,
+   "map5095": 8.73614362968403,
+   "ap50_sinif": {
+    "People": 17.282367545942556,
+    "Car": 44.35005264679573,
+    "Bus": 13.249113615704328,
+    "Motorcycle": 6.340982392978514,
+    "Lamp": 1.291090682206786,
+    "Truck": 9.72329661658143
+   },
+   "fp": 695,
+   "fppi": 1.6547619047619047,
+   "duyarlilik_c25": 0.25,
+   "n_tespit": 43461,
+   "dusen_modalite": {
+    "rgb": 221,
+    "ir": 199
+   }
+  }
+ },
+ "bozulma_ek_surum": "bozulma-ek-dolgu-v1 (2026-12-08)",
+ "degerlendirme_sure_sn": 113.3
+}

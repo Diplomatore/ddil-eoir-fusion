@@ -1,0 +1,27 @@
+{
+  "run_id": "20261208-144136_h11_duman_yerel_ek_s0",
+  "varyant": "h11_duman_yerel_ek",
+  "seed": "0",
+  "etiket": "H11 yerel duman: H01 s0, 4 ek senaryo, m3fd_duman/train (64 eğitim karesi; val'e bakılmaz) — uçtan uca yol",
+  "ebeveyn": "20261207-044840_yolov8_dual_md_s0",
+  "hipotez": "H11",
+  "kuyruk": null,
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h11_dolgu.py",
+    "degerlendir",
+    "--model",
+    "h01_s0",
+    "--kume",
+    "ek",
+    "--bolum-dir",
+    "data/m3fd_duman/train",
+    "--run-dir",
+    "<WS>\\runs\\20261208-144136_h11_duman_yerel_ek_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T14:41:39",
+  "makine": "LAPTOP-SKK5GIC3"
+}

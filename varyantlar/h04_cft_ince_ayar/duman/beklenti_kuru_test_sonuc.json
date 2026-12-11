@@ -1,0 +1,205 @@
+{
+ "uretici_degerler": {
+  "beklendigi_gibi": true,
+  "rc": 0,
+  "sigma": 0.6,
+  "MDE": 1.824,
+  "MDE_beklenen": 1.824,
+  "gecerlilik_alt": {
+   "deger": 37.0,
+   "formul": "temiz(CFT taban s0) − 3.0 = 40.0000 − 3.0"
+  },
+  "ozel_kural_sayisi": 28
+ },
+ "uretici_var_olan_dosya_DUR": {
+  "beklendigi_gibi": true,
+  "rc": 2
+ },
+ "uretici_2_seed_rc0_DUR": {
+  "beklendigi_gibi": true,
+  "rc": 2,
+  "mesaj": "DUR: CFT taban (k3-cft-v2) 3 seed rc=0 değil → beklenti YAZILMADI."
+ },
+ "uretici_eksik_seed_DUR": {
+  "beklendigi_gibi": true,
+  "rc": 2
+ },
+ "uretici_h04_kosumu_var_DUR": {
+  "beklendigi_gibi": true,
+  "rc": 2
+ },
+ "NOMINAL_etki_var": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 0,
+  "s1_s2_egitilir": true,
+  "a2_bulgular": [],
+  "a3_kontrol_rc": 0,
+  "a3_ozel_rc": 0,
+  "a3_bulgular": []
+ },
+ "ETKISIZ": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| İHLAL | esli_fark | Δ̄(cft_ft20_md.val_map50_karartma_ort − cft_ft20.val_map50_karartma_ort) = +0.200 (n=1; s0 +0.20) ∉ [2.0, +∞] | hipotezler/H04.md s0 kapısı ETKİ: Δ_s0(karartma ort.) ≥ +2.0 → tutmazsa DUR, ÖLDÜR (n=1) |"
+  ]
+ },
+ "ESIK_ALTI_s0_karartma_+1.8": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| İHLAL | esli_fark | Δ̄(cft_ft20_md.val_map50_karartma_ort − cft_ft20.val_map50_karartma_ort) = +1.800 (n=1; s0 +1.80) ∉ [2.0, +∞] | hipotezler/H04.md s0 kapısı ETKİ: Δ_s0(karartma ort.) ≥ +2.0 → tutmazsa DUR, ÖLDÜR (n=1) |"
+  ]
+ },
+ "ESIK_ALTI_Dbar_karartma_<3_UYARI": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 0,
+  "s1_s2_egitilir": true,
+  "a2_bulgular": [],
+  "a3_kontrol_rc": 0,
+  "a3_ozel_rc": 1,
+  "a3_bulgular": [
+   "| UYARI | esli_fark | Δ̄(cft_ft20_md.val_map50_karartma_ort − cft_ft20.val_map50_karartma_ort) = +2.400 (n=3; s0 +2.40, s1 +2.40, s2 +2.40) ∉ [3.0, +∞] | hipotezler/H04.md ÖLDÜR (i): Δ̄(karartma ort.) < +3.0 |",
+   "| UYARI | esli_fark | Δ̄(cft_ft20_md.val_map50_ddil_ort − cft_ft20.val_map50_ddil_ort) = +1.146 (n=3; s0 +1.17, s1 +1.14, s2 +1.14) ∉ [1.824, +∞] | hipotezler/H04.md ÖLDÜR (ii) / TUT: Δ̄(DDIL) < MDE_DDIL^CFT = 1.8240 (formül taban.MDE_DDIL) |"
+  ]
+ },
+ "TEMIZ_KORUMA_s0_-2.6": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| İHLAL | esli_fark | Δ̄(cft_ft20_md.val_map50 − cft_ft20.val_map50) = -2.600 (n=1; s0 -2.60) ∉ [-2.0, +∞] | hipotezler/H04.md s0 kapısı ETKİ: Δ_s0(temiz) ≥ −2.0 |"
+  ]
+ },
+ "TEMIZ_KORUMA_Dbar_-1.4_UYARI": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 0,
+  "s1_s2_egitilir": true,
+  "a2_bulgular": [],
+  "a3_kontrol_rc": 0,
+  "a3_ozel_rc": 1,
+  "a3_bulgular": [
+   "| UYARI | esli_fark | Δ̄(cft_ft20_md.val_map50 − cft_ft20.val_map50) = -1.400 (n=3; s0 -1.50, s1 -1.40, s2 -1.30) ∉ [-1.0, +∞] | hipotezler/H04.md ÖLDÜR (iii): Δ̄(temiz) < −1.0 (temiz koruma) |"
+  ]
+ },
+ "TAVAN_a_tutma_0.95": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| İHLAL | seed_aralik | cft_ft20_md.val_tutma_karartma_ort her seed [0.0, 0.92]: s0=0.95 ✖ | hipotezler/H04.md tavan (a): Kol A karartma ort./temiz > 0.92 (FlexibleFusion 0.87; GF 0.88) |"
+  ]
+ },
+ "TAVAN_b_rgb_karartma_tutma>1": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 2,
+  "a2_onkapi_rc": 0,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| 🔴 İHLAL | ikincil_aralik | cft_ft20_md/s0 val_tutma__rgb_karartma=1.02 ∉ [0.0,1.0] |"
+  ]
+ },
+ "TAVAN_d_DDIL_+20": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| İHLAL | esli_fark | Δ̄(cft_ft20_md.val_map50_ddil_ort − cft_ft20.val_map50_ddil_ort) = +20.000 (n=1; s0 +20.00) ∉ [-∞, 15.0] | hipotezler/H04.md tavan (d): Δ(DDIL) > +15 (n=1'de s0-eşli; kart 's0 kapısı: tavan bayrağı yok') |"
+  ]
+ },
+ "GECERLILIK_B_temiz<taban-3": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| İHLAL | seed_aralik | cft_ft20.val_map50 her seed [37.0, +∞]: s0=36.5 ✖ | hipotezler/H04.md s0 GEÇERLİLİK: temiz(B_s0) ≥ temiz(CFT taban s0) − 3.0 = 40.0000 − 3.0 (taban 20261208-000088_cft_s0) → tutmazsa DUR, İNCELE (H04b otomatik açılmaz) |"
+  ]
+ },
+ "GECERLILIK_epoch_orani_1.6": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| İHLAL | esli_oran | cft_ft20_md.epoch_sure_sn / cft_ft20.epoch_sure_sn = 232/145 = 1.600 (n=1) ∉ [-∞, 1.5] | hipotezler/H04.md s0 GEÇERLİLİK: epoch_sure_sn(A_s0) ≤ 1.5 × B_s0 |"
+  ]
+ },
+ "TEK_SEED_YUKSEK_Dbar_OK": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 0,
+  "a2_onkapi_rc": 0,
+  "s1_s2_egitilir": true,
+  "a2_bulgular": [],
+  "a3_kontrol_rc": 0,
+  "a3_ozel_rc": 0,
+  "a3_bulgular": []
+ },
+ "EKSIK_VERI_B_s0_coktu": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 2,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| 🔴 İHLAL | mekanik | 1 koşum rc≠0: 20261208-000119_cft_ft20_s0(rc=1) |",
+   "| 🟡 UYARI | min_kosum | 1 başarılı koşum (en az 2) |",
+   "| İHLAL | esli_fark | veri eksik: cft_ft20_md.val_map50_karartma_ort / cft_ft20.val_map50_karartma_ort seed ['0'] (eşli n=0, en az 1) | hipotezler/H04.md s0 kapısı ETKİ: Δ_s0(karartma ort.) ≥ +2.0 → tutmazsa DUR, ÖLDÜR (n=1) |",
+   "| İHLAL | esli_fark | veri eksik: cft_ft20_md.val_map50 / cft_ft20.val_map50 seed ['0'] (eşli n=0, en az 1) | hipotezler/H04.md s0 kapısı ETKİ: Δ_s0(temiz) ≥ −2.0 |",
+   "| İHLAL | esli_fark | veri eksik: cft_ft20_md.val_map50_ddil_ort / cft_ft20.val_map50_ddil_ort seed ['0'] (eşli n=0, en az 1) | hipotezler/H04.md tavan (d): Δ(DDIL) > +15 (n=1'de s0-eşli; kart 's0 kapısı: tavan bayrağı yok') |",
+   "| İHLAL | esli_fark | veri eksik: cft_ft20_md.val_map50 / cft_ft20.val_map50 seed ['0'] (eşli n=0, en az 1) | hipotezler/H04.md tavan (e): Δ(temiz) > +3 (s0-eşli) |",
+   "| İHLAL | esli_fark | veri eksik: cft_ft20_md.val_map50_karartma_ort / cft_ft20.val_map50_karartma_ort seed ['0'] (eşli n=0, en az 1) | hipotezler/H04.md tavan (f): Δ(karartma ort.) > +20 (s0-eşli) |",
+   "| İHLAL | seed_aralik | veri eksik: cft_ft20.val_map50 seed ['0'] (n=0, en az 1) | hipotezler/H04.md s0 GEÇERLİLİK: temiz(B_s0) ≥ temiz(CFT taban s0) − 3.0 = 40.0000 − 3.0 (taban 20261208-000113_cft_s0) → tutmazsa DUR, İNCELE (H04b otomatik açılmaz) |",
+   "| İHLAL | esli_oran | veri eksik: cft_ft20_md.epoch_sure_sn / cft_ft20.epoch_sure_sn seed ['0'] (eşli n=0, en az 1) | hipotezler/H04.md s0 GEÇERLİLİK: epoch_sure_sn(A_s0) ≤ 1.5 × B_s0 |",
+   "| İHLAL | seed_aralik | veri eksik: cft_ft20.md_oran_toplam seed ['0'] (n=0, en az 1) | hipotezler/H04.md: Kol B p_d = 0 (aynı betik) |"
+  ]
+ },
+ "PLASEBO_dropout_devrede_degil": {
+  "beklendigi_gibi": true,
+  "a1_kontrol_rc": 0,
+  "a2_kontrol_rc": 2,
+  "a2_onkapi_rc": 2,
+  "s1_s2_egitilir": false,
+  "a2_bulgular": [
+   "| 🔴 İHLAL | kollar_farkli | plasebo kol: [('cft_ft20_md', 'cft_ft20')] |",
+   "| İHLAL | esli_fark | Δ̄(cft_ft20_md.val_map50_karartma_ort − cft_ft20.val_map50_karartma_ort) = +0.000 (n=1; s0 +0.00) ∉ [2.0, +∞] | hipotezler/H04.md s0 kapısı ETKİ: Δ_s0(karartma ort.) ≥ +2.0 → tutmazsa DUR, ÖLDÜR (n=1) |",
+   "| İHLAL | seed_aralik | cft_ft20_md.md_oran_rgb her seed [0.14, 0.16]: s0=0 ✖ | hipotezler/H04.md 'Değişen tek şey': RGB %15 (2948 × 20 = 58.960 örnek, binom σ ≈ 0.0015 → ±0.01 ≈ 6.8σ) |",
+   "| İHLAL | seed_aralik | cft_ft20_md.md_oran_ir her seed [0.14, 0.16]: s0=0 ✖ | hipotezler/H04.md 'Değişen tek şey': IR %15 |"
+  ]
+ },
+ "beklenti_ozel_geriye_uyum": {
+  "beklendigi_gibi": true,
+  "k4-h02/a1": true,
+  "k4-h02/a2": true,
+  "k4-h02/a3": true,
+  "k4-h01/a1": true,
+  "k4-h01/a2": true,
+  "k4-h01/a3": true,
+  "k3-cft-v2/a1": true,
+  "k3-cft-v2/a2": true,
+  "k3-cft-v2/a3": true
+ },
+ "hepsi_beklendigi_gibi": true
+}

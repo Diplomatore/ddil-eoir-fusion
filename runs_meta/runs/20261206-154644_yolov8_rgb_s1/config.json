@@ -1,0 +1,40 @@
+{
+  "run_id": "20261206-154644_yolov8_rgb_s1",
+  "varyant": "yolov8_rgb",
+  "seed": "1",
+  "etiket": "YOLOv11-RGBT yolov8n rgb resmî protokol, 100ep sahne (kullanıcı kararı 2026-11-26, bütçe; lit. 300ep) · cache=False, close_mosaic=0 (TESHIS-kalib-2026-12-06; kullanıcı kararı 2026-12-06)",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k3-yolo-v3",
+  "asama": 2,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 30,
+    "alt_sinir": {
+      "val_map50": 2.0
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 2400
+  },
+  "komut": [
+    "python",
+    "scripts/rakip_kos.py",
+    "--rakip",
+    "yolov8_rgb",
+    "--bolme",
+    "sahne",
+    "--seed",
+    "1",
+    "--epochs",
+    "100",
+    "--cache",
+    "False",
+    "--close-mosaic",
+    "0",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261206-154644_yolov8_rgb_s1"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-06T15:46:46",
+  "makine": "fbd5b8970923"
+}

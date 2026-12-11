@@ -1,0 +1,40 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-08; hipotezler/H09.md mtime'ından SONRA, k4-h09'un hiçbir değerlendirme koşumu yokken). YEREL kuyruk (GTX 1650, 0 L4); Colab'a gitmez. Kaynak: H09.md 'Geçerlilik kapısı', 'Literatürde görülmemiş kadar iyi eşiği' (a)–(d), 'Bütçe' (aşamalar: kanca birim testi → s0 → s1/s2). Aşama eşlemesi: aşama 1 (kanca birim testi + w̄) kuyruk DIŞINDA foreground koştu ve geçti: runs/20261208-113212_h09_wbar_s0 (w̄, kesişim 0 = tavan (d) yok), runs/20261208-113329_h09_birim_s0 (C0 bit-eşit GPU+CPU, C2 tam 1.0, C1 sabit, C3/C4 maske hizalı; geçerlilik kapısı (1)). Aşama 2 = C0 (yerel yeniden değerlendirme) = geçerlilik kapısı (2) tavan (a): C0 ile Colab metrics.json (runs/20261208-051836_yolov8_dual_kapi_s0) arasında temiz ve p50 farkı ≤ 0.05; kapı haritası özeti H02 tahlilindekini tekrarlamalı (P3 p50 oranı 0.988). İHLAL → kuyruk DURUR, C1–C4 koşmaz (kart: DUR, İNCELE). Aşama 3 = C1, C2, C3, C4 ve H01 s0 yerel yeniden değerlendirmesi (son aşama; kuyruk.py sonrasında kapı koşmaz — kurallar bilgi amaçlı, tahlilci girdisi). Sonucun YÖNÜ hiçbir aşamada durdurmaz (kart: 'Sonucun yönü durdurmaz'). Tavan (b) C3 aşama 3 kuralında, tavan (c) koşumlar-arası olduğu için betik özetinde (scripts/analiz/h09_kapi_mudahale.py ozet). KAPI METRİĞİ val_map50__paket_kaybi_p50 (her satırda var). Plasebo yakalayıcı: kollar_farkli (müdahale devreye girmemişse C1/C2/C3/C4 p50'si C0 ile bit-aynı olur).",
+ "metrik": "val_map50__paket_kaybi_p50",
+ "yon": "max",
+ "ebeveyn_degerleri": {
+  "kaynak": "runs/20261208-051836_yolov8_dual_kapi_s0/metrics.json (H02 s0, Colab L4) ve runs/20261207-044840_yolov8_dual_md_s0/metrics.json (H01 s0, Colab L4)",
+  "H02_s0": {"val_map50": 35.01187025826804, "val_map50__paket_kaybi_p50": 16.51099792149009, "val_map50__ir_karartma": 21.000901969690887, "val_map50__rgb_karartma": 31.984377953471153, "val_kapi_orani_p3__paket_kaybi_p50": 0.9881836901698408},
+  "H01_s0": {"val_map50": 35.28436204496438, "val_map50__paket_kaybi_p50": 21.31586506243817, "val_map50__ir_karartma": 22.48689454760467},
+  "wbar": "sonuclar/analiz/h09_wbar.json [20261208-051836_yolov8_dual_kapi_s0]"
+ },
+ "asama": {
+  "2": {
+   "aciklama": "C0 = öğrenilmiş kapı, kanca takılı (birim testte kancasızla bit-eşit), yerel GTX 1650. H09 geçerlilik kapısı (2) = tavan (a).",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "aralik", "varyant": "h09_kapi_C0", "alt": 16.46099792149009, "ust": 16.56099792149009, "kaynak": "H09.md tavan (a): C0 (yerel) ile Colab metrics.json p50 farkı > 0.05 → KIRMIZI BAYRAK (H01'de cihazdan bağımsızlık 36.270/36.271); H02 s0 p50 16.510998 ± 0.05"},
+    {"tur": "ikincil_aralik", "metrik": "h09_colab_fark__val_map50", "alt": -0.05, "ust": 0.05, "kaynak": "H09.md tavan (a): temiz farkı ≤ 0.05"},
+    {"tur": "ikincil_aralik", "metrik": "h09_colab_fark__val_map50__paket_kaybi_p50", "alt": -0.05, "ust": 0.05, "kaynak": "H09.md tavan (a): p50 farkı ≤ 0.05"},
+    {"tur": "ikincil_aralik", "metrik": "val_kapi_orani_k21__paket_kaybi_p50", "alt": 0.978, "ust": 0.998, "kaynak": "H09.md 'Yan etkiler': C0 kapı haritası H02 tahlilini tekrarlamalı (P3 p50 oranı 0.988, s0); ±0.01 cihaz payı"},
+    {"tur": "ikincil_aralik", "metrik": "h09_kanca_katman_sayisi", "alt": 3, "ust": 3, "kaynak": "kanca P3/P4/P5'te (katman 21–23); H09.md kırmızı bayrak 'kanca yanlış katmanda'"},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4491608, "ust": 4491608, "kaynak": "H02 param (BN kaynaşık); doğru ağırlık"},
+    {"tur": "min_kosum", "n": 1}
+   ]
+  },
+  "3": {
+   "aciklama": "C1 (w ≡ w̄_temiz), C2 (w ≡ 1), C3 (kâhin-kar, yalnız p30/p50), C4 (kâhin-0, yalnız p30/p50), H01 s0 yerel referans (kancasız). Son aşama: kurallar bilgi amaçlı; etiketler betik özetinde (R_p50, G_kar, E_IR, O), karar deney-tahlilci'de.",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "kollar_farkli"},
+    {"tur": "min_kosum", "n": 5},
+    {"tur": "aralik", "varyant": "h09_kapi_C3", "alt": 0.0, "ust": 31.0, "kaynak": "H09.md tavan (b): C3'te p50 > 31.0 (ayakta kalanın tek modeli aynı karelerde 29–30; hata-analizi §4)"},
+    {"tur": "aralik", "varyant": "h09_h01_ref", "alt": 21.26586506243817, "ust": 21.36586506243817, "kaynak": "H01 s0 cihazdan bağımsızlık (tavan (a) ile aynı tolerans): Colab p50 21.315865 ± 0.05"},
+    {"tur": "ikincil_aralik", "metrik": "val_tutma__paket_kaybi_p50", "alt": 0.0, "ust": 0.95, "kaynak": "H09.md tavan (b) tutma > 0.95 (temiz içeren koşullarda; C3 tutması özet betiğinde C0 temizine göre)"}
+   ]
+  }
+ },
+ "_degisiklik_gunlugu": [
+  "2026-12-08 (deney-yürütücü): ilk ön-kayıt; kuyruk k4-h09 (6 satır: a2 C0; a3 C1, C2, C3, C4, H01 ref) ile birlikte, hiçbir k4-h09 koşumu yokken."
+ ]
+}

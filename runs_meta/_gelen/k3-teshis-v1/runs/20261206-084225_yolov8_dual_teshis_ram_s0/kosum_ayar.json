@@ -1,0 +1,49 @@
+{
+ "rakip": "yolov8_dual",
+ "bolme": "lit8020",
+ "seed": 0,
+ "epochs": 30,
+ "imgsz": 640,
+ "batch": 16,
+ "workers": 8,
+ "amp": "acik",
+ "cache": "ram",
+ "close_mosaic": 0,
+ "bozulma": "yok",
+ "bozulma_seed": 0,
+ "cihaz": "cuda:0 / NVIDIA L4",
+ "torch": "2.5.1+cu121",
+ "veri": "/content/data",
+ "gorunum": {
+  "bolme": "lit8020",
+  "veri": "/content/data",
+  "gorunum": "/content/gorunum",
+  "bolumler": {
+   "train": {
+    "kaynak": "/content/data/m3fd/lituyum8020/train",
+    "n": 3360,
+    "imza": "af0457349020",
+    "yeni_kuruldu": true,
+    "coco": "/content/data/m3fd/lituyum8020/train/coco.json"
+   },
+   "val": {
+    "kaynak": "/content/data/m3fd/lituyum8020/test",
+    "n": 840,
+    "imza": "b86da8ddf34b",
+    "yeni_kuruldu": true,
+    "coco": "/content/data/m3fd/lituyum8020/test/coco.json"
+   }
+  },
+  "yaml": {
+   "dual": "/content/gorunum/rgbt/lit8020/dual.yaml",
+   "rgb": "/content/gorunum/rgbt/lit8020/rgb.yaml",
+   "ir": "/content/gorunum/rgbt/lit8020/ir.yaml",
+   "cft": "/content/gorunum/cft/lit8020/cft.yaml"
+  }
+ },
+ "yerel_calisma": "/content/calisma/20261206-084225_yolov8_dual_teshis_ram_s0",
+ "baslangic": "2026-12-06T08:42:30",
+ "colab": true,
+ "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+ "bitis": "2026-12-06T09:01:10"
+}

@@ -1,0 +1,147 @@
+{
+ "hipotez": "H04",
+ "kol": "B",
+ "varyant": "cft_ft20",
+ "p_d": 0.0,
+ "bolme": "duman",
+ "seed": 0,
+ "epochs": 2,
+ "imgsz": 320,
+ "batch": 2,
+ "workers": 2,
+ "amp": "kapali",
+ "hyp": "rakip/cft/data/hyp.scratch.yaml",
+ "noautoanchor": true,
+ "agirlik_secim": "son (last.pt)",
+ "ikincil_agirlik": "repo-fitness best.pt (yalnız kopya)",
+ "baslangic": "<WS>\\runs\\20261126-143449_cft_duman_yerel_s0\\egitim\\weights\\best.pt",
+ "baslangic_run_id": "20261126-143449_cft_duman_yerel_s0",
+ "baslangic_sha256": "0b2293dc58b6e8319153517a2f02947637f0009f2a9c9d829cbfef1bca437c07",
+ "taban_kuyruk": null,
+ "bozulma": "hepsi",
+ "bozulma_seed": 0,
+ "cihaz": "cuda:0 / NVIDIA GeForce GTX 1650",
+ "torch": "2.5.1+cu121",
+ "veri": "<WS>\\data",
+ "gorunum": {
+  "bolme": "duman",
+  "veri": "<WS>\\data",
+  "gorunum": "<WS>\\cache\\gorunum",
+  "bolumler": {
+   "train": {
+    "kaynak": "<WS>\\data\\m3fd_duman\\train",
+    "n": 64,
+    "imza": "87cd2f3fa08e",
+    "yeni_kuruldu": false,
+    "coco": "<WS>\\data\\m3fd_duman\\train\\coco.json"
+   },
+   "val": {
+    "kaynak": "<WS>\\data\\m3fd_duman\\val",
+    "n": 32,
+    "imza": "6545bb76c72f",
+    "yeni_kuruldu": false,
+    "coco": "<WS>\\data\\m3fd_duman\\val\\coco.json"
+   }
+  },
+  "yaml": {
+   "dual": "<WS>\\cache\\gorunum\\rgbt\\duman\\dual.yaml",
+   "rgb": "<WS>\\cache\\gorunum\\rgbt\\duman\\rgb.yaml",
+   "ir": "<WS>\\cache\\gorunum\\rgbt\\duman\\ir.yaml",
+   "cft": "<WS>\\cache\\gorunum\\cft\\duman\\cft.yaml"
+  }
+ },
+ "yerel_calisma": "<WS>\\runs\\20261207-143338_cft_ft20_duman_yerel_s0",
+ "colab": false,
+ "baslangic_zamani": "2026-12-07T14:33:45",
+ "egit_betigi": "varyantlar/h04_cft_ince_ayar/egit.py",
+ "on_kapi": false,
+ "repo_commit": {
+  "cft": "fb591c9b163177c0e950db08e213e24ddc912d41"
+ },
+ "bitis": "2026-12-07T14:38:05",
+ "degerlendirilen_agirlik": "<WS>\\runs\\20261207-143338_cft_ft20_duman_yerel_s0\\egitim\\weights\\last.pt",
+ "ikincil_best_pt": "<WS>\\runs\\20261207-143338_cft_ft20_duman_yerel_s0\\egitim\\weights\\best.pt",
+ "degerlendirme_kosum_ayar": {
+  "rakip": "cft",
+  "bolme": "duman",
+  "seed": 0,
+  "epochs": 100,
+  "imgsz": 320,
+  "batch": 16,
+  "workers": 2,
+  "amp": "acik",
+  "cache": "False",
+  "close_mosaic": null,
+  "bozulma": "hepsi",
+  "bozulma_seed": 0,
+  "cihaz": "cuda:0 / NVIDIA GeForce GTX 1650",
+  "torch": "2.5.1+cu121",
+  "veri": "<WS>\\data",
+  "gorunum": {
+   "bolme": "duman",
+   "veri": "<WS>\\data",
+   "gorunum": "<WS>\\cache\\gorunum",
+   "bolumler": {
+    "train": {
+     "kaynak": "<WS>\\data\\m3fd_duman\\train",
+     "n": 64,
+     "imza": "87cd2f3fa08e",
+     "yeni_kuruldu": false,
+     "coco": "<WS>\\data\\m3fd_duman\\train\\coco.json"
+    },
+    "val": {
+     "kaynak": "<WS>\\data\\m3fd_duman\\val",
+     "n": 32,
+     "imza": "6545bb76c72f",
+     "yeni_kuruldu": false,
+     "coco": "<WS>\\data\\m3fd_duman\\val\\coco.json"
+    }
+   },
+   "yaml": {
+    "dual": "<WS>\\cache\\gorunum\\rgbt\\duman\\dual.yaml",
+    "rgb": "<WS>\\cache\\gorunum\\rgbt\\duman\\rgb.yaml",
+    "ir": "<WS>\\cache\\gorunum\\rgbt\\duman\\ir.yaml",
+    "cft": "<WS>\\cache\\gorunum\\cft\\duman\\cft.yaml"
+   }
+  },
+  "yerel_calisma": "<WS>\\runs\\20261207-143338_cft_ft20_duman_yerel_s0",
+  "baslangic": "2026-12-07T14:37:20",
+  "colab": false,
+  "repo_commit": "fb591c9b163177c0e950db08e213e24ddc912d41",
+  "bitis": "2026-12-07T14:38:04"
+ },
+ "md_sayim": {
+  "p_d": 0.0,
+  "seed": 0,
+  "kanal_rgb": "0:3",
+  "kanal_ir": "3:6",
+  "epochlar": {
+   "0": {
+    "goruntu": 64,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 32
+   },
+   "1": {
+    "goruntu": 64,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 32
+   }
+  },
+  "toplam": {
+   "goruntu": 128,
+   "rgb_sifir": 0,
+   "ir_sifir": 0,
+   "ikisi": 0,
+   "batch": 64
+  },
+  "oran": {
+   "rgb": 0.0,
+   "ir": 0.0,
+   "ikisi": 0.0
+  }
+ }
+}

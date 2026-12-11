@@ -1,0 +1,103 @@
+{
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "senaryolar": [
+  "temiz",
+  "rgb_karartma",
+  "ir_karartma",
+  "paket_kaybi_p30",
+  "paket_kaybi_p50",
+  "gurultu",
+  "bulaniklik",
+  "sis",
+  "ir_kontrast_kaybi"
+ ],
+ "imgsz": 640,
+ "m3fd_referans": {
+  "ozgun": "1024x768",
+  "model_olcegi_cft": [
+   480,
+   640
+  ],
+  "model_olcegi_catal": [
+   480,
+   640
+  ],
+  "serit": {
+   "paket_kaybi_p30": {
+    "serit_sayisi": 30,
+    "kayip_serit": 9,
+    "etkin_oran": 0.3
+   },
+   "paket_kaybi_p50": {
+    "serit_sayisi": 30,
+    "kayip_serit": 15,
+    "etkin_oran": 0.5
+   }
+  },
+  "serit_ozgun_px": 25.6
+ },
+ "llvip": {
+  "ornek": 40,
+  "hata": [],
+  "hata_sayisi": 0,
+  "olcek": {
+   "cft:1280x1024->640x512": 40,
+   "catal:1280x1024->640x512": 40
+  },
+  "ir_okuma": {
+   "IMREAD_GRAYSCALE==kanal0": 40,
+   "farkli": 0
+  },
+  "serit": {
+   "paket_kaybi_p30": {
+    "serit_sayisi": 32,
+    "kayip_serit": 10,
+    "etkin_oran": 0.3125
+   },
+   "paket_kaybi_p50": {
+    "serit_sayisi": 32,
+    "kayip_serit": 16,
+    "etkin_oran": 0.5
+   }
+  },
+  "serit_ozgun_px": 32.0,
+  "dusen_modalite_ornek": {
+   "paket_kaybi_p30:ir": 21,
+   "paket_kaybi_p50:rgb": 18,
+   "paket_kaybi_p30:rgb": 19,
+   "paket_kaybi_p50:ir": 22
+  }
+ },
+ "flir": {
+  "ornek": 40,
+  "hata": [],
+  "hata_sayisi": 0,
+  "olcek": {
+   "cft:640x512->640x512": 40,
+   "catal:640x512->640x512": 40
+  },
+  "ir_okuma": {
+   "IMREAD_GRAYSCALE==kanal0": 40,
+   "farkli": 0
+  },
+  "serit": {
+   "paket_kaybi_p30": {
+    "serit_sayisi": 32,
+    "kayip_serit": 10,
+    "etkin_oran": 0.3125
+   },
+   "paket_kaybi_p50": {
+    "serit_sayisi": 32,
+    "kayip_serit": 16,
+    "etkin_oran": 0.5
+   }
+  },
+  "serit_ozgun_px": 16.0,
+  "dusen_modalite_ornek": {
+   "paket_kaybi_p30:ir": 27,
+   "paket_kaybi_p50:ir": 25,
+   "paket_kaybi_p50:rgb": 15,
+   "paket_kaybi_p30:rgb": 13
+  }
+ }
+}

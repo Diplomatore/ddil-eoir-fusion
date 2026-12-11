@@ -1,0 +1,19 @@
+{
+ "anahtar": 1445,
+ "esit_olmayan": [],
+ "esit_olmayan_sayi": 0,
+ "maks_mutlak_fark": 0.0,
+ "anchor_esit": {
+  "model.46.anchors": true,
+  "model.46.anchor_grid": true
+ },
+ "aktarim": {
+  "istenen_exclude": [
+   "anchor"
+  ],
+  "aktarilan": 1445,
+  "model": 1445,
+  "checkpoint": 1445
+ },
+ "model_dtype": "torch.float32"
+}

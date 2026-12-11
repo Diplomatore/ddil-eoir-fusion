@@ -1,0 +1,27 @@
+{
+  "run_id": "20261208-144226_h11_duman_yerel_h02_sifir_s0",
+  "varyant": "h11_duman_yerel_h02_sifir",
+  "seed": "0",
+  "etiket": "H11 yerel duman: H02 s0 (ek modül yükleme yolu), sıfır p30/p50, m3fd_duman/train",
+  "ebeveyn": "20261208-051836_yolov8_dual_kapi_s0",
+  "hipotez": "H11",
+  "kuyruk": null,
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h11_dolgu.py",
+    "degerlendir",
+    "--model",
+    "h02_s0",
+    "--kume",
+    "sifir",
+    "--bolum-dir",
+    "data/m3fd_duman/train",
+    "--run-dir",
+    "<WS>\\runs\\20261208-144226_h11_duman_yerel_h02_sifir_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T14:42:29",
+  "makine": "LAPTOP-SKK5GIC3"
+}

@@ -1,0 +1,19 @@
+{
+ "p_d": 0.3,
+ "epochlar": {
+  "0": {
+   "goruntu": 64,
+   "rgb_sifir": 13,
+   "ir_sifir": 8,
+   "ikisi": 0,
+   "batch": 8
+  },
+  "1": {
+   "goruntu": 64,
+   "rgb_sifir": 8,
+   "ir_sifir": 11,
+   "ikisi": 0,
+   "batch": 8
+  }
+ }
+}

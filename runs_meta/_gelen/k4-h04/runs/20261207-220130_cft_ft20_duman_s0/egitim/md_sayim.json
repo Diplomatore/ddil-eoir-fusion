@@ -1,0 +1,34 @@
+{
+ "p_d": 0.0,
+ "seed": 0,
+ "kanal_rgb": "0:3",
+ "kanal_ir": "3:6",
+ "epochlar": {
+  "0": {
+   "goruntu": 64,
+   "rgb_sifir": 0,
+   "ir_sifir": 0,
+   "ikisi": 0,
+   "batch": 8
+  },
+  "1": {
+   "goruntu": 64,
+   "rgb_sifir": 0,
+   "ir_sifir": 0,
+   "ikisi": 0,
+   "batch": 8
+  }
+ },
+ "toplam": {
+  "goruntu": 128,
+  "rgb_sifir": 0,
+  "ir_sifir": 0,
+  "ikisi": 0,
+  "batch": 16
+ },
+ "oran": {
+  "rgb": 0.0,
+  "ir": 0.0,
+  "ikisi": 0.0
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "20261208-231047_h11_h01_ref_s2",
+  "varyant": "h11_h01_ref",
+  "seed": "2",
+  "etiket": "H11 d2 sıfır-dolgu referansı (tavan (a)): h01_s2 p30/p50 ↔ kendi metrics.json ± 0.01",
+  "ebeveyn": "20261207-064208_yolov8_dual_md_s2",
+  "hipotez": "H11",
+  "kuyruk": "k4-h11-d2-v2",
+  "asama": 2,
+  "kural": {
+    "nan_kes": true,
+    "sabit_sn": 600,
+    "ilerleme_zorunlu_sn": 600
+  },
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h11_dolgu.py",
+    "degerlendir",
+    "--model",
+    "h01_s2",
+    "--kume",
+    "sifir",
+    "--run-dir",
+    "<WS>\\runs\\20261208-231047_h11_h01_ref_s2"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T23:10:50",
+  "makine": "LAPTOP-SKK5GIC3"
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "20261208-131106_yolov8_dual_kapi_s2",
+  "varyant": "yolov8_dual_kapi",
+  "seed": "2",
+  "etiket": "H02-tamamlama (ONCELIK K.7; karar ÖLDÜR, n=1 DEĞİŞMEZ; H06 I_kapı ve H09 için n=3) · H02 uzamsal güvenilirlik kapısı (katman 21–23 Concat → UzamsalKapiConcat, son 1×1 sıfır → w≡1 başlangıç) + H01 modalite-dropout p_d=0.30 (aynı MDTrainer) · sahne 100ep, cache=False, close_mosaic=0 · ebeveyn yolov8_dual_md (eşli koşum 20261207-064208_yolov8_dual_md_s2)",
+  "ebeveyn": "yolov8_dual_md",
+  "hipotez": "H02",
+  "kuyruk": "k4-h02b",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 30,
+    "alt_sinir": {
+      "val_map50": 2.0
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 2400
+  },
+  "komut": [
+    "python",
+    "scripts/rakip_kos.py",
+    "--rakip",
+    "yolov8_dual_kapi",
+    "--bolme",
+    "sahne",
+    "--seed",
+    "2",
+    "--epochs",
+    "100",
+    "--cache",
+    "False",
+    "--close-mosaic",
+    "0",
+    "--modalite-dropout",
+    "0.30",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261208-131106_yolov8_dual_kapi_s2"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-08T13:11:08",
+  "makine": "febb1405160c"
+}

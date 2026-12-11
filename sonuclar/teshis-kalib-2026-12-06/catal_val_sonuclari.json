@@ -1,0 +1,59 @@
+{
+ "B_wan_dual__ortak165": {
+  "map50": 82.24,
+  "map5095": 58.8,
+  "P": 0.9005,
+  "R": 0.738,
+  "ap50_sinif": {
+   "People": 82.39,
+   "Car": 92.44,
+   "Lamp": 96.21,
+   "Bus": 74.83,
+   "Motorcycle": 61.43,
+   "Truck": 86.15
+  }
+ },
+ "C_biz_dual__ortak165": {
+  "map50": 74.22,
+  "map5095": 51.65,
+  "P": 0.8615,
+  "R": 0.66,
+  "ap50_sinif": {
+   "People": 76.1,
+   "Car": 86.58,
+   "Bus": 94.56,
+   "Motorcycle": 50.29,
+   "Lamp": 64.67,
+   "Truck": 73.12
+  }
+ },
+ "A_wan_dual__wan_test": {
+  "map50": 80.9,
+  "map5095": 55.34,
+  "P": 0.8776,
+  "R": 0.7295,
+  "ap50_sinif": {
+   "People": 82.3,
+   "Car": 91.63,
+   "Lamp": 89.7,
+   "Bus": 77.55,
+   "Motorcycle": 62.79,
+   "Truck": 81.44
+  }
+ },
+ "E_wan_rgb__ortak165": {
+  "map50": 78.79,
+  "map5095": 53.98,
+  "P": 0.8859,
+  "R": 0.6728,
+  "ap50_sinif": {
+   "People": 66.26,
+   "Car": 90.52,
+   "Lamp": 96.86,
+   "Bus": 74.85,
+   "Motorcycle": 59.94,
+   "Truck": 84.33
+  }
+ },
+ "_not": "Çatalın kendi doğrulayıcısı (model.val, imgsz 640, batch 8, conf 0.001, iou 0.7, rect) GTX 1650 yerel, 2026-12-06. Wan ağırlıklarında sınıf indeksleri json kimlikleriyle (0 People,1 Car,2 Bus,3 Lamp,4 Motorcycle,5 Truck) eğitilmiş; checkpoint names metaverisi eski sırayı (People,Car,Lamp,Bus,...) gösteriyor → ap50_sinif adlarında Wan modelleri için 2↔3 adları ters okunmalı (indeks 2=Bus, 3=Lamp). Görünümlerde bizim etiketlerimiz 3<->4 takasıyla Wan indeksine çevrildi. ortak165 = Wan test ∩ lit8020 test (iki modelin de train kümesinde yok)."
+}

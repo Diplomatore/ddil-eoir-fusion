@@ -1,0 +1,15 @@
+{
+ "alt": "kahin",
+ "model": "h01",
+ "seed": 0,
+ "kol": "K0",
+ "veri": "m3fd_val",
+ "bolum": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/data/m3fd_duman/val",
+ "kilit_belirteci": null,
+ "finalist_sha256": {
+  "k5-finalistler.md": "c0415fcd0ce5ffd5c15a5a4fa1d84388dd8175682adc4d27b9951240e41d1c61",
+  "k5-finalistler.json": "1a72aa13c74048b2a637191e16b91d44047753aaad7f1918a8c9545099e1b247",
+  "k5_modeller.py": "f7f9774b0e75622054ae53c84a3f31ba6fe0df31e1f1f4beba0607751bb165bd"
+ },
+ "zaman": "2026-12-09T14:26:29"
+}

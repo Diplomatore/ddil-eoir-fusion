@@ -1,0 +1,55 @@
+{
+ "olusturma": "2026-12-09T08:55:29",
+ "kart": "hipotezler/H14.md",
+ "eşleme": "data/splits/m3fd_sahne_val_komsu.json",
+ "eşleme_sha256": "1d9a620e47ce54941c51e3141b1b089c8cbf333602395cca79b31b28010e1652",
+ "denetim": {
+  "komsu_kendisi": 0,
+  "farkli_segment": 0,
+  "farkli_boyut": 0,
+  "val_disi_komsu": 0,
+  "segment_sayisi": 10,
+  "bloklar_meta_ile_ayni": true,
+  "ilk_kare_sonraki": 10,
+  "ardisik_olmayan_onceki": 0
+ },
+ "phash_hamming_64": {
+  "vis": {
+   "komsu_medyan": 8.0,
+   "komsu_q10_q90": [
+    2.0,
+    18.0
+   ],
+   "komsu_ort": 8.861904761904762,
+   "ozdes_pay": 0.09761904761904762,
+   "ozdes_n": 41,
+   "rastgele_val_cifti_medyan": 30.0,
+   "n": 420
+  },
+  "ir": {
+   "komsu_medyan": 8.0,
+   "komsu_q10_q90": [
+    2.0,
+    16.200000000000045
+   ],
+   "komsu_ort": 8.538095238095238,
+   "ozdes_pay": 0.09047619047619047,
+   "ozdes_n": 38,
+   "rastgele_val_cifti_medyan": 30.0,
+   "n": 420
+  }
+ },
+ "segment_kare": {
+  "3": 44,
+  "5": 106,
+  "7": 54,
+  "33": 23,
+  "34": 41,
+  "46": 3,
+  "52": 12,
+  "57": 79,
+  "62": 38,
+  "67": 20
+ },
+ "not": "pHash data/splits/m3fd_phash.csv (K2); rastgele çift = val içinden 5000 çift, random.Random(0)"
+}

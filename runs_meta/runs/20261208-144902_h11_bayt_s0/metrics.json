@@ -1,0 +1,21 @@
+{
+ "h11_ana": 0.0,
+ "h11_bayt_fark_toplam": 0,
+ "h11_hash_fark_senaryo": 0,
+ "h11_esleme_ihlal": 0,
+ "h11_sabit_degisti": 0,
+ "h11_oztest_gecti": 1,
+ "h11_n_goruntu": 420,
+ "h11_olcek_sayisi": 2,
+ "h11_temiz_sabit_serit_rgb": 0,
+ "h11_temiz_sabit_serit_ir": 0,
+ "h11_temiz_sifir_serit_rgb": 0,
+ "h11_temiz_sifir_serit_ir": 0,
+ "h11_temiz_ozdes_serit_rgb": 0,
+ "h11_temiz_ozdes_serit_ir": 0,
+ "egitim_sure_sn": 0.0,
+ "param_sayisi": 0,
+ "cihaz": "cpu",
+ "degerlendirme_sure_sn": 268.0,
+ "alt_grup": {}
+}

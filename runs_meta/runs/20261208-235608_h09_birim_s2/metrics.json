@@ -1,0 +1,13 @@
+{
+ "birim_gecti": 1,
+ "c0_bit_esit": 1,
+ "c2_tam_bir": 1,
+ "c1_sabit": 1,
+ "c3c4_maske_hizali": 1,
+ "c3c4_yalniz_maskeli": 1,
+ "kanca_katman_sayisi": 3,
+ "egitim_sure_sn": 0.0,
+ "param_sayisi": 4491608,
+ "cihaz": "NVIDIA GeForce GTX 1650",
+ "alt_grup": {}
+}

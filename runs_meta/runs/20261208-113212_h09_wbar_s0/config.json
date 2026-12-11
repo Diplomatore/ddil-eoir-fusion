@@ -1,0 +1,25 @@
+{
+  "run_id": "20261208-113212_h09_wbar_s0",
+  "varyant": "h09_wbar",
+  "seed": "0",
+  "etiket": "H09 w̄_temiz / w̄_kar: H02 s0 best.pt, sahne/train 300 görüntü (seed 0), val/test kesişimi assert",
+  "ebeveyn": "20261208-051836_yolov8_dual_kapi_s0",
+  "hipotez": "H09",
+  "kuyruk": null,
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h09_kapi_mudahale.py",
+    "wbar",
+    "--agirlik",
+    "runs/20261208-051836_yolov8_dual_kapi_s0/egitim/weights/best.pt",
+    "--anahtar",
+    "20261208-051836_yolov8_dual_kapi_s0",
+    "--run-dir",
+    "<WS>\\runs\\20261208-113212_h09_wbar_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T11:32:15",
+  "makine": "LAPTOP-SKK5GIC3"
+}

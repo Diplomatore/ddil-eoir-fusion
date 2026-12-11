@@ -1,0 +1,222 @@
+{
+ "veri_ici_tam_kopya": {
+  "vis_tekrar_eden_hash": 1,
+  "ir_tekrar_eden_hash": 1,
+  "gruplar": {
+   "vis": [
+    [
+     "00536",
+     "01300"
+    ]
+   ],
+   "ir": [
+    [
+     "00539",
+     "01300"
+    ]
+   ]
+  },
+  "not": "01300 bozuk çift: RGB=00536 RGB, IR=00539 IR (bayt düzeyinde); XML farklı → DAMSDet'te dışlanmış, sahne şemasında dışlandı"
+ },
+ "sahne": {
+  "val_train_tam_kopya_vis": 0,
+  "val_train_tam_kopya_ir": 0,
+  "val_train_id_cakisma": 0,
+  "val_nn_phash_vis": {
+   "n": 420,
+   "min": 6,
+   "p05": 12.0,
+   "p25": 14.0,
+   "medyan": 16.0,
+   "p75": 18.0,
+   "ort": 16.38,
+   "oran_le4": 0.0,
+   "oran_le8": 0.0024,
+   "oran_le12": 0.0929,
+   "esit0": 0
+  },
+  "val_nn_phash_ir": {
+   "n": 420,
+   "min": 6,
+   "p05": 10.0,
+   "p25": 14.0,
+   "medyan": 16.0,
+   "p75": 18.0,
+   "ort": 15.74,
+   "oran_le4": 0.0,
+   "oran_le8": 0.0333,
+   "oran_le12": 0.1262,
+   "esit0": 0
+  },
+  "val_idkomsu_trainde": 12,
+  "val_eme_segment_sayisi": 10,
+  "val_eme_segment_trainle_ortak": 0,
+  "val_kare_ortak_segmentte": 0,
+  "test_train_tam_kopya_vis": 0,
+  "test_train_tam_kopya_ir": 0,
+  "test_train_id_cakisma": 0,
+  "test_nn_phash_vis": {
+   "n": 831,
+   "min": 0,
+   "p05": 10.0,
+   "p25": 14.0,
+   "medyan": 16.0,
+   "p75": 18.0,
+   "ort": 15.84,
+   "oran_le4": 0.0325,
+   "oran_le8": 0.0421,
+   "oran_le12": 0.1095,
+   "esit0": 5
+  },
+  "test_nn_phash_ir": {
+   "n": 831,
+   "min": 2,
+   "p05": 10.0,
+   "p25": 14.0,
+   "medyan": 16.0,
+   "p75": 18.0,
+   "ort": 15.72,
+   "oran_le4": 0.0168,
+   "oran_le8": 0.0469,
+   "oran_le12": 0.1444,
+   "esit0": 0
+  },
+  "test_idkomsu_trainde": 34,
+  "test_eme_segment_sayisi": 24,
+  "test_eme_segment_trainle_ortak": 10,
+  "test_kare_ortak_segmentte": 375
+ },
+ "lituyum8020": {
+  "test_train_tam_kopya_vis": 0,
+  "test_train_tam_kopya_ir": 0,
+  "test_train_id_cakisma": 0,
+  "test_nn_phash_vis": {
+   "n": 840,
+   "min": 0,
+   "p05": 0.0,
+   "p25": 2.0,
+   "medyan": 6.0,
+   "p75": 12.0,
+   "ort": 7.12,
+   "oran_le4": 0.4167,
+   "oran_le8": 0.6238,
+   "oran_le12": 0.819,
+   "esit0": 151
+  },
+  "test_nn_phash_ir": {
+   "n": 840,
+   "min": 0,
+   "p05": 0.0,
+   "p25": 2.0,
+   "medyan": 6.0,
+   "p75": 10.0,
+   "ort": 6.2,
+   "oran_le4": 0.4988,
+   "oran_le8": 0.7202,
+   "oran_le12": 0.8595,
+   "esit0": 160
+  },
+  "test_idkomsu_trainde": 804,
+  "test_eme_segment_sayisi": 72,
+  "test_eme_segment_trainle_ortak": 72,
+  "test_kare_ortak_segmentte": 840
+ },
+ "zxsplit": {
+  "test_train_tam_kopya_vis": 0,
+  "test_train_tam_kopya_ir": 1,
+  "test_train_id_cakisma": 0,
+  "test_nn_phash_vis": {
+   "n": 1295,
+   "min": 0,
+   "p05": 0.0,
+   "p25": 10.0,
+   "medyan": 16.0,
+   "p75": 18.0,
+   "ort": 12.61,
+   "oran_le4": 0.1853,
+   "oran_le8": 0.2425,
+   "oran_le12": 0.3606,
+   "esit0": 93
+  },
+  "test_nn_phash_ir": {
+   "n": 1295,
+   "min": 0,
+   "p05": 0.0,
+   "p25": 6.0,
+   "medyan": 14.0,
+   "p75": 16.0,
+   "ort": 11.79,
+   "oran_le4": 0.1846,
+   "oran_le8": 0.2981,
+   "oran_le12": 0.4332,
+   "esit0": 77
+  },
+  "test_idkomsu_trainde": 145,
+  "test_eme_segment_sayisi": 73,
+  "test_eme_segment_trainle_ortak": 73,
+  "test_kare_ortak_segmentte": 1295
+ },
+ "_e2emfd_rastgele_olcum": {
+  "test_train_tam_kopya_vis": 0,
+  "test_train_tam_kopya_ir": 0,
+  "test_train_id_cakisma": 0,
+  "test_nn_phash_vis": {
+   "n": 1260,
+   "min": 0,
+   "p05": 0.0,
+   "p25": 2.0,
+   "medyan": 8.0,
+   "p75": 12.0,
+   "ort": 7.57,
+   "oran_le4": 0.3929,
+   "oran_le8": 0.5857,
+   "oran_le12": 0.7881,
+   "esit0": 218
+  },
+  "test_nn_phash_ir": {
+   "n": 1260,
+   "min": 0,
+   "p05": 0.0,
+   "p25": 2.0,
+   "medyan": 6.0,
+   "p75": 10.0,
+   "ort": 6.72,
+   "oran_le4": 0.4476,
+   "oran_le8": 0.6841,
+   "oran_le12": 0.8437,
+   "esit0": 208
+  },
+  "test_idkomsu_trainde": 1141,
+  "test_eme_segment_sayisi": 73,
+  "test_eme_segment_trainle_ortak": 73,
+  "test_kare_ortak_segmentte": 1260
+ },
+ "referans": {
+  "ardisik_id_vis": {
+   "n": 4199,
+   "min": 0,
+   "p05": 0.0,
+   "p25": 4.0,
+   "medyan": 10.0,
+   "p75": 16.0,
+   "ort": 11.26,
+   "oran_le4": 0.3008,
+   "oran_le8": 0.4742,
+   "oran_le12": 0.6516,
+   "esit0": 385
+  },
+  "rastgele_cift_vis": {
+   "n": 20000,
+   "min": 0,
+   "p05": 24.0,
+   "p25": 28.0,
+   "medyan": 32.0,
+   "p75": 34.0,
+   "ort": 30.95,
+   "oran_le4": 0.0015,
+   "oran_le8": 0.0026,
+   "oran_le12": 0.0036,
+   "esit0": 8
+  }
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-08; H11.md mtime'ından SONRA, bu kuyruğun hiçbir koşumu yokken). YEREL kuyruk, kademeli: dalga 4 (CFT taban s0–s2, H04 Kol A (ft20_md) s0–s2, Kol B (ft20) s0–s2; ağırlık = koşumun eval_ozet 'agirlik' dosyası: taban best.pt, kollar last.pt). ÖNKOŞUL: k4-h11-d1 aşama 1 (bayt-aynılık, tavan (b)/(c)) GEÇMİŞ olmalı — şef bu kuyruğu ondan sonra başlatır. aşama 1 = ağırlık kopyası (Drive → runs/<id>/egitim/weights/, sha256 → varyantlar/h11_dolgu/agirliklar.json); aşama 2 = sıfır-dolgu yeniden değerlendirme (tavan (a), DURDURUR); aşama 3 = 4 ek senaryo (son aşama, kurallar bilgi amaçlı). Sonucun yönü durdurmaz. Etiketler `scripts/analiz/h11_dolgu.py ozet --dalga 4` ile.",
+ "metrik": "h11_ana",
+ "yon": "max",
+ "kart_beklenti_bantlari": {
+  "_not": "Kartın 'Beklenen sonuç' bantları — KURAL DEĞİL (sonucun yönü durdurmaz, kart 'Geçerlilik kapısı'); tahlilci için ön-kayıt kopyası.",
+  "H05_s0": {
+   "paket_0": 30.45,
+   "D_G": [
+    -8,
+    -1
+   ],
+   "D_G_merkez": -4,
+   "D_S": [
+    -9,
+    -2
+   ],
+   "D_S_merkez": -5
+  },
+  "H01_s0": {
+   "paket_0": 22.3,
+   "D_G": [
+    -3,
+    2
+   ],
+   "D_G_merkez": -0.5,
+   "D_S": [
+    -4,
+    2
+   ],
+   "D_S_merkez": -1
+  },
+  "R_G(H05|H01)": [
+   0.0,
+   0.9
+  ],
+  "R_G_merkez": 0.45,
+  "R_S(H05|H01)": [
+   -0.1,
+   0.8
+  ],
+  "R_S_merkez": 0.35,
+  "onsel_H05": {
+   "ÇÖKTÜ": 0.35,
+   "ARA": 0.45,
+   "ARA_icinde_DUZLUK": 0.2,
+   "KORUNDU": 0.2
+  },
+  "H01|dual": {
+   "Delta_0": 5.6,
+   "R_f": [
+    0.3,
+    1.1
+   ],
+   "R_merkez": 0.7,
+   "P_KORUNDU": 0.5
+  },
+  "dual_rgb_ir": {
+   "D_G": [
+    -3,
+    3
+   ],
+   "D_S": [
+    -4,
+    3
+   ],
+   "merkez": 0,
+   "not": "önceki-satırda FPPI artışı beklenir"
+  },
+  "GF_nms": {
+   "D_f": [
+    -5,
+    1
+   ],
+   "merkez": -1.5,
+   "p50_eksi_p30_sifir": 1.5,
+   "G_ve_S_de_kuculur_P": 0.6
+  },
+  "H02_s0": {
+   "D_f": [
+    -3,
+    2
+   ]
+  },
+  "KolA|KolB": {
+   "R_f": [
+    0.3,
+    1.1
+   ]
+  },
+  "H06|H05": "bant yok, betimleyici",
+  "etiket_kurali": "KORUNDU: her iki dolguda R_f ≥ 0.6 VE Δ_f ≥ 2.15 [n=3: 3/3 seed Δ_f > 0]; ÇÖKTÜ: her iki dolguda R_f < 0.3; ARA: geri kalanı; Δ_0 ≤ 1.0 → R yok"
+ },
+ "asama": {
+  "1": {
+   "aciklama": "ağırlık kopyası + sha256",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h11_agirlik_d4",
+     "alt": 9,
+     "ust": 9,
+     "kaynak": "kart 'Ebeveyn': dalga 4 = 9 CFT ağırlığı"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "sıfır-dolgu yeniden değerlendirme — tavan (a)",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h11_cft_ref",
+     "alt": 21.53809587776105,
+     "ust": 21.558095877761055,
+     "kaynak": "H11.md tavan (a): sıfır-dolgu yeniden değerlendirmesi modelin kendi metrics.json'ındaki p30/p50'den > 0.01 farklı → DUR, İNCELE (Colab↔yerel H09'da ≤ 0.0062); ref paket ort (seed ort., n=3) 21.548096: 20261207-081613_cft_s0 p30 24.452245 p50 16.680650; 20261207-124014_cft_s1 p30 25.722020 p50 17.162196; 20261207-170535_cft_s2 p30 25.239974 p50 20.031489"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h11_kolA_ref",
+     "alt": 26.26185553127431,
+     "ust": 26.281855531274314,
+     "kaynak": "H11.md tavan (a): sıfır-dolgu yeniden değerlendirmesi modelin kendi metrics.json'ındaki p30/p50'den > 0.01 farklı → DUR, İNCELE (Colab↔yerel H09'da ≤ 0.0062); ref paket ort (seed ort., n=3) 26.271856: 20261207-220321_cft_ft20_md_s0 p30 28.210560 p50 22.826692; 20261208-000219_cft_ft20_md_s1 p30 28.790106 p50 22.847155; 20261208-020110_cft_ft20_md_s2 p30 29.738151 p50 25.218469"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h11_kolB_ref",
+     "alt": 21.56932280369883,
+     "ust": 21.589322803698835,
+     "kaynak": "H11.md tavan (a): sıfır-dolgu yeniden değerlendirmesi modelin kendi metrics.json'ındaki p30/p50'den > 0.01 farklı → DUR, İNCELE (Colab↔yerel H09'da ≤ 0.0062); ref paket ort (seed ort., n=3) 21.579323: 20261207-230312_cft_ft20_s0 p30 24.229180 p50 16.505135; 20261208-010208_cft_ft20_s1 p30 24.154398 p50 17.365392; 20261208-030047_cft_ft20_s2 p30 26.013606 p50 21.208227"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_ref_fark__val_map50__paket_kaybi_p30",
+     "alt": -0.01,
+     "ust": 0.01,
+     "kaynak": "H11.md tavan (a): sıfır-dolgu yeniden değerlendirmesi modelin kendi metrics.json'ındaki p30/p50'den > 0.01 farklı → DUR, İNCELE (Colab↔yerel H09'da ≤ 0.0062)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_ref_fark__val_map50__paket_kaybi_p50",
+     "alt": -0.01,
+     "ust": 0.01,
+     "kaynak": "H11.md tavan (a): sıfır-dolgu yeniden değerlendirmesi modelin kendi metrics.json'ındaki p30/p50'den > 0.01 farklı → DUR, İNCELE (Colab↔yerel H09'da ≤ 0.0062)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H11.md tavan (c): düşen modalite / kayıp şerit sayısı bozulma.py bilgisi = bağımsız RNG yeniden üretimi"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "mekanizma sayacı eşlemesi = rakip_degerlendir.fp_say (gözlem kancası denetimi)"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 9
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "4 ek senaryo — son aşama, kurallar bilgi amaçlı",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 9
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H11.md tavan (c): ek senaryo ↔ ana senaryo eşlemesi (modalite, şerit dizisi, şerit dışı bayt-aynı, G = 128, S = kaynak satırı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_esleme_denetlenen",
+     "alt": 1680,
+     "ust": 1680,
+     "kaynak": "tavan (c) denetimi her val karesinde × 4 ek senaryo koştu (plasebo yakalayıcı: ek senaryo gerçekten uygulandı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "gözlem kancası denetimi"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50_gri",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "H11.md tavan (d): p50_f / temiz > 0.95 → KIRMIZI BAYRAK"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_temiz_fark__paket_kaybi_p50_gri",
+     "alt": -100.0,
+     "ust": 1.0,
+     "kaynak": "H11.md tavan (d): p50_f > modelin temizi + 1.0 → KIRMIZI BAYRAK"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50_satir",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "H11.md tavan (d): p50_f / temiz > 0.95 → KIRMIZI BAYRAK"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h11_temiz_fark__paket_kaybi_p50_satir",
+     "alt": -100.0,
+     "ust": 1.0,
+     "kaynak": "H11.md tavan (d): p50_f > modelin temizi + 1.0 → KIRMIZI BAYRAK"
+    },
+    {
+     "tur": "yon_vs",
+     "varyant": "h11_kolA",
+     "referans": "h11_kolB",
+     "beklenen": "+",
+     "en_az": 0.0,
+     "kaynak": "H11.md 'Beklenen sonuç': R_G 0.0–0.9, R_S −0.1–0.8 → Δ_f ≳ 0 (BİLGİ AMAÇLI; son aşama, yön durdurmaz)"
+    }
+   ]
+  }
+ },
+ "ozel_kurallar": [],
+ "_degisiklik_gunlugu": [
+  "2026-12-08 14:45 (deney-yürütücü): ilk ön-kayıt, k4-h11-d4 kuyruğunun hiçbir koşumu yokken (yalnız kuyruk dışı birim testi runs/*_h11_birim_s0; model değerlendirmesi yok)."
+ ]
+}

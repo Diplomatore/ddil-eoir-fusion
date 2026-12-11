@@ -1,0 +1,518 @@
+% references-cekirdek.bib — DDIL EO/IR güvenilirlik kapılı füzyon (K1.5 çıpa modu)
+% Oluşturma: 2026-11-23. Tüm alanlar yalnız doğrulanan kaynaktan (arXiv abs/html, OpenAlex/Crossref, yayıncı, GitHub API).
+% Doğrulanmayan alanlar boş bırakıldı. Dergi yılı = cilt/sayı yılı; çevrimiçi yıl farklıysa yorumla belirtildi.
+
+% ===================== Veri setleri =====================
+
+@inproceedings{liu_2022_tardal,
+  author    = {Liu, Jinyuan and Fan, Xin and Huang, Zhanbo and Wu, Guanyao and Liu, Risheng and Zhong, Wei and Luo, Zhongxuan},
+  title     = {Target-aware Dual Adversarial Learning and a Multi-scenario Multi-Modality Benchmark to Fuse Infrared and Visible for Object Detection},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages     = {5792--5801},
+  year      = {2022},
+  publisher = {IEEE},
+  doi       = {10.1109/CVPR52688.2022.00571}
+}
+% Not: IEEE/OpenAlex sayfaları 5792--5801; TarDAL README'deki CVF BibTeX'i 5802--5811 verir.
+
+@inproceedings{jia_2021_llvip,
+  author        = {Jia, Xinyu and Zhu, Chuang and Li, Minzhen and Tang, Wenqi and Liu, Shengjie and Zhou, Wenli},
+  title         = {{LLVIP}: A Visible-infrared Paired Dataset for Low-light Vision},
+  booktitle     = {Proceedings of the IEEE/CVF International Conference on Computer Vision Workshops ({ICCVW})},
+  year          = {2021},
+  eprint        = {2108.10831},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% Sayfa/DOI doğrulanmadı (arXiv yorumu: "ICCV workshop").
+
+@inproceedings{zhang_2020_cfr,
+  author        = {Zhang, Heng and Fromont, Elisa and Lefevre, S{\'e}bastien and Avignon, Bruno},
+  title         = {Multispectral Fusion for Object Detection with Cyclic Fuse-and-Refine Blocks},
+  booktitle     = {IEEE International Conference on Image Processing ({ICIP})},
+  year          = {2020},
+  eprint        = {2009.12664},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% FLIR-aligned (4.129 train / 1.013 test) bu çalışmada tanımlandı. Sayfa/DOI doğrulanmadı.
+
+% ===================== Rakipler ve M3FD çıpa kaynakları =====================
+
+@misc{fang_2021_cft,
+  author        = {Fang, Qingyun and Han, Dapeng and Wang, Zhaokui},
+  title         = {Cross-Modality Fusion Transformer for Multispectral Object Detection},
+  year          = {2021},
+  eprint        = {2111.00273},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  doi           = {10.48550/arXiv.2111.00273}
+}
+% arXiv v4 (2022-10-04); dergi künyesi bulunamadı ("submitted to Image and Vision Computing").
+
+@misc{docf_2024_cftrepo,
+  author       = {Fang, Qingyun},
+  title        = {multispectral-object-detection: Multispectral Object Detection with {YOLOv5} and Transformer},
+  howpublished = {\url{https://github.com/DocF/multispectral-object-detection}},
+  note         = {AGPL-3.0; commit fb591c9b163177c0e950db08e213e24ddc912d41 (2024-05-19)},
+  year         = {2024},
+  urldate      = {2026-11-23}
+}
+
+@inproceedings{guo_2024_damsdet,
+  author        = {Guo, Junjie and Gao, Chenqiang and Liu, Fangcen and Meng, Deyu and Gao, Xinbo},
+  title         = {{DAMSDet}: Dynamic Adaptive Multispectral Detection Transformer with Competitive Query Selection and Adaptive Feature Fusion},
+  booktitle     = {Computer Vision -- {ECCV} 2024},
+  series        = {Lecture Notes in Computer Science},
+  pages         = {464--481},
+  year          = {2024},
+  publisher     = {Springer},
+  doi           = {10.1007/978-3-031-73383-3_27},
+  eprint        = {2403.00326},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{guo_2024_damsdetrepo,
+  author       = {Guo, Junjie},
+  title        = {{DAMSDet} official code (M3FD scene split: dataset/coco\_m3fd/train.txt, val.txt)},
+  howpublished = {\url{https://github.com/gjj45/DAMSDet}},
+  note         = {Apache-2.0; commit faeed361a0ff668550339fcf48a3b4eeeb128eb8 (2024-07-23)},
+  year         = {2024},
+  urldate      = {2026-11-23}
+}
+
+@article{zhang_2025_eme,
+  author        = {Zhang, Xue and Cao, Si-Yuan and Wang, Fang and Zhang, Runmin and Wu, Zhe and Zhang, Xiaohan and Bai, Xiaokai and Shen, Hui-Liang},
+  title         = {Rethinking Early-Fusion Strategies for Improved Multispectral Object Detection},
+  journal       = {IEEE Transactions on Intelligent Vehicles},
+  volume        = {10},
+  number        = {6},
+  pages         = {3728--3742},
+  year          = {2025},
+  doi           = {10.1109/TIV.2024.3462488},
+  eprint        = {2405.16038},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% OpenAlex yayın yılı 2024 (çevrimiçi); cilt 10 = 2025.
+
+@misc{zhang_2024_emerepo,
+  author       = {Zhang, Xue},
+  title        = {Efficient-{RGB-T}-Early-Fusion-Detection (M3FD zxSplit: dataset/m3fd-zxSplit/train.txt, test.txt)},
+  howpublished = {\url{https://github.com/XueZ-phd/Efficient-RGB-T-Early-Fusion-Detection}},
+  note         = {Lisans beyanı yok; commit 603fb7ee5b395dc95955f8888f99cf9f3d9442de (2026-07-11)},
+  year         = {2026},
+  urldate      = {2026-11-23}
+}
+
+@article{zhang_2025_tfdet,
+  author        = {Zhang, Xue and Zhang, Xiaohan and Wang, Jiangtao and Ying, Jiacheng and Sheng, Zehua and Yu, Heng and Li, Chunguang and Shen, Hui-Liang},
+  title         = {{TFDet}: Target-Aware Fusion for {RGB-T} Pedestrian Detection},
+  journal       = {IEEE Transactions on Neural Networks and Learning Systems},
+  volume        = {36},
+  number        = {7},
+  pages         = {13276--13290},
+  year          = {2025},
+  doi           = {10.1109/TNNLS.2024.3443455},
+  eprint        = {2305.16580},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% OpenAlex yayın yılı 2024 (çevrimiçi); cilt 36 = 2025.
+
+@article{liang_2023_eaef,
+  author        = {Liang, Mingjian and Hu, Junjie and Bao, Chenyu and Feng, Hua and Deng, Fuqin and Lam, Tin Lun},
+  title         = {Explicit Attention-Enhanced Fusion for {RGB}-Thermal Perception Tasks},
+  journal       = {IEEE Robotics and Automation Letters},
+  volume        = {8},
+  number        = {7},
+  pages         = {4060--4067},
+  year          = {2023},
+  doi           = {10.1109/LRA.2023.3272269},
+  eprint        = {2303.15710},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@article{shen_2024_icafusion,
+  author        = {Shen, Jifeng and Chen, Yifei and Liu, Yue and Zuo, Xin and Fan, Heng and Yang, Wankou},
+  title         = {{ICAFusion}: Iterative Cross-Attention Guided Feature Fusion for Multispectral Object Detection},
+  journal       = {Pattern Recognition},
+  volume        = {145},
+  pages         = {109913},
+  year          = {2024},
+  doi           = {10.1016/j.patcog.2023.109913},
+  eprint        = {2308.07504},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% OpenAlex yayın yılı 2023 (çevrimiçi); cilt 145 = Ocak 2024.
+
+@article{dong_2025_fusionmamba,
+  author        = {Dong, Wenhao and Zhu, Haodong and Lin, Shaohui and Luo, Xiaoyan and Shen, Yunhang and Guo, Guodong and Zhang, Baochang},
+  title         = {{Fusion-Mamba} for Cross-Modality Object Detection},
+  journal       = {IEEE Transactions on Multimedia},
+  volume        = {27},
+  pages         = {7392--7406},
+  year          = {2025},
+  doi           = {10.1109/TMM.2025.3599020},
+  eprint        = {2404.09146},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@inproceedings{zhu_2025_wavemamba,
+  author        = {Zhu, Haodong and Dong, Wenhao and Yang, Linlin and Li, Hong and Yang, Yuguang and Ren, Yi and Zhu, Qingcheng and Feng, Zichao and Li, Changbai and Lin, Shaohui and Wang, Runqi and Luo, Xiaoyan and Zhang, Baochang},
+  title         = {{WaveMamba}: Wavelet-Driven {Mamba} Fusion for {RGB}-Infrared Object Detection},
+  booktitle     = {Proceedings of the IEEE/CVF International Conference on Computer Vision ({ICCV})},
+  pages         = {11219--11229},
+  year          = {2025},
+  publisher     = {IEEE},
+  doi           = {10.1109/ICCV51701.2025.01044},
+  eprint        = {2507.18173},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{wu_2025_fredft,
+  author        = {Wu, Wencong and Zhang, Xiuwei and Yin, Hanlin and Dai, Shun and Zhang, Hongxi and Zhang, Yanning},
+  title         = {{FreDFT}: Frequency Domain Fusion Transformer for Visible-Infrared Object Detection},
+  year          = {2025},
+  eprint        = {2511.10046},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2511.10046}
+}
+
+@misc{wu_2026_dsaformer,
+  author        = {Wu, Wencong and Zhang, Xiuwei and Yin, Hanlin and Zhang, Hongxi and Zhang, Yanning},
+  title         = {Dual Sparse Aggregation Transformer for Multispectral Object Detection},
+  year          = {2026},
+  eprint        = {2606.31015},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{hatami_2026_cfgpnet,
+  author        = {Hatami, Nima and Faez, Karim and Sharifian, Saeed and Amindavar, Hamidreza},
+  title         = {{CFGPNet}: Cross-Attention-Based Fused Gradient Programmed Network Framework for Multispectral Object Detection},
+  year          = {2026},
+  eprint        = {2608.06205},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{shen_2025_irdfusion,
+  author        = {Shen, Jifeng and Zhan, Haibo and Zuo, Xin and Fan, Heng and Yuan, Xiaohui and Li, Jun and Yang, Wankou},
+  title         = {{IRDFusion}: Iterative Relation-Map Difference guided Feature Fusion for Multispectral Object Detection},
+  year          = {2025},
+  eprint        = {2509.09085},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{yang_2026_wdfqdet,
+  author        = {Yang, Chunjin and Zhang, Xiwei and Xiao, Yiming and Meng, Fanman},
+  title         = {{WD-FQDet}: Multispectral Detection Transformer via Wavelet Decomposition and Frequency-aware Query Learning},
+  year          = {2026},
+  eprint        = {2605.13621},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+% ===================== Dual-stream YOLOv8 ve tabanlar =====================
+
+@misc{jocher_2023_yolov8,
+  author       = {Jocher, Glenn and Chaurasia, Ayush and Qiu, Jing},
+  title        = {Ultralytics {YOLOv8}},
+  howpublished = {\url{https://github.com/ultralytics/ultralytics}},
+  note         = {Version 8.0.0, AGPL-3.0},
+  year         = {2023},
+  urldate      = {2026-11-23}
+}
+
+@misc{jocher_2022_yolov5,
+  author       = {Jocher, Glenn and Chaurasia, Ayush and Stoken, Alex and Borovec, Jirka and others},
+  title        = {ultralytics/yolov5: v7.0 -- {YOLOv5} {SOTA} Realtime Instance Segmentation},
+  howpublished = {Zenodo},
+  year         = {2022},
+  doi          = {10.5281/zenodo.7347926},
+  urldate      = {2026-11-23}
+}
+
+@misc{wan_2025_yolov11rgbt,
+  author        = {Wan, Dahang and Lu, Rongsheng and Fang, Yang and Lang, Xianli and Shu, Shuangbao and Chen, Jingjing and Shen, Siyuan and Xu, Ting and Ye, Zecong},
+  title         = {{YOLOv11-RGBT}: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework},
+  year          = {2025},
+  eprint        = {2506.14696},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{wan_2025_yolov11rgbtrepo,
+  author       = {Wan, Dahang},
+  title        = {{YOLOv11-RGBT}: multispectral {RGBT} detection framework ({YOLOv3}--{YOLOv13}, {RT-DETR})},
+  howpublished = {\url{https://github.com/wandahangFY/YOLOv11-RGBT}},
+  note         = {AGPL-3.0; commit 9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7 (2025-12-15)},
+  year         = {2025},
+  urldate      = {2026-11-23}
+}
+
+@misc{chen_2024_deyolo,
+  author        = {Chen, Yishuo and Wang, Boran and Guo, Xinyu and Zhu, Wenbin and He, Jiasheng and Liu, Xiaobin and Yuan, Jing},
+  title         = {{DEYOLO}: Dual-Feature-Enhancement {YOLO} for Cross-Modality Object Detection},
+  year          = {2024},
+  eprint        = {2412.04931},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@article{ning_2025_cgf,
+  author  = {Ning, Liyang and Liu, Xuxun and Zhou, Luoyu and Zou, Xueyu},
+  title   = {Cross-Modal Object Detection Based on Content-Guided Feature Fusion and Self-Calibration},
+  journal = {Sensors},
+  volume  = {25},
+  number  = {11},
+  pages   = {3392},
+  year    = {2025},
+  doi     = {10.3390/s25113392}
+}
+
+@article{meng_2025_fqdnet,
+  author  = {Meng, Fangzhou and Hong, Aoping and Tang, Hongying and Tong, Guanjun},
+  title   = {{FQDNet}: A Fusion-Enhanced Quad-Head Network for {RGB}-Infrared Object Detection},
+  journal = {Remote Sensing},
+  volume  = {17},
+  number  = {6},
+  pages   = {1095},
+  year    = {2025},
+  doi     = {10.3390/rs17061095}
+}
+% Künye doğrulandı (OpenAlex); M3FD sayıları DOĞRULANAMADI (yayıncı 403).
+
+% ===================== Güvenilirlik / bozulma / eksik modalite =====================
+
+@misc{khatib_2026_trinetra,
+  author        = {Khatib, Sadique and Ahirrao, Aditya and Sonawane, Vedant and Kapse, Disha and Bhise, Y. D.},
+  title         = {{TriNetra}: Thermal-Reliability-Guided {RGB}-Thermal Fusion and Tracking for Surveillance},
+  year          = {2026},
+  eprint        = {2611.09725},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{wu_2026_spectralreliability,
+  author        = {Wu, Yefeng},
+  title         = {Bridging Multimodal Fusion and Expert Routing via Spectral Reliability Descriptors for Robust Object Detection},
+  year          = {2026},
+  eprint        = {2606.01173},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{shi_2026_pgfm,
+  author        = {Shi, Liuyin and Li, Chengqi and He, Wenbo},
+  title         = {Shifting Focus by Reliability: Geometric Fusion Modulation for Robust {RGB-T} Detection},
+  year          = {2026},
+  eprint        = {2610.41204},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{zhao_2026_flexiblefusion,
+  author        = {Zhao, Yue and Yu, Hua and Zhao, Yukun and Zhang, Yuzhi and Gong, Maoguo and Mei, Xin and Hu, Zhuping and Li, Yanchi and Qin, A. K.},
+  title         = {Residual Optimal Transport-Based Experts Collaboration Towards Modality-Aware Infrared-Visible Object Detection},
+  year          = {2026},
+  eprint        = {2609.03516},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{tian_2025_imbalance,
+  author        = {Tian, Chao and Yang, Chao and Zhu, Guoqing and Wang, Qiang and He, Zhenyu},
+  title         = {Learning A Robust {RGB}-Thermal Detector for Extreme Modality Imbalance},
+  year          = {2025},
+  eprint        = {2505.22154},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% arXiv sayfası Pattern Recognition Letters'ı anıyor; dergi künyesi doğrulanmadı.
+
+@inproceedings{chen_2022_proben,
+  author        = {Chen, Yi-Ting and Shi, Jinghao and Ye, Zelin and Mertz, Christoph and Ramanan, Deva and Kong, Shu},
+  title         = {Multimodal Object Detection via Probabilistic Ensembling},
+  booktitle     = {Computer Vision -- {ECCV} 2022},
+  series        = {Lecture Notes in Computer Science},
+  pages         = {139--158},
+  year          = {2022},
+  publisher     = {Springer},
+  doi           = {10.1007/978-3-031-20077-9_9},
+  eprint        = {2104.02904},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@inproceedings{bijelic_2020_seeingfog,
+  author        = {Bijelic, Mario and Gruber, Tobias and Mannan, Fahim and Kraus, Florian and Ritter, Werner and Dietmayer, Klaus and Heide, Felix},
+  title         = {Seeing Through Fog Without Seeing Fog: Deep Multimodal Sensor Fusion in Unseen Adverse Weather},
+  booktitle     = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages         = {11679--11689},
+  year          = {2020},
+  publisher     = {IEEE},
+  doi           = {10.1109/CVPR42600.2020.01170},
+  eprint        = {1902.08913},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@inproceedings{kim_2019_gif,
+  author    = {Kim, Jaekyum and Koh, Junho and Kim, Yecheol and Choi, Jaehyung and Hwang, Youngbae and Choi, Jun Won},
+  title     = {Robust Deep Multi-modal Learning Based on Gated Information Fusion Network},
+  booktitle = {Computer Vision -- {ACCV} 2018},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {90--106},
+  year      = {2019},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-030-20870-7_6}
+}
+
+@article{li_2019_iafrcnn,
+  author  = {Li, Chengyang and Song, Dan and Tong, Ruofeng and Tang, Min},
+  title   = {Illumination-aware Faster {R-CNN} for Robust Multispectral Pedestrian Detection},
+  journal = {Pattern Recognition},
+  volume  = {85},
+  pages   = {161--171},
+  year    = {2019},
+  doi     = {10.1016/j.patcog.2018.08.005}
+}
+% OpenAlex yayın yılı 2018 (çevrimiçi); cilt 85 = Ocak 2019.
+
+@inproceedings{zhou_2020_mbnet,
+  author    = {Zhou, Kailai and Chen, Linsen and Cao, Xun},
+  title     = {Improving Multispectral Pedestrian Detection by Addressing Modality Imbalance Problems},
+  booktitle = {Computer Vision -- {ECCV} 2020},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12363},
+  pages     = {787--803},
+  year      = {2020},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-030-58523-5_46}
+}
+
+@article{kim_2022_ugcml,
+  author  = {Kim, Jung Uk and Park, Sungjune and Ro, Yong Man},
+  title   = {Uncertainty-Guided Cross-Modal Learning for Robust Multispectral Pedestrian Detection},
+  journal = {IEEE Transactions on Circuits and Systems for Video Technology},
+  volume  = {32},
+  number  = {3},
+  pages   = {1510--1523},
+  year    = {2022},
+  doi     = {10.1109/TCSVT.2021.3076466}
+}
+% OpenAlex yayın yılı 2021 (çevrimiçi); cilt 32 = 2022.
+
+@article{zhao_2026_rsdet,
+  author        = {Zhao, Tianyi and Yuan, Maoxun and Jiang, Feng and Wang, Nan and Wei, Xingxing},
+  title         = {Removal Then Selection: A Coarse-to-Fine Fusion Perspective for {RGB}-Infrared Object Detection},
+  journal       = {IEEE Transactions on Intelligent Transportation Systems},
+  volume        = {27},
+  number        = {2},
+  pages         = {2504--2519},
+  year          = {2026},
+  doi           = {10.1109/TITS.2025.3638627},
+  eprint        = {2401.10731},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% OpenAlex yayın yılı 2025 (çevrimiçi); cilt 27 = 2026.
+
+@inproceedings{hoffman_2016_hallucination,
+  author    = {Hoffman, Judy and Gupta, Saurabh and Darrell, Trevor},
+  title     = {Learning with Side Information through Modality Hallucination},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages     = {826--834},
+  year      = {2016},
+  publisher = {IEEE},
+  doi       = {10.1109/CVPR.2016.96}
+}
+
+@inproceedings{medeiros_2024_hallucidet,
+  author    = {Medeiros, Heitor R. and Guerrero Pe{\~n}a, Fidel A. and Aminbeidokhti, Masih and Dubail, Thomas and Granger, {\'E}ric and Pedersoli, Marco},
+  title     = {{HalluciDet}: Hallucinating {RGB} Modality for Person Detection Through Privileged Information},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision ({WACV})},
+  pages     = {1433--1442},
+  year      = {2024},
+  publisher = {IEEE},
+  doi       = {10.1109/WACV57701.2024.00147}
+}
+
+@inproceedings{medeiros_2026_wiseod,
+  author        = {Medeiros, Heitor R. and Belal, Atif and Aminbeidokhti, Masih and Granger, Eric and Pedersoli, Marco},
+  title         = {{WiSE-OD}: Benchmarking Robustness in Infrared Object Detection},
+  booktitle     = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision ({WACV})},
+  year          = {2026},
+  eprint        = {2507.18925},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{michaelis_2019_robustdet,
+  author        = {Michaelis, Claudio and Mitzkus, Benjamin and Geirhos, Robert and Rusak, Evgenia and Bringmann, Oliver and Ecker, Alexander S. and Bethge, Matthias and Brendel, Wieland},
+  title         = {Benchmarking Robustness in Object Detection: Autonomous Driving when Winter is Coming},
+  year          = {2019},
+  eprint        = {1907.07484},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@inproceedings{hendrycks_2019_imagenetc,
+  author        = {Hendrycks, Dan and Dietterich, Thomas G.},
+  title         = {Benchmarking Neural Network Robustness to Common Corruptions and Perturbations},
+  booktitle     = {International Conference on Learning Representations ({ICLR})},
+  year          = {2019},
+  eprint        = {1903.12261},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+% primaryClass doğrulanmadı (arXiv sayfası yalnız ICLR 2019 yorumunu gösterdi); gerekirse cs.LG -> kontrol.
+
+@misc{arbez_2026_lynredmds,
+  author        = {Arbez, Lo{\"i}c and Matias, Jessy and Breni{\`e}re, Xavier and Chanussot, Jocelyn and Phlypo, Ronald},
+  title         = {Descriptor: {LYNRED} Mobility Dataset: Multimodal Detection Subset ({LYNRED-MDS})},
+  year          = {2026},
+  eprint        = {2607.01871},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+% ===================== Metrik tanımları =====================
+
+@inproceedings{lin_2014_coco,
+  author    = {Lin, Tsung-Yi and Maire, Michael and Belongie, Serge and Hays, James and Perona, Pietro and Ramanan, Deva and Doll{\'a}r, Piotr and Zitnick, C. Lawrence},
+  title     = {Microsoft {COCO}: Common Objects in Context},
+  booktitle = {Computer Vision -- {ECCV} 2014},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {740--755},
+  year      = {2014},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-319-10602-1_48}
+}
+
+@article{everingham_2010_voc,
+  author  = {Everingham, Mark and Van Gool, Luc and Williams, Christopher K. I. and Winn, John and Zisserman, Andrew},
+  title   = {The {Pascal} Visual Object Classes ({VOC}) Challenge},
+  journal = {International Journal of Computer Vision},
+  volume  = {88},
+  number  = {2},
+  pages   = {303--338},
+  year    = {2010},
+  doi     = {10.1007/s11263-009-0275-4}
+}
+% OpenAlex yayın yılı 2009 (çevrimiçi); cilt 88 sayı 2 = 2010.
+
+% ===================== DOĞRULANAMADI (bib'e alınmadı) =====================
+% DOĞRULANAMADI: "Frequency-Guided Cross-Modal Feature Fusion for Lightweight Visible-Infrared Small Object Detection", Sensors 26(20):6490 — yayıncı 403; yalnız preprints.org 202609.0997 kaydı görüldü.
+% DOĞRULANAMADI: "DRNet: Dynamic routing for robust multispectral object detection under modality missing", Digital Signal Processing (PII S1051200426005798) — 403.
+% DOĞRULANAMADI: "Robust RGB-IR Object Detection under Missing-Modality Conditions via Complementary Feature Restoration and Cross-Modal Fusion", Research Square rs-10718006 — yazar/DOI alınamadı.
+% DOĞRULANAMADI: "YOLO-Spectra-Net: Reliability-Aware RGB-Infrared Fusion for Robust Object Detection Under Adverse Conditions", PMC13667755 — erişim engeli.

@@ -1,0 +1,194 @@
+{
+ "kart": "hipotezler/H13.md",
+ "model": "h01",
+ "seed": 0,
+ "kol": "noop",
+ "ebeveyn_run": "20261207-044840_yolov8_dual_md_s0",
+ "agirlik": "<WS>\\runs\\20261207-044840_yolov8_dual_md_s0\\egitim\\weights\\best.pt",
+ "agirlik_sha256": "0da73c937d308439c1efc2780f98d46c1a76d62352cbd6657a56df2889c38df9",
+ "senaryolar": [
+  "paket_kaybi_p30_zaman",
+  "paket_kaybi_p50_zaman"
+ ],
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": "bozulma-ek-dolgu-v2 (2026-12-09; v1 gri/satir bayt-aynı + H14 zaman)",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "maske_uretici": "h09_kapi_mudahale.Mudahale.hucre_maske (H09b K0 ile aynı); kayıt = ana senaryonun bozulma RNG'si",
+ "maske_esik": 0.5,
+ "kanca": "h09b_ayristirma.concat_kanca_tak (model.model[21|22|23] Concat)",
+ "h01_kanal": {
+  "21": [
+   64,
+   64
+  ],
+  "22": [
+   128,
+   128
+  ],
+  "23": [
+   256,
+   256
+  ]
+ },
+ "kol_tanimi": {
+  "noop": "maske boş",
+  "K0": "düşen × (1 − M_m)",
+  "KR": "düşen × (1 − M_m); ayakta kalan × (1 + M_m) (= × 2)",
+  "Kp": "düşen × (1 − p̂) bütün hücreler; p̂ = Σ kayıp satır / h1 (bozulma kaydı)",
+  "K0kay": "K0, şerit kümesi (k + s) mod n_şerit; s = random.Random(sha256('<id>|<bozulma_seed>|h13kay')[:8]).randint(1, n−1)"
+ },
+ "mudahale_ozet": {
+  "paket_kaybi_p30_zaman": {
+   "21": {
+    "kare": 420,
+    "hucre": 2250192,
+    "maske_hucre": 601120,
+    "maske_orani": 0.26714164835711796,
+    "degisen_hucre": 0,
+    "degisen_hucre_orani": 0.0
+   },
+   "22": {
+    "kare": 420,
+    "hucre": 562548,
+    "maske_hucre": 150280,
+    "maske_orani": 0.26714164835711796,
+    "degisen_hucre": 0,
+    "degisen_hucre_orani": 0.0
+   },
+   "23": {
+    "kare": 420,
+    "hucre": 140637,
+    "maske_hucre": 63274,
+    "maske_orani": 0.44991005211999685,
+    "degisen_hucre": 0,
+    "degisen_hucre_orani": 0.0
+   }
+  },
+  "paket_kaybi_p50_zaman": {
+   "21": {
+    "kare": 420,
+    "hucre": 2250192,
+    "maske_hucre": 1004320,
+    "maske_orani": 0.4463263579285679,
+    "degisen_hucre": 0,
+    "degisen_hucre_orani": 0.0
+   },
+   "22": {
+    "kare": 420,
+    "hucre": 562548,
+    "maske_hucre": 251080,
+    "maske_orani": 0.4463263579285679,
+    "degisen_hucre": 0,
+    "degisen_hucre_orani": 0.0
+   },
+   "23": {
+    "kare": 420,
+    "hucre": 140637,
+    "maske_hucre": 95480,
+    "maske_orani": 0.6789109551540491,
+    "degisen_hucre": 0,
+    "degisen_hucre_orani": 0.0
+   }
+  }
+ },
+ "maske_hash": {
+  "paket_kaybi_p30": {
+   "dolgu_ozet_sha256": {},
+   "n": {}
+  },
+  "paket_kaybi_p50": {
+   "dolgu_ozet_sha256": {},
+   "n": {}
+  }
+ },
+ "maske_hash_esit": true,
+ "f_denetim": {
+  "denetlenen": 2520,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "kp": {
+  "sapma_maks": 0.0,
+  "phat_ozet": {}
+ },
+ "kay": {
+  "serit_farkli": 0,
+  "piksel_farkli": 0,
+  "hucre_farkli_kare": {
+   "21": 0,
+   "22": 0,
+   "23": 0
+  },
+  "kismi_serit_kare": 0,
+  "kaydirma_aralik_disi": 0,
+  "ortusme_ozet": {},
+  "k23_not": "stride-32 hücresi iki şeridi kapsar; tek sayılı kaydırma şerit eşleşmesini değiştirir (betimleyici)"
+ },
+ "referanslar": {
+  "c": "20261208-140003_h09b_h01_K0_s0",
+  "a": {
+   "sifir": "20261208-145450_h11_h01_ref_s0",
+   "ek": "20261208-145928_h11_h01_s0"
+  }
+ },
+ "mekanizma_ham": {
+  "paket_kaybi_p30_zaman|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 397,
+   "gt_saglam": 1538,
+   "tp_saglam": 940,
+   "fp_kayip": 219,
+   "fp_saglam": 425,
+   "kare": 201
+  },
+  "paket_kaybi_p30_zaman|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 384,
+   "gt_saglam": 1625,
+   "tp_saglam": 1046,
+   "fp_kayip": 228,
+   "fp_saglam": 504,
+   "kare": 219
+  },
+  "paket_kaybi_p50_zaman|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 531,
+   "gt_saglam": 877,
+   "tp_saglam": 566,
+   "fp_kayip": 388,
+   "fp_saglam": 278,
+   "kare": 199
+  },
+  "paket_kaybi_p50_zaman|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 732,
+   "gt_saglam": 1269,
+   "tp_saglam": 804,
+   "fp_kayip": 451,
+   "fp_saglam": 382,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30_zaman": {
+   "rgb_dustu": 35.90580805475833,
+   "ir_dustu": 32.145109202894446,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50_zaman": {
+   "rgb_dustu": 27.59506579785595,
+   "ir_dustu": 33.353829253011114,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "ihlal": 0,
+  "denetlenen": 840,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T09:02:47",
+ "sure_sn": 137.5
+}

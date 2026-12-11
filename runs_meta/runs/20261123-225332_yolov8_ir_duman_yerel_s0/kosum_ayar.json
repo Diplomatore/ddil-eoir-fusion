@@ -1,0 +1,48 @@
+{
+ "rakip": "yolov8_ir",
+ "bolme": "duman",
+ "seed": 0,
+ "epochs": 2,
+ "imgsz": 320,
+ "batch": 8,
+ "workers": 2,
+ "amp": "kapali",
+ "cache": "False",
+ "bozulma": "hepsi",
+ "bozulma_seed": 0,
+ "cihaz": "cuda:0 / NVIDIA GeForce GTX 1650",
+ "torch": "2.5.1+cu121",
+ "veri": "<WS>\\data",
+ "gorunum": {
+  "bolme": "duman",
+  "veri": "<WS>\\data",
+  "gorunum": "<WS>\\cache\\gorunum",
+  "bolumler": {
+   "train": {
+    "kaynak": "<WS>\\data\\m3fd_duman\\train",
+    "n": 64,
+    "imza": "87cd2f3fa08e",
+    "yeni_kuruldu": false,
+    "coco": "<WS>\\data\\m3fd_duman\\train\\coco.json"
+   },
+   "val": {
+    "kaynak": "<WS>\\data\\m3fd_duman\\val",
+    "n": 32,
+    "imza": "6545bb76c72f",
+    "yeni_kuruldu": false,
+    "coco": "<WS>\\data\\m3fd_duman\\val\\coco.json"
+   }
+  },
+  "yaml": {
+   "dual": "<WS>\\cache\\gorunum\\rgbt\\duman\\dual.yaml",
+   "rgb": "<WS>\\cache\\gorunum\\rgbt\\duman\\rgb.yaml",
+   "ir": "<WS>\\cache\\gorunum\\rgbt\\duman\\ir.yaml",
+   "cft": "<WS>\\cache\\gorunum\\cft\\duman\\cft.yaml"
+  }
+ },
+ "yerel_calisma": "<WS>\\runs\\20261123-225332_yolov8_ir_duman_yerel_s0",
+ "baslangic": "2026-11-23T22:53:37",
+ "colab": false,
+ "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+ "bitis": "2026-11-23T22:54:38"
+}

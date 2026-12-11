@@ -1,0 +1,37 @@
+{
+  "kategori": {
+    "id": "cv-fusion",
+    "no": "OZ",
+    "name": "Bilgisayarlı Görü — Çok Modlu (EO/IR) Nesne Tespiti (katalog dışı, öğrenci önerisi)"
+  },
+  "konu": {
+    "id": "ddil-eoir",
+    "code": "DDIL",
+    "title": "DDIL ve Sensör Bozulması Koşullarında Taktik Veri Kumaşı Destekli, Güvenilirlik Ağırlıklı Çok Modlu (EO/IR) Derin Sensör Füzyonu",
+    "titleEn": "Data-Fabric-Assisted Reliability-Weighted EO/IR Deep Sensor Fusion under DDIL and Sensor Degradation",
+    "dataset": {
+      "name": "M3FD (ana; eğitim+eleme) · LLVIP ve FLIR-aligned (yalnız sıfır-atış OOD testi)",
+      "detail": "M3FD: 4.200 hizalı RGB-IR çifti, 6 sınıf (People, Car, Bus, Motorcycle, Lamp, Truck), 1024×768; resmî tespit bölmesi yok (literatürde rastgele bölme). LLVIP: 15.488 çift, yalnız person. FLIR-aligned: ~5.142 çift, person/car/bicycle. Bozulma (DDIL) protokolü sentetik enjeksiyon: kanal kararması, %30–50 paket kaybı, gürültü/bulanıklık/sis.",
+      "url": "https://github.com/JinyuanLiu-CV/TarDAL"
+    },
+    "baseline": {
+      "name": "(1) Dual-Stream YOLOv8 orta-füzyon (kanal birleştirme) · (2) CFT — Cross-Modality Fusion Transformer (Fang vd. 2021)",
+      "code": "CFT resmî kodu: github.com/DocF/multispectral-object-detection (YOLOv5 tabanlı); dual-stream YOLOv8 için resmî repo K1.5'te belirlenecek",
+      "result": "K1.5'te literatürden çekilecek (M3FD mAP50/mAP50:95; CFT'nin kendi makalesi FLIR/LLVIP/VEDAI raporlar)"
+    },
+    "target": "Temiz M3FD'de rakiple eşit (±tolerans) kalıp DDIL/bozulma senaryolarında mAP50 ve yanlış-pozitif oranında rakibi anlamlı geçmek; kazanımın LLVIP/FLIR sıfır-atış testinde korunması; çıkarım < 500 ms",
+    "metric": "mAP@50 (ana), mAP@50:95, FP oranı / FPPI, bozulma-ortalaması mAP (mCE benzeri), çıkarım gecikmesi (ms)",
+    "strategy": [
+      "V1 — Aktif metaveri ile güvenilirlik kapılı füzyon: akış başına SNR+entropi → α_EO, α_IR ∈ [0,1], F = α_EO·F_EO + α_IR·F_IR",
+      "V2 — Çapraz kanal öznitelik onarımı: kayıp kanalın öznitelik haritasını sağlam kanaldan hafif evrişimli oto-kodlayıcıyla tahmin",
+      "V3 — Hibrit (V1+V2), gecikme < 500 ms",
+      "(Ön çalışma bulgularına göre ilave varyasyonlar — ör. modalite-dropout eğitimi, öğrenilmiş güvenilirlik başlığı)"
+    ],
+    "gpu": "GPU zorunlu (tespit eğitimi; CFT ağır)",
+    "system": "Python 3.10–3.11 · PyTorch · Ultralytics/YOLOv5 tabanı",
+    "duration": "3–5 hafta",
+    "difficulty": 3,
+    "publishTarget": "SCI-E dergi (savunma/uzaktan algılama/sensör) — K6'da netleşir",
+    "orchFit": "Orta (veri+iki rakip+tespit eğitimi ağır)"
+  }
+}

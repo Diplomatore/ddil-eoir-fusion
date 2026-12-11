@@ -1,0 +1,16 @@
+{
+ "rakip": "damsdet",
+ "mod": "duman",
+ "seed": 0,
+ "bozulma_seed": 0,
+ "cihaz_istek": "gpu",
+ "bolum": "<WS>\\data\\m3fd\\sahne\\val",
+ "n_kare": 50,
+ "paddle_python": "<WS>\\env\\.venv-paddle\\Scripts\\python.exe",
+ "repo_commit": "faeed361a0ff668550339fcf48a3b4eeeb128eb8",
+ "agirlik": "rakip/agirliklar/damsdet/m3fd_best_model.pdparams (yayımlı, eğitimsiz)",
+ "varyant": "damsdet_duman_yerel",
+ "baslangic": "2026-12-08T11:30:16",
+ "bitis": "2026-12-08T11:33:45",
+ "toplam_sn": 208.9
+}

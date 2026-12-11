@@ -1,0 +1,202 @@
+{
+ "20261208-100019_yolov8_dual_md_dilim_s0": {
+  "dosya": "runs/20261208-100019_yolov8_dual_md_dilim_s0/egitim/weights/best.pt",
+  "sha256": "0c2246f4e3cbc0497317ca228181396a2ac04a17fae4af2c311a4a38d320d8a4",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261208-100019_yolov8_dual_md_dilim_s0\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:29:23"
+ },
+ "20261207-044840_yolov8_dual_md_s0": {
+  "dosya": "runs/20261207-044840_yolov8_dual_md_s0/egitim/weights/best.pt",
+  "sha256": "0da73c937d308439c1efc2780f98d46c1a76d62352cbd6657a56df2889c38df9",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261207-044840_yolov8_dual_md_s0\\egitim\\weights\\best.pt",
+  "durum": "yerelde vardı (üzerine yazılmadı)",
+  "zaman": "2026-12-08T14:29:23"
+ },
+ "20261207-054530_yolov8_dual_md_s1": {
+  "dosya": "runs/20261207-054530_yolov8_dual_md_s1/egitim/weights/best.pt",
+  "sha256": "d41e636a0d1abfca9533be9dadc0066eddc893e7458ab4ee5e376d00e2855bfd",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261207-054530_yolov8_dual_md_s1\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:29:23"
+ },
+ "20261207-064208_yolov8_dual_md_s2": {
+  "dosya": "runs/20261207-064208_yolov8_dual_md_s2/egitim/weights/best.pt",
+  "sha256": "031e5ab7b166e25e9fca455a5d3a68389ebb0e90cc1951e30b80c98df29d786b",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261207-064208_yolov8_dual_md_s2\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:29:24"
+ },
+ "20261206-145017_yolov8_dual_s0": {
+  "dosya": "runs/20261206-145017_yolov8_dual_s0/egitim/weights/best.pt",
+  "sha256": "c17dfb50f1248eec9e3902b9d53b20469ca3f06558968b7e90b5b29e9e40051c",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-145017_yolov8_dual_s0\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:29:27"
+ },
+ "20261206-170559_yolov8_dual_s1": {
+  "dosya": "runs/20261206-170559_yolov8_dual_s1/egitim/weights/best.pt",
+  "sha256": "f63c9f4fcbfc6cd956de8800295b13a2846ce687260841e8685113a939d21efc",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-170559_yolov8_dual_s1\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:29:37"
+ },
+ "20261206-192142_yolov8_dual_s2": {
+  "dosya": "runs/20261206-192142_yolov8_dual_s2/egitim/weights/best.pt",
+  "sha256": "9567117240c7f3ef1345413c7c47400b28275b04c8a2ea5702540e7652e5c5d8",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-192142_yolov8_dual_s2\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:29:41"
+ },
+ "20261206-133058_yolov8_rgb_s0": {
+  "dosya": "runs/20261206-133058_yolov8_rgb_s0/egitim/weights/best.pt",
+  "sha256": "b9bafb564f6c0dfe62776a47b993f3d24fefb1afc6b7037851b122628d3c558e",
+  "boyut": 6244259,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-133058_yolov8_rgb_s0\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:29:49"
+ },
+ "20261206-154644_yolov8_rgb_s1": {
+  "dosya": "runs/20261206-154644_yolov8_rgb_s1/egitim/weights/best.pt",
+  "sha256": "956016abeb2bd4ab6f574060608b7c8241039b1580bf0cdc5eed4e68b5945efb",
+  "boyut": 6244259,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-154644_yolov8_rgb_s1\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:29:51"
+ },
+ "20261206-180202_yolov8_rgb_s2": {
+  "dosya": "runs/20261206-180202_yolov8_rgb_s2/egitim/weights/best.pt",
+  "sha256": "d30fe9694f2761720fd4a60ff5c8a2617f224a39f8bd5ac40984453c0613822b",
+  "boyut": 6244259,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-180202_yolov8_rgb_s2\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:30:00"
+ },
+ "20261206-141059_yolov8_ir_s0": {
+  "dosya": "runs/20261206-141059_yolov8_ir_s0/egitim/weights/best.pt",
+  "sha256": "f5dca3b534b4f2465b8c187103e4bb1944a154f858a662047048b02e05ba7d3f",
+  "boyut": 6244259,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-141059_yolov8_ir_s0\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:30:03"
+ },
+ "20261206-162645_yolov8_ir_s1": {
+  "dosya": "runs/20261206-162645_yolov8_ir_s1/egitim/weights/best.pt",
+  "sha256": "c030582dd50a596e7c02af69358cc9d9b0a8e0a14c1e80aea3c0d7d5ebf620d7",
+  "boyut": 6244259,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-162645_yolov8_ir_s1\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:30:06"
+ },
+ "20261206-184217_yolov8_ir_s2": {
+  "dosya": "runs/20261206-184217_yolov8_ir_s2/egitim/weights/best.pt",
+  "sha256": "6e7162898eabcf3fcb942a1fb3b4cbde084cb1e72a479ad4595b889bce548e72",
+  "boyut": 6244259,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261206-184217_yolov8_ir_s2\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-08T14:30:13"
+ },
+ "20261208-051836_yolov8_dual_kapi_s0": {
+  "dosya": "runs/20261208-051836_yolov8_dual_kapi_s0/egitim/weights/best.pt",
+  "sha256": "dec2b20cdfa20b613ba8d652627d21aabe6025069a7d0d54c602d8846d634e31",
+  "boyut": 9292665,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261208-051836_yolov8_dual_kapi_s0\\egitim\\weights\\best.pt",
+  "durum": "yerelde vardı (üzerine yazılmadı)",
+  "zaman": "2026-12-08T14:30:14"
+ },
+ "20261207-081613_cft_s0": {
+  "dosya": "runs/20261207-081613_cft_s0/egitim/weights/best.pt",
+  "sha256": "92598861917324e01ee2ee32b5a0047dfc467715e5c9fd1165a867fa0454af0c",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261207-081613_cft_s0\\egitim\\weights\\best.pt",
+  "durum": "yerelde vardı (üzerine yazılmadı)",
+  "zaman": "2026-12-09T00:44:03"
+ },
+ "20261207-124014_cft_s1": {
+  "dosya": "runs/20261207-124014_cft_s1/egitim/weights/best.pt",
+  "sha256": "c9712cecb3fe81da2e214cc279df9813f6ec8df7174a83af044fd6dabbc142ce",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261207-124014_cft_s1\\egitim\\weights\\best.pt",
+  "durum": "yerelde vardı (üzerine yazılmadı)",
+  "zaman": "2026-12-09T00:44:04"
+ },
+ "20261207-170535_cft_s2": {
+  "dosya": "runs/20261207-170535_cft_s2/egitim/weights/best.pt",
+  "sha256": "d424f6b8442f3dcdfda95d491aca7057dcd4df6ec261f329a0e6035a615895c2",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261207-170535_cft_s2\\egitim\\weights\\best.pt",
+  "durum": "yerelde vardı (üzerine yazılmadı)",
+  "zaman": "2026-12-09T00:44:05"
+ },
+ "20261207-220321_cft_ft20_md_s0": {
+  "dosya": "runs/20261207-220321_cft_ft20_md_s0/egitim/weights/last.pt",
+  "sha256": "f49ad844c858de3b7ffe973ded784142c9b09fd727f65ec3a16dd880fdaafeec",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261207-220321_cft_ft20_md_s0\\egitim\\weights\\last.pt",
+  "durum": "yerelde vardı (üzerine yazılmadı)",
+  "zaman": "2026-12-09T00:44:07"
+ },
+ "20261208-000219_cft_ft20_md_s1": {
+  "dosya": "runs/20261208-000219_cft_ft20_md_s1/egitim/weights/last.pt",
+  "sha256": "d3d805dba076036ff8c1787db4228315cf3f752c2cdc5c2dffa198393d5b0bd2",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261208-000219_cft_ft20_md_s1\\egitim\\weights\\last.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-09T00:44:27"
+ },
+ "20261208-020110_cft_ft20_md_s2": {
+  "dosya": "runs/20261208-020110_cft_ft20_md_s2/egitim/weights/last.pt",
+  "sha256": "fc9ef978778c322a5da25f40662bce8fd9a589733b838932b373d4f197aae244",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261208-020110_cft_ft20_md_s2\\egitim\\weights\\last.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-09T00:51:05"
+ },
+ "20261207-230312_cft_ft20_s0": {
+  "dosya": "runs/20261207-230312_cft_ft20_s0/egitim/weights/last.pt",
+  "sha256": "d0610a7378a16a4aef50d2d9d885741861b0067a3cc98a80ab8c3700f630936e",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261207-230312_cft_ft20_s0\\egitim\\weights\\last.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-09T00:51:34"
+ },
+ "20261208-010208_cft_ft20_s1": {
+  "dosya": "runs/20261208-010208_cft_ft20_s1/egitim/weights/last.pt",
+  "sha256": "4b5db75e1b02da83d8c475f0f87b08d6d5182689d81c88323ef4baaac3e1e596",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261208-010208_cft_ft20_s1\\egitim\\weights\\last.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-09T00:52:04"
+ },
+ "20261208-030047_cft_ft20_s2": {
+  "dosya": "runs/20261208-030047_cft_ft20_s2/egitim/weights/last.pt",
+  "sha256": "679f2621e646335d6b431f209273e46327fe40fbe69897584e3890b6e5fb60eb",
+  "boyut": 413399058,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261208-030047_cft_ft20_s2\\egitim\\weights\\last.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-09T00:52:35"
+ },
+ "20261209-071317_yolov8_dual_md_dilim_s1": {
+  "dosya": "runs/20261209-071317_yolov8_dual_md_dilim_s1/egitim/weights/best.pt",
+  "sha256": "138f583eec4d112c97b83ed3307f518664b5e4768f87c279bf32e439c9099864",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261209-071317_yolov8_dual_md_dilim_s1\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-09T13:50:02"
+ },
+ "20261209-081111_yolov8_dual_md_dilim_s2": {
+  "dosya": "runs/20261209-081111_yolov8_dual_md_dilim_s2/egitim/weights/best.pt",
+  "sha256": "02c1203a45a868f4384a2bce813e45232412cb0b242d0ed69eabcb6b51acc184",
+  "boyut": 9028213,
+  "kaynak": "<DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs\\20261209-081111_yolov8_dual_md_dilim_s2\\egitim\\weights\\best.pt",
+  "durum": "Drive'dan kopyalandı",
+  "zaman": "2026-12-09T13:50:02"
+ }
+}

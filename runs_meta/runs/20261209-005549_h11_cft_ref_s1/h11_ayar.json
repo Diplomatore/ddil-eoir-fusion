@@ -1,0 +1,79 @@
+{
+ "kart": "hipotezler/H11.md",
+ "model": "cft_s1",
+ "ebeveyn_run": "20261207-124014_cft_s1",
+ "rakip": "cft",
+ "ek_modul": null,
+ "kume": "sifir",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "agirlik": "runs/20261207-124014_cft_s1/egitim/weights/best.pt",
+ "agirlik_sha256": "c9712cecb3fe81da2e214cc279df9813f6ec8df7174a83af044fd6dabbc142ce",
+ "referans_metrics": "<WS>\\runs\\20261207-124014_cft_s1\\metrics.json",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": null,
+ "bozulma_sha256": "5866d01fa1567bd612b2cdf2a40a457ad8679b1b3791543b151cda2087d6365d",
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "mekanizma_tanim": "GT kutu merkezi (model girdi ölçeğinde y) düşen modalitenin kayıp 16-satır şeridinde mi; eşleme rakip_degerlendir.fp_say ile aynı (güven ≥ 0.25, IoU ≥ 0.5, sınıf-duyarlı açgözlü)",
+ "mekanizma_ham": {
+  "paket_kaybi_p30|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 154,
+   "gt_saglam": 1538,
+   "tp_saglam": 701,
+   "fp_kayip": 115,
+   "fp_saglam": 643,
+   "kare": 201
+  },
+  "paket_kaybi_p30|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 254,
+   "gt_saglam": 1625,
+   "tp_saglam": 966,
+   "fp_kayip": 63,
+   "fp_saglam": 507,
+   "kare": 219
+  },
+  "paket_kaybi_p50|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 316,
+   "gt_saglam": 877,
+   "tp_saglam": 494,
+   "fp_kayip": 45,
+   "fp_saglam": 267,
+   "kare": 199
+  },
+  "paket_kaybi_p50|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 254,
+   "gt_saglam": 1269,
+   "tp_saglam": 503,
+   "fp_kayip": 294,
+   "fp_saglam": 537,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 21.659615511125157,
+   "ir_dustu": 35.550948851638765,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 9.851067810686086,
+   "ir_dustu": 32.67578880146246,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 0,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T00:59:01",
+ "sure_sn": 188.1
+}

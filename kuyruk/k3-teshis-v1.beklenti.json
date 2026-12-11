@@ -1,0 +1,44 @@
+{
+  "_aciklama": "ÖN-KAYIT (rakip-kurucu, teşhis modu, 2026-12-06; kuyruk BAŞLAMADAN önce yazıldı, sonradan değiştirilmez). Kuyruk k3-teshis-v1: kalibrasyon KIRMIZI (runs/20261205-215217_yolov8_dual_kalib_s0, 73.85 ∉ [78.1, 82.76]) teşhisi — rakip/TESHIS-kalib-2026-12-06.md. Kök neden hipotezi H-e1: çatal (YOLOv11-RGBT@9cc2e208, Ultralytics 8.3.75 tabanı) upstream 8.3.129 düzeltmesini (PR #20474, 'full dataset buffer with cache=ram') içermiyor; bizim Colab varsayılanımız cache='ram' olduğu için Mosaic eşleri eğitim boyunca sabit ~128 görüntülük tampondan seçildi. Wan vd. 2025'in yayımlanan checkpoint'i (M3FD-yolov8n-RGBT-midfusion-e300-16-.pt, train_metrics mAP50=0.81155 = Tablo 11) cache=False, close_mosaic=0, pretrained=True(bool → yaml'dan sıfırdan) ile eğitilmiş. Metrikler YÜZDE (0-100). Aşamalar: 1 duman (yeni bayrak yolu) · 2 A/B ayırt edici teşhis (lit8020, 30 ep, tek fark cache) · 3 düzeltilmiş replikasyon (lit8020, 300 ep, Wan checkpoint train_args'ıyla birebir). Tüm satırlarda --bozulma yok (kalibrasyon modeli sahne/bozulma raporunda kullanılmaz; yalnız temiz val).",
+  "metrik": "val_map50",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — yeni --cache False / --close-mosaic 0 bayrak yolu Colab'da çalışıyor mu (dual, m3fd_duman, 2 ep, 320, batch 8)",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "alt": 0.0, "ust": 100.0,
+         "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde); 2 epoch'ta ~0 beklenir (yerel duman 2026-11-23: 0.00)"},
+        {"tur": "min_kosum", "n": 1}
+      ]
+    },
+    "2": {
+      "aciklama": "A/B AYIRT EDİCİ TEŞHİS — lit8020 (3360/840, seed 0), dual YOLOv8n orta-füzyon, 640, batch 16, SGD, 30 ep TAM çizelge, close_mosaic=0 (her iki kol; mozaik tüm eğitim boyunca açık → hata kolu iyileşmeden ölçülür), seed 0. İki kol arasındaki TEK fark cache: 'ram' (KIRMIZI koşumun ayarı) vs False (Wan checkpoint ayarı). H-e1 doğruysa cache=False kolu belirgin yüksek çıkar.",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "kollar_farkli"},
+        {"tur": "aralik", "varyant": "yolov8_dual_teshis_ram", "alt": 15.0, "ust": 88.53,
+         "kaynak": "Üst: rastgele 8:2 M3FD'de bildirilen en iyi YOLO-RGBT değeri YOLOv8x-P3 88.53 (Wan vd. 2025 T11) — 30 epoch'luk n-modelin bunu aşması sızıntı/metrik hatası işaretidir. Alt: Wan'ın 300-ep eğrisinde ep30 = 62.81, bizim hatalı 300-ep eğrimizde ep30 = 45.21 (checkpoint train_results / runs/20261205-215217 results.csv); 30-ep tam çizelge için yalnız 'öğreniyor' kanıtı olarak ~%25'e gevşetildi (kısaltılmış eğitim)"},
+        {"tur": "aralik", "varyant": "yolov8_dual_teshis_nocache", "alt": 15.0, "ust": 88.53,
+         "kaynak": "aynı gerekçe (Wan T11 tavanı; kısaltılmış eğitim gevşetmesi)"},
+        {"tur": "yon_vs", "varyant": "yolov8_dual_teshis_nocache", "referans": "yolov8_dual_teshis_ram", "beklenen": "+", "en_az": 3.0,
+         "kaynak": "H-e1 öngörüsü. Eşik 3.0 mAP50: (i) aynı epoch'ta Wan(cache=False) − biz(cache=ram) farkı ep20'de 10.4, ep30'da 17.6, ep50'de 15.0 (300-ep çizelgeleri, checkpoint train_results vs results.csv); (ii) gürültü tabanı: aynı ayarda iki seed farkı 0.04 (runs/20261205-205709 vs -211346, sahne 20 ep), aynı seed iki gün arası fark 1.42 (runs/20261202-204838 vs 20261205-205709) → eşik gözlenen en büyük gürültünün ~2 katı. Fark < 3 ise H-e1 tek başına açıklayıcı değildir (teşhis yeniden açılır)."},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sure_sn", "alt": 1, "ust": 75,
+         "kaynak": "Bütçe/patoloji tavanı: Wan checkpoint train_results 300 ep = 12832.7 s → 42.8 s/epoch (cache=False, workers 8, GPU bilinmiyor); bizim cache=ram L4 32.81 s/epoch. 75 s üstü → aşama 3 (300 ep) > 6.3 L4-sa, kullanıcıya bütçe sorusu gerekir"},
+        {"tur": "sure_orani", "referans": "yolov8_dual_teshis_ram", "en_cok": 2.5},
+        {"tur": "min_kosum", "n": 2}
+      ]
+    },
+    "3": {
+      "aciklama": "DÜZELTİLMİŞ REPLİKASYON — yolov8_dual_kalib_v2: lit8020 (3360/840, seed 0), 640, batch 16, SGD lr0 0.01, 300 ep, ön-eğitimsiz, AMP açık, cache=False, close_mosaic=0, seed 0 = Wan vd. 2025'in yayımlanan checkpoint'indeki train_args ile birebir (yalnız bölme listesi farklı: Wan listesi M3FD_train/test.json, bizimki rastgele seed 0; ikisinin yakın-kopya sızıntısı %43.1 vs %41.7). Kabul aralığı ESKİ ön-kayıtla AYNI (gevşetme/sıkılaştırma yok).",
+      "kurallar": [
+        {"tur": "sonlu"},
+        {"tur": "aralik", "varyant": "yolov8_dual_kalib_v2", "alt": 78.1, "ust": 82.76,
+         "kaynak": "k3-yolo-v2-devam1.beklenti.json aşama 3 ile aynı: Ning vd. 2025 Sensors T3/6 79.7; Wan vd. 2025 YOLOv11-RGBT T11 orta-füzyon YOLOv8n 81.16 (yayımlanan checkpoint train_metrics mAP50=0.81155 ile doğrulandı); tolerans ±1.6 (literatur-cipa §4.3) → [79.7−1.6, 81.16+1.6]"},
+        {"tur": "ikincil_aralik", "metrik": "epoch_sure_sn", "alt": 1, "ust": 75,
+         "kaynak": "aşama 2 ile aynı bütçe/patoloji tavanı (Wan 42.8 s/epoch)"},
+        {"tur": "min_kosum", "n": 1}
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+ "rakip": "yolov8_ir",
+ "agirlik": "<WS>\\runs\\20261206-184217_yolov8_ir_s2\\egitim\\weights\\best.pt",
+ "bolum": "<WS>\\data\\m3fd\\sahne\\val",
+ "n_goruntu": 420,
+ "imgsz": 640,
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "cihaz": "NVIDIA GeForce GTX 1650",
+ "param_sayisi": 3006818,
+ "fp_guven_esigi": 0.25,
+ "senaryo": {
+  "paket_kaybi_p30": {
+   "map50": 19.4851048338382,
+   "map5095": 11.243448242633525,
+   "ap50_sinif": {
+    "People": 37.65374098434353,
+    "Car": 45.614963459994776,
+    "Bus": 12.95419555635454,
+    "Motorcycle": 7.920792079207921,
+    "Lamp": 0.04052114336028323,
+    "Truck": 12.726415779768132
+   },
+   "fp": 1017,
+   "fppi": 2.4214285714285713,
+   "duyarlilik_c25": 0.3863432165318958,
+   "n_tespit": 28183,
+   "dusen_modalite": {
+    "rgb": 201,
+    "ir": 219
+   }
+  },
+  "paket_kaybi_p50": {
+   "map50": 17.955204587256777,
+   "map5095": 10.005444774151568,
+   "ap50_sinif": {
+    "People": 36.80558667969217,
+    "Car": 41.282871953228295,
+    "Bus": 7.653507951145472,
+    "Motorcycle": 6.336633663366337,
+    "Lamp": 0.0009261917772694013,
+    "Truck": 15.651701084331119
+   },
+   "fp": 954,
+   "fppi": 2.2714285714285714,
+   "duyarlilik_c25": 0.3668014375561545,
+   "n_tespit": 26416,
+   "dusen_modalite": {
+    "rgb": 221,
+    "ir": 199
+   }
+  }
+ },
+ "degerlendirme_sure_sn": 54.7
+}

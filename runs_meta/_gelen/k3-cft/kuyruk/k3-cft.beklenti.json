@@ -1,0 +1,133 @@
+{
+ "_aciklama": "ÖN-KAYIT (rakip-kurucu, 2026-11-23; kuyruk başlamadan ÖNCE yazıldı, sonradan değiştirilmez). Kuyruk k3-cft: CFT (DocF@fb591c9, yolov5l + 3×transformer füzyon, yolov5l.pt ön-eğitim, 640, batch 16, 100 ep, hyp.scratch). Metrikler YÜZDE. Aşamalar: 1 duman (m3fd_duman, 1 ep, 320) · 2 ön-uçuş (sahne, 640, 6 ep, 2 seed — epoch süresi BÜTÇE kapısı) · 3 tam (sahne, 100 ep, seed {0,1,2}). 'ozel_kurallar' scripts/beklenti_ozel.py ile (k3-yolo referanslarına karşı) uygulanır.",
+ "metrik": "val_map50",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN — CFT kod yolu Colab'da (yamalar Y1-Y6, ön-eğitim ağırlığı, ortak değerlendirici) çalışıyor mu",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde)"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "ÖN-UÇUŞ — tam kod yolu (sahne, 640, batch 16, AMP açık, 6 epoch), 2 seed. Isınma max(3 epoch, 1000 iter) ≈ 5.3 epoch → 6 epoch'ta model ısınmadan yeni çıkmış olur; aralık yalnız 'öğreniyor' kanıtıdır. Asıl amaç: L4 epoch süresi ve bellek ölçümü (bütçe kapısı).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "cft_onucus",
+     "alt": 5.0,
+     "ust": 80.2,
+     "kaynak": "Üst: DAMSDet 80.2 (sahne bölmesi SOTA, Guo vd. 2024 T1). Alt: tam koşum çıpası CFT 68.2 (DAMSDet T1); 6/100 epoch ve ısınma içinde → 5'e gevşetildi (yalnız öğrenme kanıtı; COCO ön-eğitimli omurga ilk epoch'larda >0 üretir)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "§6 tavan kuralı 2 (FlexibleFusion FLIR en iyi %91.8; CFT dropout'suz → p_d=0.5'te FLIR %70, zhao_2026_flexiblefusion T3)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 156,
+     "kaynak": "BÜTÇE KAPISI (orkestrasyon R3: CFT 3 seed ≈13 L4-sa, aşarsa kullanıcıya): 13 sa × 3600 / (3 seed × 100 epoch) = 156 s/epoch (doğrulama dahil). Aşılırsa tam koşum BAŞLAMAZ → kullanıcı kararı"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — CFT resmî protokol (repo varsayılanı: yolov5l.pt, hyp.scratch, 100 ep, batch 16, 640) DAMSDet sahne bölmesinde; replikasyon kapısı şefte: --lit 68.2 --tolerans 2.0 (mAP50), --lit 42.5 --tolerans 2.5 (mAP50:95)",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "§6 tavan kuralı 2"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "cft",
+     "alt": 5.0,
+     "ust": 80.2,
+     "kaynak": "KULLANICI KARARI 2026-12-07 (koşumdan ÖNCE; k3-cft hiç başlatılmadı): val segment-ayrık (0/10 ortak segment) → test-türevli 68.2±2 aralığı val'e uygulanamaz (sonuclar/teshis-sahne-val-2026-12-07.md). Üst: DAMSDet 80.2 sahne SOTA (sızıntı tavanı; val testten zor olduğu için tutucu). Alt: yalnız patoloji ('öğreniyor'; aşama 2 ile aynı). CFT replikasyonu (68.2 ±2.0, Guo vd. 2024 T1) K5'te kilitli testte BİR KEZ okunur."
+    }
+   ]
+  }
+ },
+ "ozel_kurallar": [
+  {
+   "tur": "capraz_tavan",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft",
+   "metrik": "val_map50__ir_karartma",
+   "referans": "yolov8_rgb",
+   "referans_metrik": "val_map50",
+   "en_cok": 2.0,
+   "seviye": "UYARI",
+   "kaynak": "§6 tavan kuralı 1 (IR kararmasında füzyon ≤ RGB-only YOLOv8 + 2). UYARI düzeyi: CFT (yolov5l, COCO ön-eğitimli, 206M param) ile YOLOv8n (ön-eğitimsiz, 3M) aynı omurga değil; aşılırsa İNCELE (bozulma CFT girdisine uygulanıyor mu?)"
+  },
+  {
+   "tur": "capraz_tavan",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft",
+   "metrik": "val_map50__rgb_karartma",
+   "referans": "yolov8_ir",
+   "referans_metrik": "val_map50",
+   "en_cok": 2.0,
+   "seviye": "UYARI",
+   "kaynak": "§6 tavan kuralı 1 (RGB kararması ↔ IR-only); UYARI gerekçesi yukarıdaki gibi"
+  },
+  {
+   "tur": "metrik_aralik",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft",
+   "metrik": "val_rpc",
+   "alt": 0.0,
+   "ust": 0.95,
+   "seviye": "UYARI",
+   "kaynak": "Michaelis vd. 2019: standart dedektörler bozulmada temizin %30-60'ına iner; dropout'suz CFT'nin 8 senaryo ortalamasında %95 üstü tutması beklenmez"
+  }
+ ],
+ "_degisiklik_gunlugu": [
+  "2026-12-07 (şef, KULLANICI KARARI; koşumdan önce): aşama 3 aralik [66.2,70.2] ve ikincil val_map5095 [40,45] (test-türevli) KALDIRILDI → aralik [5,80.2] (patoloji+tavan). Replikasyon K5'te testte. Önceki sürüm: kuyruk/k3-cft.beklenti.ONCEKI-2026-12-07.json"
+ ]
+}

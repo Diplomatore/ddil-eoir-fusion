@@ -1,0 +1,46 @@
+{
+ "rakip": "damsdet",
+ "mod": "test",
+ "seed": 0,
+ "bozulma_seed": 0,
+ "cihaz_istek": "gpu",
+ "bolum": "<WS>\\data\\ood\\llvip\\test",
+ "n_kare": 0,
+ "paddle_python": "<WS>\\env\\.venv-paddle\\Scripts\\python.exe",
+ "repo_commit": "faeed361a0ff668550339fcf48a3b4eeeb128eb8",
+ "agirlik": "rakip/agirliklar/damsdet/m3fd_best_model.pdparams (yayımlı, eğitimsiz)",
+ "varyant": "damsdet_llvip-test",
+ "baslangic": "2026-12-09T23:56:59",
+ "geometri": "ortak",
+ "senaryolar": [
+  "temiz",
+  "rgb_karartma",
+  "ir_karartma",
+  "paket_kaybi_p30",
+  "paket_kaybi_p50",
+  "gurultu",
+  "bulaniklik",
+  "sis",
+  "ir_kontrast_kaybi"
+ ],
+ "veri": "llvip",
+ "kilit_belirteci": {
+  "acan": "sef",
+  "zaman": "2026-12-09T14:21:11",
+  "finalist_sha256": {
+   "k5-finalistler.md": "c0415fcd0ce5ffd5c15a5a4fa1d84388dd8175682adc4d27b9951240e41d1c61",
+   "k5-finalistler.json": "1a72aa13c74048b2a637191e16b91d44047753aaad7f1918a8c9545099e1b247",
+   "k5_modeller.py": "f7f9774b0e75622054ae53c84a3f31ba6fe0df31e1f1f4beba0607751bb165bd"
+  },
+  "not": "K5 test kilidi açıldı; finalist listesi bu sha ile donduruldu (deney-sozlesmesi D1)"
+ },
+ "fp_kurali": {
+  "surum": "k5-ood-fppi-v1 (2026-12-09)",
+  "kategoriler": [
+   0
+  ],
+  "yoksay_sayisi": 0
+ },
+ "bitis": "2026-12-10T02:11:53",
+ "toplam_sn": 8094.4
+}

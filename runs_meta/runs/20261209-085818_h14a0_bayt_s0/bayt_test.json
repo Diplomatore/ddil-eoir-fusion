@@ -1,0 +1,39 @@
+{
+ "kart": "hipotezler/H14.md",
+ "baslangic": "2026-12-09T08:58:19",
+ "yeni_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "onceki_sha256": "5866d01fa1567bd612b2cdf2a40a457ad8679b1b3791543b151cda2087d6365d",
+ "yeni_ek_surum": "bozulma-ek-dolgu-v2 (2026-12-09; v1 gri/satir bayt-aynı + H14 zaman)",
+ "onceki_ek_surum": "bozulma-ek-dolgu-v1 (2026-12-08)",
+ "ana_surum_ayni": true,
+ "v1_ek_korundu": true,
+ "h11_hepsi_ayni": true,
+ "senaryolar_ayni": true,
+ "n_kare": 420,
+ "sayim": {
+  "ana_ayni": 3780,
+  "ana_farkli": 0,
+  "h11_ayni": 1680,
+  "h11_farkli": 0,
+  "T_ihlal": 0,
+  "T_denetlenen": 840,
+  "dolgu_modulu_ayni": 3360,
+  "dolgu_modulu_farkli": 0
+ },
+ "ornek_hata": [],
+ "T_komsu_farki": {
+  "paket_kaybi_p30_zaman": {
+   "kayip_piksel": 75192320,
+   "kayip_piksel_degisen": 65052723,
+   "degisen_oran": 0.8651511617143879
+  },
+  "paket_kaybi_p50_zaman": {
+   "kayip_piksel": 131921920,
+   "kayip_piksel_degisen": 114513562,
+   "degisen_oran": 0.8680404439231933
+  }
+ },
+ "komsu_esleme_sha256": "1d9a620e47ce54941c51e3141b1b089c8cbf333602395cca79b31b28010e1652",
+ "sure_sn": 118.7,
+ "gecti": true
+}

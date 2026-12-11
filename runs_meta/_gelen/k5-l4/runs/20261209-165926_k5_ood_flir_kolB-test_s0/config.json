@@ -1,0 +1,30 @@
+{
+  "run_id": "20261209-165926_k5_ood_flir_kolB-test_s0",
+  "varyant": "k5_ood_flir_kolB-test",
+  "seed": "0",
+  "etiket": "K5 OOD sıfır-atış flir kolB s0 · 1013 × 9 ana senaryo (katman A)",
+  "ebeveyn": "20261207-230312_cft_ft20_s0",
+  "hipotez": null,
+  "kuyruk": "k5-l4",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "sabit_sn": 1800
+  },
+  "komut": [
+    "python",
+    "scripts/k5/k5_degerlendir.py",
+    "model",
+    "--model",
+    "kolB_s0",
+    "--veri",
+    "flir",
+    "--cihaz",
+    "cuda:0",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261209-165926_k5_ood_flir_kolB-test_s0"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-09T16:59:27",
+  "makine": "ed4879341d4a"
+}

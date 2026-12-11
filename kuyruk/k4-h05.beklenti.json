@@ -1,0 +1,816 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-08 11:14; hipotezler/H05.md mtime'ından (2026-12-08 10:56) SONRA, kuyruk k4-h05 hiç başlatılmadan ÖNCE; üretici varyantlar/h05_dilim_dropout/beklenti_uret.py, değerler ebeveyn H01'in metrics.json'larından formülle). Kaynak: H05.md 's0 kapısı', 'Literatürde görülmemiş kadar iyi eşiği' (a)–(f), 'Öldürme kuralı' (i)–(vi), 'Yan etkiler' (param, plasebo denetimi) ve uygulama notu (duman birim testleri). Aşama eşlemesi (H02/H04 deseni): 1 = Colab duman (yolov8_dual_md_dilim_duman, m3fd_duman, 2 ep, 320); 2 = s0 tam (sahne, 100 ep) = KARTIN s0 KAPISI; 3 = s1, s2 tam. KAPI METRİĞİ ('metrik') = val_map50_paket_ort = kartın ANA metriği. Ebeveyn H01 bu kuyrukta YOK (k4-h01'de) → yerleşik 'yon_vs'/'tavan' kullanılamaz; s0 kapısı H01 s0 değerlerinden sabit sınırlara çevrildi (ebeveyn_degerleri.s0; kart: 'Δ_s0 ... H01 s0'a göre'). KURAL AYRIMI (tur-1 dersi, H02 ile aynı): seed-başı tanımlı kurallar (s0 kapısı; n=1'de tavanlar s0-eşli; tavan (a) 'herhangi bir seed'de'; param; plasebo sayaçları; epoch süresi) beklenti_kontrol'de. Δ̄ (seed-ortalaması farkı) tanımlı tavanlar (b),(d),(e),(f) ve ortalama tanımlı (c) ile öldürme kuralları YALNIZ ozel_kurallar'da (scripts/beklenti_ozel.py; esli_fark / esli_fark_fark / esli_oran seed-eşli, ebeveyn k4-h01, tek-modalite k3-yolo-v3; defter hücre 6: --kuyruklar k4-h05,k4-h01,k3-yolo-v3). Aşama 2 ozel kuralları s0 kapısının seed-eşli ÇAPRAZ DENETİMİDİR (yerleşik kapıyla aynı eşikler, gerçek H01 s0 metriğinden). Aşama 3 son aşamadır: kuyruk.py ondan sonra kapı koşmaz; aşama 3 kuralları tahlilciye kırmızı bayrak / öldürme girdisidir, TUT/ÖLDÜR/İNCELE kararı deney-tahlilci'de. Tavan (f) (Δ̄p30 − Δ̄p50 > +3) s0'da yerleşik kapıda metrics.json'daki val_map50_paket_p30_eksi_p50 (= p30 − p50, yalnız H05 kolu yazar) ile: Δ_s0p30 − Δ_s0p50 = (p30 − p50)_H05 − (p30 − p50)_H01s0 ≤ 3 ⇔ val_map50_paket_p30_eksi_p50 ≤ 3 + (p30 − p50)_H01s0. 'Ebeveynden gerçekten farklı' (plasebo): md_oran_rgb_blok / md_oran_ir_blok > 0 (blok modu devrede; sayaçlar egitim/md_sayim.json → metrics.json) + s0 alt sınırı Δ_s0(paket) ≥ +0.8. Temiz görüntüler ve bozulan görüntü kümesi H01 ile birebir aynı (birim_test T1: H01 s0/s1/s2 md_sayim 100 ep eşleşti).",
+ "metrik": "val_map50_paket_ort",
+ "yon": "max",
+ "ebeveyn_degerleri": {
+  "kaynak": "runs/20261207-044840_yolov8_dual_md_s0, runs/20261207-054530_yolov8_dual_md_s1, runs/20261207-064208_yolov8_dual_md_s2 (metrics.json; kuyruk k4-h01, L4); kart H05.md s0 kapısı satırı",
+  "s0": {
+   "val_map50_paket_ort": 22.296860451401738,
+   "val_map50__paket_kaybi_p30": 23.277855840365305,
+   "val_map50__paket_kaybi_p50": 21.31586506243817,
+   "val_map50_karartma_ort": 26.61897761490173,
+   "val_map50__ir_karartma": 22.48689454760467,
+   "val_map50__rgb_karartma": 30.751060682198794,
+   "val_map50": 35.28436204496438,
+   "val_map50_ddil_ort": 24.457919033151732,
+   "val_map50_bozulma_ort": 21.376134416224964,
+   "val_map50_foto_ort": 18.294349799298203,
+   "val_map50_gorulmemis_ort": 19.628520016666048,
+   "val_tutma__paket_kaybi_p30": 0.6597216016177742,
+   "val_tutma__paket_kaybi_p50": 0.6041164931726538,
+   "epoch_sure_sn": 30.74,
+   "gecikme_ms": 11.089760499999102,
+   "param_sayisi": 4362434,
+   "paket_p30_eksi_p50": 1.9619907779271344
+  },
+  "s1": {
+   "val_map50_paket_ort": 20.889771668173232,
+   "val_map50__paket_kaybi_p30": 21.825827291259113,
+   "val_map50__paket_kaybi_p50": 19.95371604508735,
+   "val_map50_karartma_ort": 26.552030291231706,
+   "val_map50__ir_karartma": 22.067399576104865,
+   "val_map50__rgb_karartma": 31.036661006358546,
+   "val_map50": 36.270862504683336,
+   "val_map50_ddil_ort": 23.720900979702467,
+   "val_map50_bozulma_ort": 21.016244279644603,
+   "val_map50_foto_ort": 18.311587579586735,
+   "val_map50_gorulmemis_ort": 19.170982275782237,
+   "val_tutma__paket_kaybi_p30": 0.6017454723730635,
+   "val_tutma__paket_kaybi_p50": 0.550130729383976,
+   "epoch_sure_sn": 30.84,
+   "gecikme_ms": 11.685729999953764,
+   "param_sayisi": 4362434,
+   "paket_p30_eksi_p50": 1.8721112461717624
+  },
+  "s2": {
+   "val_map50_paket_ort": 21.686154439103632,
+   "val_map50__paket_kaybi_p30": 23.0179976447801,
+   "val_map50__paket_kaybi_p50": 20.35431123342717,
+   "val_map50_karartma_ort": 26.980860598371383,
+   "val_map50__ir_karartma": 22.57319097339155,
+   "val_map50__rgb_karartma": 31.388530223351214,
+   "val_map50": 33.548746893178574,
+   "val_map50_ddil_ort": 24.33350751873751,
+   "val_map50_bozulma_ort": 20.97157057229498,
+   "val_map50_foto_ort": 17.60963362585246,
+   "val_map50_gorulmemis_ort": 18.968473896936185,
+   "val_tutma__paket_kaybi_p30": 0.6861060330530653,
+   "val_tutma__paket_kaybi_p50": 0.6067085396136148,
+   "epoch_sure_sn": 31.05,
+   "gecikme_ms": 11.767375500312482,
+   "param_sayisi": 4362434,
+   "paket_p30_eksi_p50": 2.6636864113529306
+  },
+  "ort_3seed": {
+   "epoch_sure_sn": 30.876666666666665,
+   "gecikme_ms": 11.514288666755116,
+   "val_map50_paket_ort": 21.6242621862262,
+   "val_map50_ddil_ort": 24.170775843863904,
+   "val_map50": 35.03465714760876,
+   "val_map50_karartma_ort": 26.717289501501607,
+   "val_map50_bozulma_ort": 21.121316422721517
+  },
+  "std_3seed": {
+   "val_map50_paket_ort": 0.7055832333584411,
+   "val_map50": 1.3781301652681508,
+   "val_map50_ddil_ort": 0.3945378325115512
+  },
+  "MDE_paket": {
+   "deger": 2.15,
+   "hesap": 2.1449730294096607,
+   "formul": "max(1.3, 3.04 · σ_paket(H01, n=3)) = max(1.3, 3.04 · 0.7056 = 2.1450) → kart 2.15",
+   "kaynak": "H05.md 'Öldürme kuralı' (H02 kartındaki formülün aynısı; H01 seed değerleri 22.297 / 20.890 / 21.686); karar kuralı (i) — deney-tahlilci uygular, kapı değil (ozel_kurallar'da UYARI)"
+  },
+  "tek_modalite_ort_3seed": {
+   "yolov8_rgb.val_map50": 25.881571696323313,
+   "yolov8_ir.val_map50": 31.83386712329117,
+   "kaynak": "k3-yolo-v3; H05.md tavan (c) 27.88 = RGB-only + 2, 33.83 = IR-only + 2"
+  },
+  "param_sayisi": {
+   "deger": 4362434,
+   "kaynak": "H05.md 'Yan etkiler': değişmemeli (mimari H01 ile aynı); yerel duman 20261208-110921_yolov8_dual_md_dilim_duman_yerel_s0"
+  }
+ },
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN (Colab L4) — yeni kol (yolov8_dual_md_dilim → varyantlar/h05_dilim_dropout/egit.py DilimTrainer) Colab ortamında çalışıyor mu; metrics.json standart şemada, türetilmiş + md_* alanları var, test_ anahtarı yok (rakip_kos assert), param 4.362.434, blok modu devrede. 2 epoch'ta mAP ≈ 0 beklenir. Maskeler yalnız (seed, epoch, batch, B, H, W)'ye bağlı → Colab dumanı yerel dumanla aynı sayımları verir (yerel: rgb_tam 0.0625, rgb_blok 0.1016, ir_tam 0.0938, ir_blok 0.0547, blok piksel 0.428). n=128 → oran sınırları mekanik (geniş).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde); 2 epoch'ta ~0 (yerel duman 0.00)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4362434,
+     "ust": 4362434,
+     "kaynak": "H05.md 'Yan etkiler' (değişmemeli)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_rgb_tam",
+     "alt": 0.02,
+     "ust": 0.15,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': rgb_tam ≈ 0.075 (u bandı genişliği). Duman n=128 (σ ≈ 0.023) → mekanik sınır."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_rgb_blok",
+     "alt": 0.02,
+     "ust": 0.15,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': rgb_blok ≈ 0.075 (u bandı genişliği). Duman n=128 (σ ≈ 0.023) → mekanik sınır."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ir_tam",
+     "alt": 0.02,
+     "ust": 0.15,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': ir_tam ≈ 0.075 (u bandı genişliği). Duman n=128 (σ ≈ 0.023) → mekanik sınır."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ir_blok",
+     "alt": 0.02,
+     "ust": 0.15,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': ir_blok ≈ 0.075 (u bandı genişliği). Duman n=128 (σ ≈ 0.023) → mekanik sınır."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_ikisi_birden",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H05.md 'Değişen tek şey': iki modalite asla birlikte bozulmaz"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_blok_piksel_orani_ort",
+     "alt": 0.2,
+     "ust": 0.6,
+     "kaynak": "H05.md 'Plasebo denetimi': blok modunda sıfırlanan piksel oranı ort ≈ 0.4 (= E[q], q ~ U(0.2, 0.6); birim_test T3 sentetik 20k: 0.4007). Duman n=128 (σ ≈ 0.023) → mekanik sınır."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50_paket_p30_eksi_p50",
+     "alt": -100.0,
+     "ust": 100.0,
+     "kaynak": "mekanik: tavan (f) için türetilmiş alan yazılıyor"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "ÖN-UÇUŞ = s0 TAM KOŞUM (sahne, 100 ep) = H05.md 's0 kapısı' AYNEN, H01 s0'a göre (seed-eşli Δ_s0): Δ_s0(paket ort.) ≥ +0.8, Δ_s0(karartma ort.) ≥ −3.0, Δ_s0(temiz) ≥ −2.0, tavan bayrağı (a)–(f) yok (n=1'de s0-eşli), epoch_sure_sn ≤ 1.25 × 30.74. H01 s0 değerleri sabit sınırlara çevrildi. Ek: param ve plasebo sayaçları (blok modu devrede, oranlar ≈ 0.075, ikisi birden 0, blok piksel ≈ 0.4, tam genişlik bant < %1). İHLAL → kuyruk DURUR (s1/s2 başlamaz); kart: s0 koşulu → ÖLDÜR (n=1, erken durdurma), tavan bayrağı → İNCELE (teşhis) — kararı deney-tahlilci yazar. Kartın risk notu (kural DEĞİŞMEDİ): temiz koşulu H01 temiz σ 1.38 yüzünden gürültülü, gerçek etki sıfırken rastgele kalma ≈ %9–15.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_dual_md_dilim",
+     "alt": 23.09686045140174,
+     "ust": 30.296860451401738,
+     "kaynak": "ALT: H05.md s0 kapısı Δ_s0(paket ort.) ≥ +0.8 → H01 s0 22.296860 + 0.8 (kart: tek-seed paket farkı σ ≈ 1.0; etki +2.5 ise geçme ≈ %96, sıfırsa ≈ %21). ÜST: tavan (b) Δ paket > +8.0 (n=1'de s0-eşli; GF paket açığı 4.90 × 1.6; HA-MLPD en büyük göreli etki ≈ +7.6)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50_karartma_ort",
+     "alt": 23.61897761490173,
+     "ust": 100.0,
+     "kaynak": "H05.md s0 kapısı Δ_s0(karartma ort.) ≥ −3.0 → H01 s0 26.618978 − 3.0"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50",
+     "alt": 33.28436204496438,
+     "ust": 38.28436204496438,
+     "kaynak": "ALT: H05.md s0 kapısı Δ_s0(temiz) ≥ −2.0 → H01 s0 35.284362 − 2.0. ÜST: tavan (d) Δ temiz > +3 (n=1'de s0-eşli)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50_ddil_ort",
+     "alt": 0.0,
+     "ust": 29.457919033151732,
+     "kaynak": "H05.md tavan (e) Δ DDIL > +5.0 (n=1'de s0-eşli) → H01 s0 24.457919 + 5.0"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50_paket_p30_eksi_p50",
+     "alt": -100.0,
+     "ust": 4.961990777927134,
+     "kaynak": "H05.md tavan (f) Δp30 − Δp50 > +3 (n=1'de s0-eşli) ⇔ (p30 − p50)_H05 > 3 + (p30 − p50)_H01s0 = 3 + 1.961991"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p30",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "H05.md tavan (a): herhangi bir seed'de val_tutma__paket_kaybi_p30 > 0.95 (cipa §6 kural 2; H01 en çok 0.66)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "H05.md tavan (a): herhangi bir seed'de val_tutma__paket_kaybi_p50 > 0.95 (cipa §6 kural 2)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50__ir_karartma",
+     "alt": 0.0,
+     "ust": 27.88,
+     "kaynak": "H05.md tavan (c): IR karartma > 27.88 (RGB-only + 2; cipa §6 kural 1; H01 kartıyla aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50__rgb_karartma",
+     "alt": 0.0,
+     "ust": 33.83,
+     "kaynak": "H05.md tavan (c): RGB karartma > 33.83 (IR-only + 2; cipa §6 kural 1)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 38.425,
+     "kaynak": "H05.md s0 kapısı epoch_sure_sn ≤ 1.25 × H01 s0 30.74 = 38.425 (kart gösterimi 38.4)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4362434,
+     "ust": 4362434,
+     "kaynak": "H05.md 'Yan etkiler' (değişmemeli: 4.362.434)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_rgb_tam",
+     "alt": 0.065,
+     "ust": 0.085,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': rgb_tam ≈ 0.075 (u bandı genişliği). 100 ep ≈ 294.800 görüntü → σ ≈ 0.0005; sınır mekanik (yalnız uygulama hatasını yakalar)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_rgb_blok",
+     "alt": 0.065,
+     "ust": 0.085,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': rgb_blok ≈ 0.075 (u bandı genişliği). 100 ep ≈ 294.800 görüntü → σ ≈ 0.0005; sınır mekanik (yalnız uygulama hatasını yakalar)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ir_tam",
+     "alt": 0.065,
+     "ust": 0.085,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': ir_tam ≈ 0.075 (u bandı genişliği). 100 ep ≈ 294.800 görüntü → σ ≈ 0.0005; sınır mekanik (yalnız uygulama hatasını yakalar)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ir_blok",
+     "alt": 0.065,
+     "ust": 0.085,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': ir_blok ≈ 0.075 (u bandı genişliği). 100 ep ≈ 294.800 görüntü → σ ≈ 0.0005; sınır mekanik (yalnız uygulama hatasını yakalar)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_ikisi_birden",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H05.md 'Değişen tek şey': iki modalite asla birlikte bozulmaz"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_blok_piksel_orani_ort",
+     "alt": 0.38,
+     "ust": 0.42,
+     "kaynak": "H05.md 'Plasebo denetimi': blok modunda sıfırlanan piksel oranı ort ≈ 0.4 (= E[q], q ~ U(0.2, 0.6); birim_test T3 sentetik 20k: 0.4007). 100 ep ≈ 294.800 görüntü → σ ≈ 0.0005; sınır mekanik (yalnız uygulama hatasını yakalar)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_temiz",
+     "alt": 0.68,
+     "ust": 0.72,
+     "kaynak": "H05.md 'Değişen tek şey': temiz oran 0.70 (H01 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_tam_genislik_bant_orani",
+     "alt": 0.0,
+     "ust": 0.01,
+     "kaynak": "H05.md uygulama notu duman birim testi (4): ≥16 ardışık tam-sıfır satır içeren blok görüntü oranı < %1 (640; birim_test T4 0.0020)"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — s1, s2 (sahne, 100 ep). Son aşama (kuyruk.py bundan sonra kapı koşmaz; defter hücre 6 bilgi amaçlı koşar). Burada YALNIZ seed-başı tanımlı kurallar: mekanik (sonlu, seed'ler farklı, koşum sayısı), tavan (a) (kart: 'herhangi bir seed'de'), param, plasebo sayaçları, epoch süresi patoloji tavanı. Tavanlar (b)–(f) ve öldürme (i)–(v) Δ̄ / ortalama üzerinden tanımlı → ozel_kurallar (aşama 3, s0+s1+s2, ebeveyn k4-h01). beklenti_kontrol yalnız bu aşamanın koşumlarını sayar (s0 aşama 2'de) → min_kosum 2 = toplam 3 seed. Seed-eşli Δ̄, t-testi, blok tutarlılığı, MDE ve ÖLDÜR/TUT/İNCELE kararı deney-tahlilci'de.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_dual_md_dilim",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "mekanik (metrik tanımı, yüzde). Δ̄ tavanı (b) bilerek burada DEĞİL → ozel_kurallar (3 seed, ebeveyn k4-h01)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p30",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "H05.md tavan (a): herhangi bir seed'de > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "H05.md tavan (a): herhangi bir seed'de > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4362434,
+     "ust": 4362434,
+     "kaynak": "H05.md 'Yan etkiler'; deterministik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_rgb_tam",
+     "alt": 0.065,
+     "ust": 0.085,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': rgb_tam ≈ 0.075 (u bandı genişliği). Her seed (100 ep)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_rgb_blok",
+     "alt": 0.065,
+     "ust": 0.085,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': rgb_blok ≈ 0.075 (u bandı genişliği). Her seed (100 ep)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ir_tam",
+     "alt": 0.065,
+     "ust": 0.085,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': ir_tam ≈ 0.075 (u bandı genişliği). Her seed (100 ep)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ir_blok",
+     "alt": 0.065,
+     "ust": 0.085,
+     "kaynak": "H05.md 'Değişen tek şey' + 'Plasebo denetimi': ir_blok ≈ 0.075 (u bandı genişliği). Her seed (100 ep)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_ikisi_birden",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H05.md 'Değişen tek şey': iki modalite asla birlikte bozulmaz"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_blok_piksel_orani_ort",
+     "alt": 0.38,
+     "ust": 0.42,
+     "kaynak": "H05.md 'Plasebo denetimi': blok modunda sıfırlanan piksel oranı ort ≈ 0.4 (= E[q], q ~ U(0.2, 0.6); birim_test T3 sentetik 20k: 0.4007). Her seed (100 ep)."
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_temiz",
+     "alt": 0.68,
+     "ust": 0.72,
+     "kaynak": "H05.md: temiz oran 0.70"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_tam_genislik_bant_orani",
+     "alt": 0.0,
+     "ust": 0.01,
+     "kaynak": "H05.md duman birim testi (4) (< %1)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 75,
+     "kaynak": "patoloji tavanı (k4-h01/k4-h02 ile aynı). Kartın 1.25× öldürme eşiği (v) ortalama üzerinden → ozel_kurallar"
+    }
+   ]
+  }
+ },
+ "ozel_kurallar": [
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_paket_ort",
+   "alt": 0.8,
+   "ust": 8.0,
+   "seedler": [
+    "0"
+   ],
+   "min_n": 1,
+   "eksik_seviye": "İHLAL",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md s0 kapısı Δ_s0(paket ort.) ≥ +0.8; tavan (b) ≤ +8 (s0-eşli)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_karartma_ort",
+   "alt": -3.0,
+   "seedler": [
+    "0"
+   ],
+   "min_n": 1,
+   "eksik_seviye": "İHLAL",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md s0 kapısı Δ_s0(karartma ort.) ≥ −3.0"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50",
+   "alt": -2.0,
+   "ust": 3.0,
+   "seedler": [
+    "0"
+   ],
+   "min_n": 1,
+   "eksik_seviye": "İHLAL",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md s0 kapısı Δ_s0(temiz) ≥ −2.0; tavan (d) ≤ +3 (s0-eşli)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_ddil_ort",
+   "ust": 5.0,
+   "seedler": [
+    "0"
+   ],
+   "min_n": 1,
+   "eksik_seviye": "İHLAL",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (e) Δ DDIL ≤ +5 (s0-eşli)"
+  },
+  {
+   "tur": "esli_fark_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50__paket_kaybi_p30",
+   "metrik2": "val_map50__paket_kaybi_p50",
+   "ust": 3.0,
+   "seedler": [
+    "0"
+   ],
+   "min_n": 1,
+   "eksik_seviye": "İHLAL",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (f) Δp30 − Δp50 ≤ +3 (s0-eşli)"
+  },
+  {
+   "tur": "esli_oran",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "epoch_sure_sn",
+   "ust": 1.25,
+   "seedler": [
+    "0"
+   ],
+   "min_n": 1,
+   "eksik_seviye": "İHLAL",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md s0 kapısı epoch_sure_sn ≤ 1.25 × H01 s0"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_paket_ort",
+   "ust": 8.0,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (b): Δ̄(paket ort.) > +8.0"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50",
+   "ust": 3.0,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (d): Δ̄(temiz) > +3 (tek seed farkı tetiklemez — tur-1 dersi)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_ddil_ort",
+   "ust": 5.0,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (e): Δ̄(DDIL) > +5.0"
+  },
+  {
+   "tur": "esli_fark_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50__paket_kaybi_p30",
+   "metrik2": "val_map50__paket_kaybi_p50",
+   "ust": 3.0,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (f) geometri tutarlılığı: Δ̄p30 − Δ̄p50 > +3"
+  },
+  {
+   "tur": "capraz_tavan",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "metrik": "val_map50__ir_karartma",
+   "referans": "yolov8_rgb",
+   "referans_metrik": "val_map50",
+   "en_cok": 2.0,
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (c) IR karartma > 27.88 = RGB-only + 2 (ortalamalar; referans k3-yolo-v3)"
+  },
+  {
+   "tur": "capraz_tavan",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "metrik": "val_map50__rgb_karartma",
+   "referans": "yolov8_ir",
+   "referans_metrik": "val_map50",
+   "en_cok": 2.0,
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (c) RGB karartma > 33.83 = IR-only + 2 (ortalamalar; referans k3-yolo-v3)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "metrik": "val_tutma__paket_kaybi_p30",
+   "ust": 0.95,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (a): herhangi bir seed'de > 0.95"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "metrik": "val_tutma__paket_kaybi_p50",
+   "ust": 0.95,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "İHLAL",
+   "kaynak": "H05.md tavan (a): herhangi bir seed'de > 0.95"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_paket_ort",
+   "alt": 2.15,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "UYARI",
+   "kaynak": "H05.md ÖLDÜR (i): Δ̄(paket ort.) < MDE_paket 2.15 (formül ebeveyn_degerleri.MDE_paket)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_ddil_ort",
+   "alt": 0.0,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "UYARI",
+   "kaynak": "H05.md ÖLDÜR (ii): Δ̄(DDIL) < 0"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_karartma_ort",
+   "alt": -2.0,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "UYARI",
+   "kaynak": "H05.md ÖLDÜR (iii): Δ̄(karartma ort.) < −2.0 (eşit bütçe bedelinin üst sınırı)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50",
+   "alt": -1.0,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "UYARI",
+   "kaynak": "H05.md ÖLDÜR (iv): Δ̄(temiz) < −1.0 (koruma)"
+  },
+  {
+   "tur": "esli_oran",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "epoch_sure_sn",
+   "ust": 1.25,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "UYARI",
+   "kaynak": "H05.md ÖLDÜR (v): epoch_sure_sn > 1.25 × H01"
+  },
+  {
+   "tur": "esli_oran",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "gecikme_ms",
+   "ust": 1.5,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "UYARI",
+   "kaynak": "H05.md ÖLDÜR (v): gecikme_ms > 1.5 × H01"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "referans": "yolov8_dual_md",
+   "metrik": "val_map50_bozulma_ort",
+   "alt": 0.0,
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "min_n": 3,
+   "eksik_seviye": "UYARI",
+   "seviye": "UYARI",
+   "kaynak": "H05.md TUT koşulu Δ̄(mPC) ≥ 0 (bilgi; durma sayacı: mPC < +1.0 → konu.md K5 kuralı)"
+  },
+  {
+   "tur": "metrik_aralik",
+   "asamalar": [
+    2,
+    3
+   ],
+   "varyant": "yolov8_dual_md_dilim",
+   "metrik": "param_sayisi",
+   "alt": 4362434,
+   "ust": 4362434,
+   "seviye": "İHLAL",
+   "kaynak": "H05.md 'Yan etkiler' (değişmemeli)"
+  }
+ ],
+ "_degisiklik_gunlugu": [
+  "2026-12-08 11:14 (deney-yürütücü): ilk ön-kayıt; kuyruk k4-h05 (4 satır: a1 duman, a2 s0, a3 s1+s2) ile birlikte, hiçbir k4-h05 koşumu yokken. Kuru doğrulama: varyantlar/h05_dilim_dropout/beklenti_kuru_test.py."
+ ]
+}

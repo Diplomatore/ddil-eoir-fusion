@@ -1,0 +1,455 @@
+{
+ "kart": "hipotezler/H15.md",
+ "boru": "cft",
+ "zaman": "2026-12-09T10:01:08",
+ "n_kare": 420,
+ "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+ "ffmpeg_surum": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+ "x264_cekirdek": "x264 - core 165 r3223 0480cb0",
+ "kol_z": {
+  "secim": "Z-a",
+  "kendi_agac": "Z-a",
+  "zorla": "Z-a",
+  "gerekce": "varsayılan -ec guess_mvs+deblock: zamansal pay 0.573 ≥ 0.5",
+  "istatistik": {
+   "Za": {
+    "mb": 401360,
+    "zamansal": 230107,
+    "mb_ilk_haric": 391840,
+    "zamansal_ilk_haric": 230107,
+    "pay": 0.5733182180586007,
+    "pay_ilk_haric": 0.5872473458554512,
+    "kare_pay_dagilim": {
+     "n": 820,
+     "ort": 0.5877847101238869,
+     "q10": 0.085,
+     "q50": 0.8075,
+     "q90": 0.99,
+     "tam_zamansal_kare": 21,
+     "tam_uzamsal_kare": 8
+    }
+   },
+   "Zb": {
+    "mb": 401360,
+    "zamansal": 329988,
+    "mb_ilk_haric": 391840,
+    "zamansal_ilk_haric": 329988,
+    "pay": 0.8221746063384493,
+    "pay_ilk_haric": 0.8421498570845243,
+    "kare_pay_dagilim": {
+     "n": 820,
+     "ort": 0.8359241797328688,
+     "q10": 0.6232222222222222,
+     "q50": 0.8833333333333333,
+     "q90": 0.99,
+     "tam_zamansal_kare": 21,
+     "tam_uzamsal_kare": 0
+    }
+   }
+  },
+  "zamansal_mae_esik": 2.0,
+  "esik": 0.5
+ },
+ "ikinci_calisma": {
+  "kare": 420,
+  "ihlal": 0
+ },
+ "psnr_y": {
+  "rgb": {
+   "ort": 44.838011376328524,
+   "min": 43.131620446506446,
+   "max": 47.084247918200305
+  },
+  "ir": {
+   "ort": 46.33749566649685,
+   "min": 45.02488682271767,
+   "max": 47.94212581124966
+  }
+ },
+ "kare_bit": {
+  "rgb": {
+   "ort": 390874.09523809527,
+   "min": 135920,
+   "max": 770704
+  },
+  "ir": {
+   "ort": 183948.17142857143,
+   "min": 91760,
+   "max": 347376
+  }
+ },
+ "gercek_oranlar": {
+  "p30_rgb": {
+   "n_kare": 201,
+   "mb_kayip_orani": 0.2988628287135749,
+   "bayt_kayip_orani_kare_ort": 0.30400833134049526,
+   "bayt_kayip_orani_havuz": 0.302332257143847,
+   "paket_kayip_orani": 0.30228049491277936,
+   "dilim_basi_paket_ort": 1.7004001333777925,
+   "dilim_basi_paket_maks": 4,
+   "q_iid_esdeger": 0.19631963890853305
+  },
+  "p30_ir": {
+   "n_kare": 219,
+   "mb_kayip_orani": 0.2995433789954337,
+   "bayt_kayip_orani_kare_ort": 0.30049119096170407,
+   "bayt_kayip_orani_havuz": 0.3006994886773946,
+   "paket_kayip_orani": 0.30032602730386937,
+   "dilim_basi_paket_ort": 1.1314826113483831,
+   "dilim_basi_paket_maks": 2,
+   "q_iid_esdeger": 0.2734226857070853
+  },
+  "p50_rgb": {
+   "n_kare": 221,
+   "mb_kayip_orani": 0.5,
+   "bayt_kayip_orani_kare_ort": 0.4993521285837294,
+   "bayt_kayip_orani_havuz": 0.49992977052221327,
+   "paket_kayip_orani": 0.49929024043582954,
+   "dilim_basi_paket_ort": 1.7311534968210718,
+   "dilim_basi_paket_maks": 4,
+   "q_iid_esdeger": 0.35416124339292765
+  },
+  "p50_ir": {
+   "n_kare": 199,
+   "mb_kayip_orani": 0.5,
+   "bayt_kayip_orani_kare_ort": 0.49977267713045986,
+   "bayt_kayip_orani_havuz": 0.49883493089619674,
+   "paket_kayip_orani": 0.5010850132694649,
+   "dilim_basi_paket_ort": 1.1265971755211837,
+   "dilim_basi_paket_maks": 2,
+   "q_iid_esdeger": 0.4684765095876223
+  },
+  "p30_havuz": {
+   "bayt_kayip_orani_kare_ort": 0.3021743938572684,
+   "dilim_basi_paket_ort": 1.4032977537039988
+  },
+  "p50_havuz": {
+   "bayt_kayip_orani_kare_ort": 0.49955138849039454,
+   "dilim_basi_paket_ort": 1.4447188147204078
+  }
+ },
+ "gizleme_sayilari": {
+  "U": {
+   "kayipli_kare": 840,
+   "gizleme_satirli_kare": 840,
+   "DC_ort": 477.8095238095238,
+   "AC_ort": 477.8095238095238,
+   "MV_ort": 477.8095238095238,
+   "kare_tipi": [
+    "I"
+   ]
+  },
+  "Udb0": {
+   "kayipli_kare": 840,
+   "gizleme_satirli_kare": 840,
+   "DC_ort": 477.8095238095238,
+   "AC_ort": 477.8095238095238,
+   "MV_ort": 477.8095238095238,
+   "kare_tipi": [
+    "I"
+   ]
+  }
+ },
+ "basamak": {
+  "0": {
+   "p30": 102.78996973285187,
+   "p50": 103.95268879061948,
+   "ort": 103.4173238487505
+  },
+  "G": {
+   "p30": 48.47715670527731,
+   "p50": 48.55274748545969,
+   "ort": 48.51794229897218
+  },
+  "S": {
+   "p30": 7.415347925654974,
+   "p50": 8.193085514380236,
+   "ort": 7.834982294005872
+  },
+  "U": {
+   "p30": 3.1437148283624086,
+   "p50": 3.20247868977109,
+   "ort": 3.1754213270858522
+  },
+  "Udb0": {
+   "p30": 8.026930141311825,
+   "p50": 8.026449862600716,
+   "ort": 8.026671003195716
+  },
+  "Z": {
+   "p30": 3.5712333130119425,
+   "p50": 3.754005922842965,
+   "ort": 3.669849696982783
+  },
+  "kS": {
+   "p30": 102.83006481351215,
+   "p50": 104.00181312029774,
+   "ort": 103.46229073098404
+  }
+ },
+ "mae_ozgun": {
+  "0": {
+   "p30": 103.10030488190829,
+   "p50": 103.97285928974455,
+   "ort": 103.53658208582641
+  },
+  "G": {
+   "p30": 48.44678260439919,
+   "p50": 48.60202663697858,
+   "ort": 48.52440462068888
+  },
+  "S": {
+   "p30": 11.687412795078606,
+   "p50": 13.870214554767218,
+   "ort": 12.778813674922912
+  },
+  "U": {
+   "p30": 9.131087763818273,
+   "p50": 10.660942999161472,
+   "ort": 9.896015381489871
+  },
+  "Udb0": {
+   "p30": 9.99847782949081,
+   "p50": 11.33299276509649,
+   "ort": 10.66573529729365
+  },
+  "Z": {
+   "p30": 7.91506274780058,
+   "p50": 8.91450826756484,
+   "ort": 8.41478550768271
+  },
+  "kS": {
+   "p30": 103.10030488190829,
+   "p50": 103.97285928974455,
+   "ort": 103.53658208582641
+  },
+  "kT": {
+   "p30": 1.2253410390487212,
+   "p50": 1.267472989152258,
+   "ort": 1.2464070141004897
+  }
+ },
+ "duz_blok_payi": {
+  "0": {
+   "p30": 1.0,
+   "p50": 1.0,
+   "ort": 1.0
+  },
+  "G": {
+   "p30": 1.0,
+   "p50": 1.0,
+   "ort": 1.0
+  },
+  "S": {
+   "p30": 0.35586144179894186,
+   "p50": 0.3515104875283447,
+   "ort": 0.3536859646636432
+  },
+  "U": {
+   "p30": 0.3475663442460318,
+   "p50": 0.36820167233560086,
+   "ort": 0.35788400829081635
+  },
+  "Udb0": {
+   "p30": 1.0,
+   "p50": 1.0,
+   "ort": 1.0
+  },
+  "Z": {
+   "p30": 0.29437293320105823,
+   "p50": 0.3050284863945578,
+   "ort": 0.299700709797808
+  },
+  "kS": {
+   "p30": 1.0,
+   "p50": 1.0,
+   "ort": 1.0
+  },
+  "kT": {
+   "p30": 0.29623511904761907,
+   "p50": 0.2937992488662131,
+   "ort": 0.2950171839569161
+  }
+ },
+ "sizinti_payi": {
+  "S": {
+   "p30": 0.2856921709656085,
+   "p50": 0.2441933342781557,
+   "ort": 0.2649427526218821
+  },
+  "S_ozgun": {
+   "p30": 0.28018678803082286,
+   "p50": 0.24038099999114226,
+   "ort": 0.26028389401098256
+  },
+  "S_rgb": {
+   "p30": 0.27461186499144896,
+   "p50": 0.2408707489406019,
+   "ort": 0.2569417544529722
+  },
+  "S_dokulu": {
+   "p30": 0.16933896100659185,
+   "p50": 0.14497518744982923,
+   "ort": 0.15715707422821054
+  },
+  "U": {
+   "p30": 0.31451247119398973,
+   "p50": 0.27275910978540724,
+   "ort": 0.2936357904896985
+  },
+  "U_ozgun": {
+   "p30": 0.2996800939704585,
+   "p50": 0.2613115920847506,
+   "ort": 0.28049584302760455
+  },
+  "U_rgb": {
+   "p30": 0.2734909437189055,
+   "p50": 0.2473825824400273,
+   "ort": 0.2598180815325735
+  },
+  "U_dokulu": {
+   "p30": 0.18768243246375976,
+   "p50": 0.1614324232774948,
+   "ort": 0.17455742787062725
+  },
+  "Udb0": {
+   "p30": 0.29231180503885584,
+   "p50": 0.2570920954536328,
+   "ort": 0.27470195024624433
+  },
+  "Udb0_ozgun": {
+   "p30": 0.2791618667414159,
+   "p50": 0.24659447965384068,
+   "ort": 0.26287817319762835
+  },
+  "Udb0_rgb": {
+   "p30": 0.2595764531293187,
+   "p50": 0.23747115903653135,
+   "ort": 0.2479999839480248
+  },
+  "Udb0_dokulu": {
+   "p30": 0.16270098450476306,
+   "p50": 0.14434343666057817,
+   "ort": 0.15352221058267063
+  },
+  "Z": {
+   "p30": 0.3925177733944417,
+   "p50": 0.3663253167369378,
+   "ort": 0.3794215450656898
+  },
+  "Z_ozgun": {
+   "p30": 0.375068300169822,
+   "p50": 0.35081772235804043,
+   "ort": 0.36294301126393125
+  },
+  "Z_rgb": {
+   "p30": 0.3274169089628536,
+   "p50": 0.3085427306940404,
+   "ort": 0.31753256441923344
+  },
+  "Z_dokulu": {
+   "p30": 0.2692910726987276,
+   "p50": 0.25287052654169206,
+   "ort": 0.2610807996202098
+  },
+  "S_ir": {
+   "p50": 0.24788324060780093,
+   "p30": 0.2958617668597,
+   "ort": 0.27302031536657106
+  },
+  "U_ir": {
+   "p50": 0.30094108236494976,
+   "p30": 0.35216236627386155,
+   "ort": 0.3277771138866045
+  },
+  "Udb0_ir": {
+   "p50": 0.2788821806203637,
+   "p30": 0.32235658007911594,
+   "ort": 0.30165943775305926
+  },
+  "Z_ir": {
+   "p50": 0.43049592736749226,
+   "p30": 0.4522678818453513,
+   "ort": 0.44190276476139445
+  }
+ },
+ "bayrak": {
+  "b": [],
+  "c_yapisal": [],
+  "c_dis4": [
+   "342:c:p30/U: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "342:c:p30/Udb0: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "342:c:p50/U: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "342:c:p50/Udb0: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "c:342/p30/U: görüntü alanında ± 4 dışı kodek-temizle bit-eşit değil",
+   "c:342/p30/Udb0: görüntü alanında ± 4 dışı kodek-temizle bit-eşit değil",
+   "c:342/p50/U: görüntü alanında ± 4 dışı kodek-temizle bit-eşit değil",
+   "c:342/p50/Udb0: görüntü alanında ± 4 dışı kodek-temizle bit-eşit değil",
+   "343:c:p30/U: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "343:c:p30/Udb0: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "343:c:p50/U: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "343:c:p50/Udb0: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "c:343/p30/U: görüntü alanında ± 4 dışı kodek-temizle bit-eşit değil",
+   "c:343/p30/Udb0: görüntü alanında ± 4 dışı kodek-temizle bit-eşit değil",
+   "c:343/p50/U: görüntü alanında ± 4 dışı kodek-temizle bit-eşit değil",
+   "c:343/p50/Udb0: görüntü alanında ± 4 dışı kodek-temizle bit-eşit değil",
+   "344:c:p30/U: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "344:c:p30/Udb0: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "344:c:p50/U: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil",
+   "344:c:p50/Udb0: kayıp satırların ± 4 dışı kodek-temizle bit-eşit değil"
+  ],
+  "e": [
+   "e:U/p30: kayıp satırlarda |fark| ≤ 1 payı 0.315 > 0.3",
+   "e:Z/p30: kayıp satırlarda |fark| ≤ 1 payı 0.393 > 0.3",
+   "e:Z/p50: kayıp satırlarda |fark| ≤ 1 payı 0.366 > 0.3"
+  ],
+  "d_psnr": [],
+  "c_dis16": [],
+  "e_v2": [],
+  "n": {
+   "b": 0,
+   "c_dis4": 2616,
+   "e": 3,
+   "c_dis16": 0,
+   "e_v2": 0,
+   "c_yapisal": 0,
+   "c": 2616,
+   "d_psnr": 0
+  }
+ },
+ "c_teshis": {
+  "uzaklik": {
+   "-3": 5643,
+   "-2": 5709,
+   "-1": 5778,
+   "1": 5786,
+   "2": 5708,
+   "3": 5669,
+   "4": 1257,
+   "5": 1260,
+   "6": 196,
+   "7": 48
+  },
+  "dis4_maks_fark": 2,
+  "deblok_kapali_ihlal": 0,
+  "dis4_kare": 654,
+  "kayipli_kare": 840,
+  "aciklama": "Kartın (c) ±4 ölçüsü: Kol U kayıplı karelerin kod çözücü alanında (Y + kroma) kayıp satırların ± 4 dışı kodek-temizle bit-eşitliği. Teşhis: iki çözüm de '-skip_loop_filter all' ile (H.264 döngü-içi deblok kapalı) tekrarlanır; 'deblok_kapali_ihlal' = bu durumda bile kayıp satırların DIŞINDA (pay 0) fark olan kare sayısı (0 ise farkın tek kaynağı döngü-içi deblok). 'uzaklik' = farklı sağlam satırların en yakın kayıp satıra işaretli uzaklığı (+ aşağı) → satır sayısı; 'dis4_maks_fark' = ± 4 dışındaki en büyük |Y farkı|."
+ },
+ "gecti": 0,
+ "gecti_c_dis4_haric": 0,
+ "gecti_v2": 1,
+ "v2_olcut": {
+  "karar": "şef kararı 2026-12-09 (model değerlendirmesi görülmeden; kuyruk k4-h15-v2)",
+  "c": "deblok kapalı çözümde kayıp satırlar dışı bit-eşit + deblok açık çözümde ± 16 dışı bit-eşit",
+  "e": "pay_f ≤ pay_S + 0.15 VE dokulu pay_f ≤ 0.3 (f ∈ U, Z; p30 ve p50 ayrı)"
+ },
+ "tanimlar": {
+  "basamak": "H11 T5: kayıp bloğun üst/alt sınırında |satır farkı| ort. (yalnız komşusu sağlam sınırlar; düşen modalite dizisi, RGB'de üç kanal ortalaması)",
+  "mae_ozgun": "kayıp satırlarda doldurulmuş görüntü ile ÖZGÜN (model ölçeğinde, kodlanmamış) girdi arasındaki ort. mutlak fark",
+  "duz_blok_payi": "kayıp şeritteki 8×8 blokların iç varyansı ≤ 1 olanların payı (RGB: kanal başına varyansın en büyüğü); 'kT' = aynı blokların kodek-temiz çözümdeki payı",
+  "sizinti_payi": "kayıp satır piksellerinden kodek-temiz çözümüyle |fark| ≤ 1 olanların payı (tavan (e) > 0.30); '_ozgun' ekli = özgün girdiye karşı (betimleyici); 'S' = önceki-satır dolgusu aynı ölçüde ((e) v2 kontrolü)",
+  "q_iid_esdeger": "ort_s[1 − (1 − q)^n_s] = MB kayıp oranı; n_s = ⌈dilim baytı / 1400⌉ (RTP FU-A varsayımı)"
+ },
+ "sure_sn": 164.4
+}

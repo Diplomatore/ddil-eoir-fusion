@@ -1,0 +1,60 @@
+{
+ "model": "kolA_s0",
+ "kayit_surum": "k5-finalist-v1b (2026-12-09 ~14:30: OOD katman B kapsam dışı; model × seed listesi aynı)",
+ "run": "20261207-220321_cft_ft20_md_s0",
+ "rakip": "cft",
+ "grup": "H04",
+ "agirlik": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261207-220321_cft_ft20_md_s0/egitim/weights/last.pt",
+ "agirlik_sha256": "f49ad844c858de3b7ffe973ded784142c9b09fd727f65ec3a16dd880fdaafeec",
+ "veri": "flir",
+ "bolum": "/content/data/ood/flir/test",
+ "senaryolar": [
+  "temiz",
+  "rgb_karartma",
+  "ir_karartma",
+  "paket_kaybi_p30",
+  "paket_kaybi_p50",
+  "gurultu",
+  "bulaniklik",
+  "sis",
+  "ir_kontrast_kaybi"
+ ],
+ "bozulma_seed": 0,
+ "fp_kurali": {
+  "surum": "k5-ood-fppi-v1 (2026-12-09)",
+  "degerlendirilen_kategoriler": [
+   0,
+   1
+  ],
+  "yoksay_bolge_sayisi": 746,
+  "kural": "GT kategorisi dışı tahmin sayılmaz; iscrowd bölgesiyle kesişim/tespit-alanı ≥ 0.5 olan eşleşmemiş tahmin FP sayılmaz; crowd GT duyarlılık paydasına girmez (pycocotools ile aynı)"
+ },
+ "kilit_belirteci": {
+  "acan": "sef",
+  "zaman": "2026-12-09T14:21:11",
+  "finalist_sha256": {
+   "k5-finalistler.md": "c0415fcd0ce5ffd5c15a5a4fa1d84388dd8175682adc4d27b9951240e41d1c61",
+   "k5-finalistler.json": "1a72aa13c74048b2a637191e16b91d44047753aaad7f1918a8c9545099e1b247",
+   "k5_modeller.py": "f7f9774b0e75622054ae53c84a3f31ba6fe0df31e1f1f4beba0607751bb165bd"
+  },
+  "not": "K5 test kilidi açıldı; finalist listesi bu sha ile donduruldu (deney-sozlesmesi D1)"
+ },
+ "finalist_sha256": {
+  "k5-finalistler.md": "c0415fcd0ce5ffd5c15a5a4fa1d84388dd8175682adc4d27b9951240e41d1c61",
+  "k5-finalistler.json": "1a72aa13c74048b2a637191e16b91d44047753aaad7f1918a8c9545099e1b247",
+  "k5_modeller.py": "f7f9774b0e75622054ae53c84a3f31ba6fe0df31e1f1f4beba0607751bb165bd"
+ },
+ "rakip_degerlendir_sha256": "881ec9cbf2c049c076d9cc4b28956334cb057cced9c014c60de3f695994778fc",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "alt_kume_n": {},
+ "ek_coco": [
+  "cikar"
+ ],
+ "zaman": "2026-12-09T17:03:46",
+ "onyukleme": {
+  "isci": 3,
+  "onceden": 18233,
+  "dogrudan": 1
+ },
+ "sure_sn": 1004.5
+}

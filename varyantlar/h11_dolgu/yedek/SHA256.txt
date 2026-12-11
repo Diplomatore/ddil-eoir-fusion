@@ -1,0 +1,2 @@
+1ea6258a3d8e671294680e58f3b9ab608e7749ef07040ef3921b8441fefb4fee *bozulma_onceki.py
+33bdee3fabc7b968e0e1478fbaa4c55474dca5b7151f866f3c2bc5428dc0acc7 *rakip_degerlendir_onceki.py

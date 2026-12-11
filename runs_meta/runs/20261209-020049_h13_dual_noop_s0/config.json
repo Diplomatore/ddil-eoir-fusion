@@ -1,0 +1,31 @@
+{
+  "run_id": "20261209-020049_h13_dual_noop_s0",
+  "varyant": "h13_dual_noop",
+  "seed": "0",
+  "etiket": "H13 tanı: taban dual (dropout'suz) s0 kol noop × p30/p50 × 3 dolgu",
+  "ebeveyn": "20261206-145017_yolov8_dual_s0",
+  "hipotez": "H13",
+  "kuyruk": "k4-h13-v2",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "sabit_sn": 600,
+    "ilerleme_zorunlu_sn": 600
+  },
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h13_kahin_dolgu.py",
+    "degerlendir",
+    "--model",
+    "dual",
+    "--seed",
+    "0",
+    "--kol",
+    "noop",
+    "--run-dir",
+    "<WS>\\runs\\20261209-020049_h13_dual_noop_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-09T02:00:52",
+  "makine": "LAPTOP-SKK5GIC3"
+}

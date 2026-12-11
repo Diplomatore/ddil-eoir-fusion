@@ -1,0 +1,79 @@
+{
+ "kart": "hipotezler/H11.md",
+ "model": "h02_s0",
+ "ebeveyn_run": "20261208-051836_yolov8_dual_kapi_s0",
+ "rakip": "yolov8_dual",
+ "ek_modul": "varyantlar.h02_uzamsal_kapi.moduller",
+ "kume": "sifir",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "agirlik": "runs/20261208-051836_yolov8_dual_kapi_s0/egitim/weights/best.pt",
+ "agirlik_sha256": "dec2b20cdfa20b613ba8d652627d21aabe6025069a7d0d54c602d8846d634e31",
+ "referans_metrics": "<WS>\\runs\\20261208-051836_yolov8_dual_kapi_s0\\metrics.json",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": null,
+ "bozulma_sha256": "c60f6c749895764cd2c394e4746c53f9684070ee58f0d6b65224f92226ddf55f",
+ "bolum_dir": "data/m3fd_duman/train",
+ "mekanizma_tanim": "GT kutu merkezi (model girdi ölçeğinde y) düşen modalitenin kayıp 16-satır şeridinde mi; eşleme rakip_degerlendir.fp_say ile aynı (güven ≥ 0.25, IoU ≥ 0.5, sınıf-duyarlı açgözlü)",
+ "mekanizma_ham": {
+  "paket_kaybi_p30|ir": {
+   "gt_kayip": 68,
+   "tp_kayip": 17,
+   "gt_saglam": 153,
+   "tp_saglam": 78,
+   "fp_kayip": 1,
+   "fp_saglam": 30,
+   "kare": 30
+  },
+  "paket_kaybi_p30|rgb": {
+   "gt_kayip": 50,
+   "tp_kayip": 25,
+   "gt_saglam": 147,
+   "tp_saglam": 97,
+   "fp_kayip": 1,
+   "fp_saglam": 24,
+   "kare": 34
+  },
+  "paket_kaybi_p50|rgb": {
+   "gt_kayip": 124,
+   "tp_kayip": 62,
+   "gt_saglam": 93,
+   "tp_saglam": 55,
+   "fp_kayip": 3,
+   "fp_saglam": 15,
+   "kare": 35
+  },
+  "paket_kaybi_p50|ir": {
+   "gt_kayip": 105,
+   "tp_kayip": 30,
+   "gt_saglam": 96,
+   "tp_saglam": 42,
+   "fp_kayip": 6,
+   "fp_saglam": 13,
+   "kare": 29
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 66.04998589760753,
+   "ir_dustu": 41.20242165247461,
+   "n_rgb_dustu": 34,
+   "n_ir_dustu": 30
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 46.63425535837587,
+   "ir_dustu": 46.95704466151046,
+   "n_rgb_dustu": 35,
+   "n_ir_dustu": 29
+  }
+ },
+ "esleme": {
+  "denetlenen": 0,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-08T14:42:43",
+ "sure_sn": 14.2
+}

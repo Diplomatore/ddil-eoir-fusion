@@ -1,0 +1,79 @@
+{
+ "kart": "hipotezler/H11.md",
+ "model": "h01_s1",
+ "ebeveyn_run": "20261207-054530_yolov8_dual_md_s1",
+ "rakip": "yolov8_dual",
+ "ek_modul": null,
+ "kume": "sifir",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "agirlik": "runs/20261207-054530_yolov8_dual_md_s1/egitim/weights/best.pt",
+ "agirlik_sha256": "d41e636a0d1abfca9533be9dadc0066eddc893e7458ab4ee5e376d00e2855bfd",
+ "referans_metrics": "<WS>\\runs\\20261207-054530_yolov8_dual_md_s1\\metrics.json",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": null,
+ "bozulma_sha256": "5866d01fa1567bd612b2cdf2a40a457ad8679b1b3791543b151cda2087d6365d",
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "mekanizma_tanim": "GT kutu merkezi (model girdi ölçeğinde y) düşen modalitenin kayıp 16-satır şeridinde mi; eşleme rakip_degerlendir.fp_say ile aynı (güven ≥ 0.25, IoU ≥ 0.5, sınıf-duyarlı açgözlü)",
+ "mekanizma_ham": {
+  "paket_kaybi_p30|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 229,
+   "gt_saglam": 1538,
+   "tp_saglam": 596,
+   "fp_kayip": 52,
+   "fp_saglam": 208,
+   "kare": 201
+  },
+  "paket_kaybi_p30|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 113,
+   "gt_saglam": 1625,
+   "tp_saglam": 642,
+   "fp_kayip": 15,
+   "fp_saglam": 328,
+   "kare": 219
+  },
+  "paket_kaybi_p50|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 199,
+   "gt_saglam": 877,
+   "tp_saglam": 279,
+   "fp_kayip": 60,
+   "fp_saglam": 167,
+   "kare": 199
+  },
+  "paket_kaybi_p50|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 444,
+   "gt_saglam": 1269,
+   "tp_saglam": 469,
+   "fp_kayip": 130,
+   "fp_saglam": 151,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 25.825850313679993,
+   "ir_dustu": 19.36021855357992,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 19.867517317301843,
+   "ir_dustu": 21.201869089003843,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 0,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-08T23:10:45",
+ "sure_sn": 89.5
+}

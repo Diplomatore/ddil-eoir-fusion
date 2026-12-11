@@ -1,0 +1,273 @@
+{
+ "hipotez": "H04",
+ "kol": "A",
+ "varyant": "cft_ft20_md",
+ "p_d": 0.3,
+ "bolme": "sahne",
+ "seed": 2,
+ "epochs": 20,
+ "imgsz": 640,
+ "batch": 16,
+ "workers": 8,
+ "amp": "acik",
+ "hyp": "rakip/cft/data/hyp.scratch.yaml",
+ "noautoanchor": true,
+ "agirlik_secim": "son (last.pt)",
+ "ikincil_agirlik": "repo-fitness best.pt (yalnız kopya)",
+ "baslangic": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261207-170535_cft_s2/egitim/weights/best.pt",
+ "baslangic_run_id": "20261207-170535_cft_s2",
+ "baslangic_sha256": "d424f6b8442f3dcdfda95d491aca7057dcd4df6ec261f329a0e6035a615895c2",
+ "taban_kuyruk": "k3-cft-v2",
+ "bozulma": "hepsi",
+ "bozulma_seed": 0,
+ "cihaz": "cuda:0 / NVIDIA L4",
+ "torch": "2.5.1+cu121",
+ "veri": "/content/data",
+ "gorunum": {
+  "bolme": "sahne",
+  "veri": "/content/data",
+  "gorunum": "/content/gorunum",
+  "bolumler": {
+   "train": {
+    "kaynak": "/content/data/m3fd/sahne/train",
+    "n": 2948,
+    "imza": "42dccdcb4dcf",
+    "yeni_kuruldu": false,
+    "coco": "/content/data/m3fd/sahne/train/coco.json"
+   },
+   "val": {
+    "kaynak": "/content/data/m3fd/sahne/val",
+    "n": 420,
+    "imza": "601065cca201",
+    "yeni_kuruldu": false,
+    "coco": "/content/data/m3fd/sahne/val/coco.json"
+   }
+  },
+  "yaml": {
+   "dual": "/content/gorunum/rgbt/sahne/dual.yaml",
+   "rgb": "/content/gorunum/rgbt/sahne/rgb.yaml",
+   "ir": "/content/gorunum/rgbt/sahne/ir.yaml",
+   "cft": "/content/gorunum/cft/sahne/cft.yaml"
+  }
+ },
+ "yerel_calisma": "/content/calisma/20261208-020110_cft_ft20_md_s2",
+ "colab": true,
+ "baslangic_zamani": "2026-12-08T02:01:27",
+ "egit_betigi": "varyantlar/h04_cft_ince_ayar/egit.py",
+ "on_kapi": true,
+ "repo_commit": {
+  "cft": "fb591c9b163177c0e950db08e213e24ddc912d41"
+ },
+ "bitis": "2026-12-08T03:00:46",
+ "degerlendirilen_agirlik": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261208-020110_cft_ft20_md_s2/egitim/weights/last.pt",
+ "ikincil_best_pt": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261208-020110_cft_ft20_md_s2/egitim/weights/best.pt",
+ "degerlendirme_kosum_ayar": {
+  "rakip": "cft",
+  "bolme": "sahne",
+  "seed": 2,
+  "epochs": 100,
+  "imgsz": 640,
+  "batch": 16,
+  "workers": 8,
+  "amp": "acik",
+  "cache": "False",
+  "close_mosaic": null,
+  "bozulma": "hepsi",
+  "bozulma_seed": 0,
+  "cihaz": "cuda:0 / NVIDIA L4",
+  "torch": "2.5.1+cu121",
+  "veri": "/content/data",
+  "gorunum": {
+   "bolme": "sahne",
+   "veri": "/content/data",
+   "gorunum": "/content/gorunum",
+   "bolumler": {
+    "train": {
+     "kaynak": "/content/data/m3fd/sahne/train",
+     "n": 2948,
+     "imza": "42dccdcb4dcf",
+     "yeni_kuruldu": false,
+     "coco": "/content/data/m3fd/sahne/train/coco.json"
+    },
+    "val": {
+     "kaynak": "/content/data/m3fd/sahne/val",
+     "n": 420,
+     "imza": "601065cca201",
+     "yeni_kuruldu": false,
+     "coco": "/content/data/m3fd/sahne/val/coco.json"
+    }
+   },
+   "yaml": {
+    "dual": "/content/gorunum/rgbt/sahne/dual.yaml",
+    "rgb": "/content/gorunum/rgbt/sahne/rgb.yaml",
+    "ir": "/content/gorunum/rgbt/sahne/ir.yaml",
+    "cft": "/content/gorunum/cft/sahne/cft.yaml"
+   }
+  },
+  "yerel_calisma": "/content/calisma/20261208-020110_cft_ft20_md_s2",
+  "baslangic": "2026-12-08T02:54:12",
+  "colab": true,
+  "repo_commit": "fb591c9b163177c0e950db08e213e24ddc912d41",
+  "bitis": "2026-12-08T03:00:46"
+ },
+ "md_sayim": {
+  "p_d": 0.3,
+  "seed": 2,
+  "kanal_rgb": "0:3",
+  "kanal_ir": "3:6",
+  "epochlar": {
+   "0": {
+    "goruntu": 2948,
+    "rgb_sifir": 482,
+    "ir_sifir": 423,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "1": {
+    "goruntu": 2948,
+    "rgb_sifir": 452,
+    "ir_sifir": 401,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "2": {
+    "goruntu": 2948,
+    "rgb_sifir": 448,
+    "ir_sifir": 459,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "3": {
+    "goruntu": 2948,
+    "rgb_sifir": 431,
+    "ir_sifir": 409,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "4": {
+    "goruntu": 2948,
+    "rgb_sifir": 446,
+    "ir_sifir": 426,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "5": {
+    "goruntu": 2948,
+    "rgb_sifir": 404,
+    "ir_sifir": 451,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "6": {
+    "goruntu": 2948,
+    "rgb_sifir": 471,
+    "ir_sifir": 422,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "7": {
+    "goruntu": 2948,
+    "rgb_sifir": 456,
+    "ir_sifir": 444,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "8": {
+    "goruntu": 2948,
+    "rgb_sifir": 414,
+    "ir_sifir": 477,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "9": {
+    "goruntu": 2948,
+    "rgb_sifir": 450,
+    "ir_sifir": 438,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "10": {
+    "goruntu": 2948,
+    "rgb_sifir": 458,
+    "ir_sifir": 447,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "11": {
+    "goruntu": 2948,
+    "rgb_sifir": 399,
+    "ir_sifir": 426,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "12": {
+    "goruntu": 2948,
+    "rgb_sifir": 433,
+    "ir_sifir": 403,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "13": {
+    "goruntu": 2948,
+    "rgb_sifir": 484,
+    "ir_sifir": 444,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "14": {
+    "goruntu": 2948,
+    "rgb_sifir": 446,
+    "ir_sifir": 447,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "15": {
+    "goruntu": 2948,
+    "rgb_sifir": 429,
+    "ir_sifir": 437,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "16": {
+    "goruntu": 2948,
+    "rgb_sifir": 454,
+    "ir_sifir": 428,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "17": {
+    "goruntu": 2948,
+    "rgb_sifir": 437,
+    "ir_sifir": 442,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "18": {
+    "goruntu": 2948,
+    "rgb_sifir": 450,
+    "ir_sifir": 422,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "19": {
+    "goruntu": 2948,
+    "rgb_sifir": 444,
+    "ir_sifir": 434,
+    "ikisi": 0,
+    "batch": 185
+   }
+  },
+  "toplam": {
+   "goruntu": 58960,
+   "rgb_sifir": 8888,
+   "ir_sifir": 8680,
+   "ikisi": 0,
+   "batch": 3700
+  },
+  "oran": {
+   "rgb": 0.15074626865671642,
+   "ir": 0.14721845318860244,
+   "ikisi": 0.0
+  }
+ }
+}

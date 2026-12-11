@@ -1,0 +1,47 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-08; H02-tamamlama kolu, ONCELIK.md 'TUR 3+ KEŞİF PORTFÖYÜ' K.2 madde 3 ve K.7; hiçbir k4-h02b koşumu yokken). Kuyruk adı: ONCELIK K.4 'k4-h02-tamam' diyor, şef talimatıyla 'k4-h02b' (yalnız ad farkı). **H02'nin kararı (ÖLDÜR, n = 1, erken durdurma) DEĞİŞMEZ**; s1/s2 yalnız H06'nın etkileşim hücresi (I_kapı, I_oran) ve H09'un n = 3 tanı modeli için koşulur. H02 kartı ve k4-h02.beklenti.json değiştirilmedi. Satırlar k4-h02.jsonl'ün duman (aşama 1) ve s1/s2 (aşama 3) satırlarıyla komut, kural ve zaman sınırı bakımından BİREBİR aynı (yalnız etiket eki); seed kümesi H01 ile eşli {1, 2} (s0 k4-h02'de: runs/20261208-051836_yolov8_dual_kapi_s0). Aşama 1 duman (Colab, m3fd_duman 2 ep 320): paket yeni sürüme geçtiği için (rakip_kos.py'ye H06/H07 kolları eklendi; mevcut kollar bayt-aynı — geriye uyum testi) kolun Colab ortamında hâlâ aynı çalıştığının ucuz sağlaması (≈ 0.1 L4-sa); kurallar k4-h02 aşama 1 ile aynı. Aşama 3 = s1, s2 tam (sahne 100 ep). ONCELIK K.4: 'yalnız patoloji kuralları (rc 0, özdeşlik, md_sayim, kapı kancası). H02 kartının s0 kapısı uygulanmaz.' Aşama 3 son aşama → kuyruk.py sonrasında kapı koşmaz; kurallar tahlilciye girdi. md_sayim: H02 kolunun metrics.json'u md_ alanı yazmaz (mevcut kol çıktısı değiştirilmedi) → egitim/md_sayim.json tahlilde H01 s1/s2 ile bayt karşılaştırılır (H02 yerel duman: bayt-aynı). Tavanlar (H02 kartı (a)–(d)) ozel_kurallar'da 3 seed üzerinden (s0 k4-h02 + s1/s2 k4-h02b; ebeveyn k4-h01, taban k3-yolo-v3) — kırmızı bayrak niteliğinde (H06'nın H02 hücresi arızalı mı?), karar etkisi yok.",
+ "metrik": "val_map50_ddil_ort",
+ "yon": "max",
+ "ebeveyn_degerleri": {
+  "kaynak": "kuyruk/k4-h02.beklenti.json ebeveyn_degerleri (H01 3 seed, MDE, tek-modalite tabanları); H02 s0 runs/20261208-051836_yolov8_dual_kapi_s0/metrics.json",
+  "H02_s0": {"val_map50_ddil_ort": 22.33770404395226, "val_map50_paket_ort": 18.182768126323502, "val_map50": 35.01187025826804, "epoch_sure_sn": 31.86, "param_sayisi": 4491608},
+  "H01_ort_3seed": {"val_map50_ddil_ort": 24.170776, "val_map50": 35.034657, "val_map50_paket_ort": 21.624262, "epoch_sure_sn": 30.8767}
+ },
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN (Colab L4) — k4-h02 aşama 1 ile aynı kurallar: kol yeni paketle çalışıyor, standart şema, test_ yok, param 4.491.608, özdeşlik bit-eşit.",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "aralik", "alt": 0.0, "ust": 100.0, "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100]; 2 epoch'ta ~0 (k4-h02 dumanı)"},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4491608, "ust": 4491608, "kaynak": "H02.md 'Yan etkiler'; birim_test T2"},
+    {"tur": "ikincil_aralik", "metrik": "kapi_ozdeslik_maks_fark", "alt": 0.0, "ust": 0.0, "kaynak": "H02.md 'Değişen tek şey': w ≡ 1 başlangıcı bit-eşit"},
+    {"tur": "min_kosum", "n": 1}
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — s1, s2 (sahne, 100 ep). Patoloji: rc 0, sonlu, seed'ler farklı, param, özdeşlik, kapı kancası (mekanizma oranı yazıldı ve sonlu), epoch süresi patoloji tavanı. Yön/büyüklük kuralı YOK (karar değişmez).",
+   "kurallar": [
+    {"tur": "sonlu"},
+    {"tur": "farkli_seedler_farkli"},
+    {"tur": "min_kosum", "n": 2},
+    {"tur": "aralik", "varyant": "yolov8_dual_kapi", "alt": 0.0, "ust": 100.0, "kaynak": "mekanik (metrik tanımı, yüzde)"},
+    {"tur": "ikincil_aralik", "metrik": "param_sayisi", "alt": 4491608, "ust": 4491608, "kaynak": "H02.md 'Yan etkiler'; deterministik"},
+    {"tur": "ikincil_aralik", "metrik": "kapi_ozdeslik_maks_fark", "alt": 0.0, "ust": 0.0, "kaynak": "H02.md özdeşlik başlangıcı (her seed)"},
+    {"tur": "ikincil_aralik", "metrik": "val_kapi_orani_p3__paket_kaybi_p50", "alt": 0.0, "ust": 2.0, "kaynak": "kapı kancası takıldı ve oran tanımlı: w = 2σ(·) ∈ (0, 2) → oran ∈ (0, ∞); s0 0.988. Üst 2.0 yalnız kanca/maske arızası yakalayıcı (ONCELIK K.4 'kapı kancası')"},
+    {"tur": "ikincil_aralik", "metrik": "epoch_sure_sn", "alt": 1, "ust": 75, "kaynak": "patoloji tavanı (k4-h02 aşama 3 ile aynı)"}
+   ]
+  }
+ },
+ "ozel_kurallar": [
+  {"tur": "seed_aralik", "asamalar": [3], "varyant": "yolov8_dual_kapi", "metrik": "val_tutma__paket_kaybi_p50", "alt": 0.0, "ust": 0.95, "seviye": "İHLAL", "kaynak": "H02.md tavan (a) (cipa §6 kural 2), seed başına"},
+  {"tur": "seed_aralik", "asamalar": [3], "varyant": "yolov8_dual_kapi", "metrik": "val_tutma__paket_kaybi_p30", "alt": 0.0, "ust": 0.95, "seviye": "İHLAL", "kaynak": "H02.md tavan (a), seed başına"},
+  {"tur": "capraz_tavan", "asamalar": [3], "varyant": "yolov8_dual_kapi", "metrik": "val_map50__ir_karartma", "referans": "yolov8_rgb", "referans_metrik": "val_map50", "en_cok": 2.0, "seviye": "İHLAL", "kaynak": "H02.md tavan (b) IR karartma > RGB-only + 2 = 27.88; referans k3-yolo-v3"},
+  {"tur": "capraz_tavan", "asamalar": [3], "varyant": "yolov8_dual_kapi", "metrik": "val_map50__rgb_karartma", "referans": "yolov8_ir", "referans_metrik": "val_map50", "en_cok": 2.0, "seviye": "İHLAL", "kaynak": "H02.md tavan (b) RGB karartma > IR-only + 2 = 33.83; referans k3-yolo-v3"},
+  {"tur": "esli_fark", "asamalar": [3], "varyant": "yolov8_dual_kapi", "referans": "yolov8_dual_md", "metrik": "val_map50_ddil_ort", "seedler": ["0", "1", "2"], "ust": 8.0, "min_n": 3, "eksik_seviye": "UYARI", "seviye": "İHLAL", "kaynak": "H02.md tavan (c) Δ̄ DDIL > +8 (seed-eşli, s0 k4-h02 + s1/s2 k4-h02b; ebeveyn k4-h01)"},
+  {"tur": "esli_fark", "asamalar": [3], "varyant": "yolov8_dual_kapi", "referans": "yolov8_dual_md", "metrik": "val_map50", "seedler": ["0", "1", "2"], "ust": 3.0, "min_n": 3, "eksik_seviye": "UYARI", "seviye": "İHLAL", "kaynak": "H02.md tavan (d) Δ̄ temiz > +3 (cipa §6 kural 4)"},
+  {"tur": "esli_fark", "asamalar": [3], "varyant": "yolov8_dual_kapi", "referans": "yolov8_dual_md", "metrik": "val_map50", "seedler": ["0", "1", "2"], "alt": -3.0, "min_n": 3, "eksik_seviye": "UYARI", "seviye": "UYARI", "kaynak": "patoloji bilgisi: temiz çöküşü (ONCELIK K.1 's0 kapısı keşifte yalnız patoloji') — H06 etkileşim hücresi için"}
+ ],
+ "_degisiklik_gunlugu": [
+  "2026-12-08 (deney-yürütücü): ilk ön-kayıt; kuyruk k4-h02b (3 satır: a1 duman, a3 s1+s2), hiçbir k4-h02b koşumu yokken."
+ ]
+}

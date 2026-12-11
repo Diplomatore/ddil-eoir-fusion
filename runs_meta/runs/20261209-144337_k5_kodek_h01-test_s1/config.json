@@ -1,0 +1,29 @@
+{
+  "run_id": "20261209-144337_k5_kodek_h01-test_s1",
+  "varyant": "k5_kodek_h01-test",
+  "seed": "1",
+  "etiket": "K5 TEST H15 gerçek kodek h01 s1 · 7 kodek senaryosu",
+  "ebeveyn": null,
+  "hipotez": "H15",
+  "kuyruk": "k5-yerel-yolo",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true
+  },
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/k5/k5_degerlendir.py",
+    "kodek",
+    "--model",
+    "h01_s1",
+    "--veri",
+    "m3fd_test",
+    "--cihaz",
+    "cuda:0",
+    "--run-dir",
+    "<WS>\\runs\\20261209-144337_k5_kodek_h01-test_s1"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-09T14:43:41",
+  "makine": "LAPTOP-SKK5GIC3"
+}

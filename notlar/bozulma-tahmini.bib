@@ -1,0 +1,448 @@
+% bozulma-tahmini.bib — DDIL EO/IR: bozulma/kayıp tahmini + güvenilirlik ağırlıklı füzyon taraması
+% Oluşturma: 2026-12-08. Alanlar yalnız doğrulanan kaynaktan (arXiv abs/html, OpenAlex, PMLR, USENIX, yayıncı).
+% Doğrulanmayan alanlar boş bırakıldı. references-cekirdek.bib ve baskin-modalite.bib'deki anahtarlar burada TEKRARLANMADI
+% (li_2019_iafrcnn, zhou_2020_mbnet, kim_2019_gif, kim_2022_ugcml, bijelic_2020_seeingfog, khatib_2026_trinetra,
+%  wu_2026_spectralreliability, shi_2026_pgfm, tian_2025_imbalance, chen_2022_proben, zhao_2026_flexiblefusion, yang_2025_scarfdetr).
+
+% ===================== (a) Güvenilirlik / kalite / belirsizlik ağırlıklı füzyon =====================
+
+@article{guan_2019_illumination,
+  author        = {Guan, Dayan and Cao, Yanpeng and Yang, Jiangxin and Cao, Yanlong and Yang, Michael Ying},
+  title         = {Fusion of Multispectral Data Through Illumination-aware Deep Neural Networks for Pedestrian Detection},
+  journal       = {Information Fusion},
+  volume        = {50},
+  pages         = {148--157},
+  year          = {2019},
+  doi           = {10.1016/j.inffus.2018.11.017},
+  eprint        = {1802.09972},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% OpenAlex çevrimiçi tarih 2018-11-29; cilt 50 = 2019.
+
+@inproceedings{mees_2016_choosingsmartly,
+  author        = {Mees, Oier and Eitel, Andreas and Burgard, Wolfram},
+  title         = {Choosing Smartly: Adaptive Multimodal Fusion for Object Detection in Changing Environments},
+  booktitle     = {Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems ({IROS})},
+  pages         = {151--156},
+  year          = {2016},
+  publisher     = {IEEE},
+  doi           = {10.1109/IROS.2016.7759048},
+  eprint        = {1707.05733},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
+}
+
+@article{valada_2020_ssma,
+  author  = {Valada, Abhinav and Mohan, Rohit and Burgard, Wolfram},
+  title   = {Self-Supervised Model Adaptation for Multimodal Semantic Segmentation},
+  journal = {International Journal of Computer Vision},
+  volume  = {128},
+  number  = {5},
+  pages   = {1239--1285},
+  year    = {2020},
+  doi     = {10.1007/s11263-019-01188-y}
+}
+% OpenAlex yayın yılı 2019 (çevrimiçi); cilt 128 = 2020.
+
+@inproceedings{tian_2020_uno,
+  author        = {Tian, Junjiao and Cheung, Wesley and Glaser, Nathaniel and Liu, Yen-Cheng and Kira, Zsolt},
+  title         = {{UNO}: Uncertainty-aware Noisy-Or Multimodal Fusion for Unanticipated Input Degradation},
+  booktitle     = {Proceedings of the IEEE International Conference on Robotics and Automation ({ICRA})},
+  pages         = {5716--5723},
+  year          = {2020},
+  publisher     = {IEEE},
+  doi           = {10.1109/ICRA40945.2020.9197266},
+  eprint        = {1911.05611},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@inproceedings{zhang_2023_qmf,
+  author        = {Zhang, Qingyang and Wu, Haitao and Zhang, Changqing and Hu, Qinghua and Fu, Huazhu and Zhou, Joey Tianyi and Peng, Xi},
+  title         = {Provable Dynamic Fusion for Low-Quality Multimodal Data},
+  booktitle     = {Proceedings of the 40th International Conference on Machine Learning ({ICML})},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {202},
+  pages         = {41753--41769},
+  year          = {2023},
+  publisher     = {PMLR},
+  eprint        = {2306.02050},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+@article{han_2023_tmc,
+  author  = {Han, Zongbo and Zhang, Changqing and Fu, Huazhu and Zhou, Joey Tianyi},
+  title   = {Trusted Multi-View Classification With Dynamic Evidential Fusion},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {45},
+  number  = {2},
+  pages   = {2551--2566},
+  year    = {2023},
+  doi     = {10.1109/TPAMI.2022.3171983}
+}
+% OpenAlex yılı 2022 (çevrimiçi); cilt 45 sayı 2 = 2023.
+
+@article{wang_2023_utfnet,
+  author  = {Wang, Qingwang and Yin, Cheng and Song, Haochen and Shen, Tao and Gu, Yanfeng},
+  title   = {{UTFNet}: Uncertainty-Guided Trustworthy Fusion Network for {RGB}-Thermal Semantic Segmentation},
+  journal = {IEEE Geoscience and Remote Sensing Letters},
+  volume  = {20},
+  pages   = {1--5},
+  year    = {2023},
+  doi     = {10.1109/LGRS.2023.3322452}
+}
+
+@inproceedings{li_2020_cat,
+  author    = {Li, Chenglong and Liu, Lei and Lu, Andong and Ji, Qing and Tang, Jin},
+  title     = {Challenge-Aware {RGBT} Tracking},
+  booktitle = {Computer Vision -- {ECCV} 2020},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {222--237},
+  year      = {2020},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-030-58542-6_14}
+}
+
+@misc{zhu_2018_fanet,
+  author        = {Zhu, Yabin and Li, Chenglong and Luo, Bin and Tang, Jin},
+  title         = {{FANet}: Quality-Aware Feature Aggregation Network for Robust {RGB-T} Tracking},
+  year          = {2018},
+  eprint        = {1811.09855},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.1811.09855}
+}
+% DOĞRULANAMADI: dergi sürümü (IEEE TIV olduğu söyleniyor) birincil kaynaktan teyit edilmedi -> arXiv olarak atıflanır.
+
+@inproceedings{shin_2024_crm,
+  author        = {Shin, Ukcheol and Lee, Kyunghyun and Kweon, In So and Oh, Jean},
+  title         = {Complementary Random Masking for {RGB}-Thermal Semantic Segmentation},
+  booktitle     = {Proceedings of the IEEE International Conference on Robotics and Automation ({ICRA})},
+  pages         = {11110--11117},
+  year          = {2024},
+  publisher     = {IEEE},
+  doi           = {10.1109/ICRA57147.2024.10611200},
+  eprint        = {2303.17386},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{li_2026_mqcodet,
+  author        = {Li, Hui and Ma, Jianbo and Luo, Hui and Qi, Guanglin and Wang, Zhixing and Zuo, Haorui and Zhang, Jianlin},
+  title         = {{MQCODet}: Modality Quality-Guided Collaborative Optimization for {UAV}-Based {RGB-T} Tiny Pedestrian Detection},
+  year          = {2026},
+  eprint        = {2611.28850},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@article{alotaibi_2026_trainingfree,
+  author  = {Alotaibi, Turki Saud and Alanizi, Ahmed Saud and Haq, Qazi Emad Ul and Khan, Tariq M.},
+  title   = {Training-Free Post-Inference Fusion for {RGB}--Thermal Object Detection: An Evaluation with a Negative Result for Reliability-Aware Rules},
+  journal = {Technologies},
+  volume  = {14},
+  number  = {11},
+  pages   = {720},
+  year    = {2026},
+  doi     = {10.3390/technologies14110720}
+}
+
+@misc{tang_2025_controlfusion,
+  author        = {Tang, Linfeng and Wang, Yeda and Cai, Zhanchuan and Jiang, Junjun and Ma, Jiayi},
+  title         = {{ControlFusion}: A Controllable Image Fusion Framework with Language-Vision Degradation Prompts},
+  year          = {2025},
+  eprint        = {2503.23356},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note          = {NeurIPS 2025'e kabul edildi (arXiv yorum alanı)}
+}
+% NeurIPS bildiri sayfa/künye ayrıntısı doğrulanmadı -> arXiv olarak atıflanır.
+
+@inproceedings{alfia_2025_caf,
+  author    = {Alfia, Ron and Mendelson, Avi},
+  title     = {Corruption Aware Fusion for {LiDAR} Camera Based {3D} Object Detection},
+  booktitle = {Computer Analysis of Images and Patterns ({CAIP} 2025), Part {II}},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {146--157},
+  year      = {2025},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-032-05060-1_13}
+}
+% Künye OpenAlex'ten. İçerik (bozulma tahmin modülü -> baş seçimi) yalnız arama özetinden; Springer sayfası erişilemedi (yönlendirme/oturum).
+% Yazar listesinin tamlığı (OpenAlex yalnız ilk ve son yazarı gösterdi) DOĞRULANAMADI.
+
+@misc{tao_2026_vgsaf,
+  author        = {Tao, Weizhi and Jin, Zengwang and Wang, Xiao and Huang, Hailong},
+  title         = {Variance-Guided Spatial Attention Fusion for Robust End-to-End Driving under Asymmetric Sensor Degradation},
+  year          = {2026},
+  eprint        = {2608.24366},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+% ===================== (d) Yardımcı görev olarak bozulma tahmini / kör-kör olmayan ayrımı =====================
+
+@article{gu_2026_pdad,
+  author  = {Gu, Xinyuan and Chen, Junming},
+  title   = {Progressive Degradation-Aware Distillation for Robust Indoor Object Detection},
+  journal = {Scientific Reports},
+  volume  = {16},
+  pages   = {35431},
+  year    = {2026},
+  doi     = {10.1038/s41598-026-63984-0}
+}
+% OpenAlex: ilk yazar Gu, son yazar Chen; ara yazar olup olmadığı DOĞRULANAMADI (nature.com oturum yönlendirmesi).
+
+@misc{becker_2026_selfaware,
+  author        = {Becker, Stefan and Weiss, Simon and H{\"u}bner, Wolfgang and Arens, Michael},
+  title         = {Self-Aware Object Detection via Degradation Manifolds},
+  year          = {2026},
+  eprint        = {2602.18394},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note          = {ACCV 2026'ya kabul edildi (arXiv yorum alanı)}
+}
+
+@inproceedings{guo_2019_cbdnet,
+  author    = {Guo, Shi and Yan, Zifei and Zhang, Kai and Zuo, Wangmeng and Zhang, Lei},
+  title     = {Toward Convolutional Blind Denoising of Real Photographs},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages     = {1712--1722},
+  year      = {2019},
+  publisher = {IEEE},
+  doi       = {10.1109/CVPR.2019.00181}
+}
+
+@article{zhang_2018_ffdnet,
+  author  = {Zhang, Kai and Zuo, Wangmeng and Zhang, Lei},
+  title   = {{FFDNet}: Toward a Fast and Flexible Solution for {CNN}-Based Image Denoising},
+  journal = {IEEE Transactions on Image Processing},
+  volume  = {27},
+  number  = {9},
+  pages   = {4608--4622},
+  year    = {2018},
+  doi     = {10.1109/TIP.2018.2839891}
+}
+
+% ===================== (b) Gizleme / kayıp bölgesi tespiti, maske-bilgili ağlar =====================
+
+@inproceedings{wang_2020_vcnet,
+  author        = {Wang, Yi and Chen, Ying-Cong and Tao, Xin and Jia, Jiaya},
+  title         = {{VCNet}: A Robust Approach to Blind Image Inpainting},
+  booktitle     = {Computer Vision -- {ECCV} 2020},
+  series        = {Lecture Notes in Computer Science},
+  pages         = {752--768},
+  year          = {2020},
+  publisher     = {Springer},
+  doi           = {10.1007/978-3-030-58595-2_45},
+  eprint        = {2003.06816},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@inproceedings{li_2019_hpfcn,
+  author    = {Li, Haodong and Huang, Jiwu},
+  title     = {Localization of Deep Inpainting Using High-Pass Fully Convolutional Network},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision ({ICCV})},
+  pages     = {8300--8309},
+  year      = {2019},
+  publisher = {IEEE},
+  doi       = {10.1109/ICCV.2019.00839}
+}
+
+@inproceedings{liu_2018_partialconv,
+  author        = {Liu, Guilin and Reda, Fitsum A. and Shih, Kevin J. and Wang, Ting-Chun and Tao, Andrew and Catanzaro, Bryan},
+  title         = {Image Inpainting for Irregular Holes Using Partial Convolutions},
+  booktitle     = {Computer Vision -- {ECCV} 2018},
+  series        = {Lecture Notes in Computer Science},
+  pages         = {89--105},
+  year          = {2018},
+  publisher     = {Springer},
+  doi           = {10.1007/978-3-030-01252-6_6},
+  eprint        = {1804.07723},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@inproceedings{uhrig_2017_sparsity,
+  author        = {Uhrig, Jonas and Schneider, Nick and Schneider, Lukas and Franke, Uwe and Brox, Thomas and Geiger, Andreas},
+  title         = {Sparsity Invariant {CNNs}},
+  booktitle     = {Proceedings of the International Conference on {3D} Vision ({3DV})},
+  pages         = {11--20},
+  year          = {2017},
+  publisher     = {IEEE},
+  doi           = {10.1109/3DV.2017.00012},
+  eprint        = {1708.06500},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@inproceedings{eldesokey_2020_uncertaintydc,
+  author        = {Eldesokey, Abdelrahman and Felsberg, Michael and Holmquist, Karl and Persson, Michael},
+  title         = {Uncertainty-Aware {CNNs} for Depth Completion: Uncertainty from Beginning to End},
+  booktitle     = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages         = {12011--12020},
+  year          = {2020},
+  publisher     = {IEEE},
+  doi           = {10.1109/CVPR42600.2020.01203},
+  eprint        = {2006.03349},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+% Sayfa: OpenAlex/IEEE 12011--12020; CVF açık erişim sayfası 12014--12023 verir.
+
+@inproceedings{yi_2020_zeroimputation,
+  author        = {Yi, Joonyoung and Lee, Juhyuk and Kim, Kwang Joon and Hwang, Sung Ju and Yang, Eunho},
+  title         = {Why Not to Use Zero Imputation? Correcting Sparsity Bias in Training Neural Networks},
+  booktitle     = {International Conference on Learning Representations ({ICLR})},
+  year          = {2020},
+  eprint        = {1906.00150},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+@article{reibman_2004_qualitymonitoring,
+  author  = {Reibman, Amy R. and Vaishampayan, Vinay A. and Sermadevi, Yegnaswamy},
+  title   = {Quality Monitoring of Video Over a Packet Network},
+  journal = {IEEE Transactions on Multimedia},
+  volume  = {6},
+  number  = {2},
+  pages   = {327--334},
+  year    = {2004},
+  doi     = {10.1109/TMM.2003.822785}
+}
+
+@article{kanumuri_2006_plvisibility,
+  author  = {Kanumuri, Sandeep and Cosman, Pamela C. and Reibman, Amy R. and Vaishampayan, Vinay A.},
+  title   = {Modeling Packet-Loss Visibility in {MPEG-2} Video},
+  journal = {IEEE Transactions on Multimedia},
+  volume  = {8},
+  number  = {2},
+  pages   = {341--355},
+  year    = {2006},
+  doi     = {10.1109/TMM.2005.864343}
+}
+
+% ===================== (c) İletim/kanal bilgili algılama ve füzyon =====================
+
+@inproceedings{bajic_2021_latentinpaintingicc,
+  author    = {Baji{\'c}, Ivan V.},
+  title     = {Latent Space Inpainting for Loss-Resilient Collaborative Object Detection},
+  booktitle = {Proceedings of the IEEE International Conference on Communications ({ICC})},
+  pages     = {1--6},
+  year      = {2021},
+  publisher = {IEEE},
+  doi       = {10.1109/ICC42927.2021.9500417}
+}
+
+@misc{bajic_2021_latentinpainting,
+  author        = {Baji{\'c}, Ivan V.},
+  title         = {Latent-Space Inpainting for Packet Loss Concealment in Collaborative Object Detection},
+  year          = {2021},
+  eprint        = {2102.00142},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note          = {ICC 2021 bildirisinin genişletilmiş sürümü}
+}
+
+@inproceedings{cheng_2024_grace,
+  author        = {Cheng, Yihua and Zhang, Ziyi and Li, Hanchen and Arapin, Anton and Zhang, Yue and Zhang, Qizheng and Liu, Yuhan and Du, Kuntai and Zhang, Xu and Yan, Francis Y. and Mazumdar, Amrita and Feamster, Nick and Jiang, Junchen},
+  title         = {{GRACE}: Loss-Resilient Real-Time Video through Neural Codecs},
+  booktitle     = {21st {USENIX} Symposium on Networked Systems Design and Implementation ({NSDI} 24)},
+  pages         = {509--531},
+  year          = {2024},
+  publisher     = {USENIX Association},
+  eprint        = {2305.12333},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.MM}
+}
+% Yazar listesi USENIX sayfasından (13 yazar; arXiv v4 sayfası Kuntai Du'yu listelemiyor).
+
+@article{li_2023_v2vlossy,
+  author        = {Li, Jinlong and Xu, Runsheng and Liu, Xinyu and Ma, Jin and Chi, Zicheng and Ma, Jiaqi and Yu, Hongkai},
+  title         = {Learning for Vehicle-to-Vehicle Cooperative Perception Under Lossy Communication},
+  journal       = {IEEE Transactions on Intelligent Vehicles},
+  volume        = {8},
+  number        = {4},
+  pages         = {2650--2660},
+  year          = {2023},
+  doi           = {10.1109/TIV.2023.3260040},
+  eprint        = {2212.08273},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@article{ren_2024_v2xincop,
+  author        = {Ren, Shunli and Lei, Zixing and Wang, Zi and Dianati, Mehrdad and Wang, Yafei and Chen, Siheng and Zhang, Wenjun},
+  title         = {Interruption-Aware Cooperative Perception for {V2X} Communication-Aided Autonomous Driving},
+  journal       = {IEEE Transactions on Intelligent Vehicles},
+  volume        = {9},
+  number        = {4},
+  pages         = {4698--4714},
+  year          = {2024},
+  doi           = {10.1109/TIV.2024.3371974},
+  eprint        = {2304.11821},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
+}
+
+@misc{yang_2026_lrv2x,
+  author        = {Yang, Kang and Bu, Tianci and Wang, Peng and Li, Deying and Wang, Yongcai},
+  title         = {{LR-V2X}: Loss-Resilient Collaborative Perception under Low-Bandwidth Communication},
+  year          = {2026},
+  eprint        = {2610.11264},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2610.11264}
+}
+
+@misc{zhou_2026_afformer,
+  author        = {Zhou, Xi and Huang, Tao and Han, Qing-Long and Abbas, Rana and Azghadi, Mostafa Rahimi},
+  title         = {{AFFormer}: Adaptive Feature Fusion Transformer for {V2X} Cooperative Perception under Channel Impairments},
+  year          = {2026},
+  eprint        = {2605.01888},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@article{chen_2004_channelaware,
+  author  = {Chen, Biao and Jiang, Ruixiang and Kasetkasem, Teerasit and Varshney, Pramod K.},
+  title   = {Channel Aware Decision Fusion in Wireless Sensor Networks},
+  journal = {IEEE Transactions on Signal Processing},
+  volume  = {52},
+  number  = {12},
+  pages   = {3454--3458},
+  year    = {2004},
+  doi     = {10.1109/TSP.2004.837404}
+}
+
+@article{xu_2022_adjscc,
+  author        = {Xu, Jialong and Ai, Bo and Chen, Wei and Yang, Ang and Sun, Peng and Rodrigues, Miguel R. D.},
+  title         = {Wireless Image Transmission Using Deep Source Channel Coding With Attention Modules},
+  journal       = {IEEE Transactions on Circuits and Systems for Video Technology},
+  volume        = {32},
+  number        = {4},
+  pages         = {2315--2328},
+  year          = {2022},
+  doi           = {10.1109/TCSVT.2021.3082521},
+  eprint        = {2012.00533},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.IT}
+}
+% OpenAlex yılı 2021 (çevrimiçi); cilt 32 sayı 4 = 2022.
+
+@misc{wang_2026_lmscip,
+  author        = {Wang, Wen and Sun, Yaping and He, Yejun and Chen, Hao and Chen, Zhiyong and Xu, Xiaodong and Ma, Nan and Cui, Shuguang},
+  title         = {{LLM}-Empowered Multimodal Fusion Framework for Autonomous Driving: Semantic Enhancement and Channel-Adaptive Design},
+  year          = {2026},
+  eprint        = {2607.01772},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note          = {IEEE PIMRC 2026'ya kabul edildi (arXiv yorum alanı)}
+}
+
+% DOĞRULANAMADI (bib'e alınmadı):
+% - "Task-Oriented Adaptive Semantic Communication with Multi-Modal Fusion for UAV Object Tracking" (IEEE Xplore 11555430): sayfa boş döndü; yazar/yıl teyit edilemedi.
+% - "Mitigating Spectral Imbalance and Detail Attenuation in RGB-Thermal Object Detection via Frequency-Guided Multimodal Fusion", Sensors 26(13):4145: PMC tarayıcı doğrulaması, MDPI erişilemedi.

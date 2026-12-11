@@ -1,0 +1,12 @@
+{
+ "h13b_ana": 1,
+ "birim_gecti": 1,
+ "h13b_birim_kontrol_sayisi": 40,
+ "h13b_birim_kontrol_gecen": 40,
+ "h13b_phat_fark_maks": 0.0,
+ "h13b_olcek_goreli_sapma_maks": 5.5468963593507605e-08,
+ "egitim_sure_sn": 0.0,
+ "param_sayisi": 4362434,
+ "cihaz": "NVIDIA GeForce GTX 1650",
+ "alt_grup": {}
+}

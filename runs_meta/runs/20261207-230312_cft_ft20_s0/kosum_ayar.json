@@ -1,0 +1,273 @@
+{
+ "hipotez": "H04",
+ "kol": "B",
+ "varyant": "cft_ft20",
+ "p_d": 0.0,
+ "bolme": "sahne",
+ "seed": 0,
+ "epochs": 20,
+ "imgsz": 640,
+ "batch": 16,
+ "workers": 8,
+ "amp": "acik",
+ "hyp": "rakip/cft/data/hyp.scratch.yaml",
+ "noautoanchor": true,
+ "agirlik_secim": "son (last.pt)",
+ "ikincil_agirlik": "repo-fitness best.pt (yalnız kopya)",
+ "baslangic": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261207-081613_cft_s0/egitim/weights/best.pt",
+ "baslangic_run_id": "20261207-081613_cft_s0",
+ "baslangic_sha256": "92598861917324e01ee2ee32b5a0047dfc467715e5c9fd1165a867fa0454af0c",
+ "taban_kuyruk": "k3-cft-v2",
+ "bozulma": "hepsi",
+ "bozulma_seed": 0,
+ "cihaz": "cuda:0 / NVIDIA L4",
+ "torch": "2.5.1+cu121",
+ "veri": "/content/data",
+ "gorunum": {
+  "bolme": "sahne",
+  "veri": "/content/data",
+  "gorunum": "/content/gorunum",
+  "bolumler": {
+   "train": {
+    "kaynak": "/content/data/m3fd/sahne/train",
+    "n": 2948,
+    "imza": "42dccdcb4dcf",
+    "yeni_kuruldu": false,
+    "coco": "/content/data/m3fd/sahne/train/coco.json"
+   },
+   "val": {
+    "kaynak": "/content/data/m3fd/sahne/val",
+    "n": 420,
+    "imza": "601065cca201",
+    "yeni_kuruldu": false,
+    "coco": "/content/data/m3fd/sahne/val/coco.json"
+   }
+  },
+  "yaml": {
+   "dual": "/content/gorunum/rgbt/sahne/dual.yaml",
+   "rgb": "/content/gorunum/rgbt/sahne/rgb.yaml",
+   "ir": "/content/gorunum/rgbt/sahne/ir.yaml",
+   "cft": "/content/gorunum/cft/sahne/cft.yaml"
+  }
+ },
+ "yerel_calisma": "/content/calisma/20261207-230312_cft_ft20_s0",
+ "colab": true,
+ "baslangic_zamani": "2026-12-07T23:03:19",
+ "egit_betigi": "varyantlar/h04_cft_ince_ayar/egit.py",
+ "on_kapi": false,
+ "repo_commit": {
+  "cft": "fb591c9b163177c0e950db08e213e24ddc912d41"
+ },
+ "bitis": "2026-12-08T00:02:18",
+ "degerlendirilen_agirlik": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261207-230312_cft_ft20_s0/egitim/weights/last.pt",
+ "ikincil_best_pt": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261207-230312_cft_ft20_s0/egitim/weights/best.pt",
+ "degerlendirme_kosum_ayar": {
+  "rakip": "cft",
+  "bolme": "sahne",
+  "seed": 0,
+  "epochs": 100,
+  "imgsz": 640,
+  "batch": 16,
+  "workers": 8,
+  "amp": "acik",
+  "cache": "False",
+  "close_mosaic": null,
+  "bozulma": "hepsi",
+  "bozulma_seed": 0,
+  "cihaz": "cuda:0 / NVIDIA L4",
+  "torch": "2.5.1+cu121",
+  "veri": "/content/data",
+  "gorunum": {
+   "bolme": "sahne",
+   "veri": "/content/data",
+   "gorunum": "/content/gorunum",
+   "bolumler": {
+    "train": {
+     "kaynak": "/content/data/m3fd/sahne/train",
+     "n": 2948,
+     "imza": "42dccdcb4dcf",
+     "yeni_kuruldu": false,
+     "coco": "/content/data/m3fd/sahne/train/coco.json"
+    },
+    "val": {
+     "kaynak": "/content/data/m3fd/sahne/val",
+     "n": 420,
+     "imza": "601065cca201",
+     "yeni_kuruldu": false,
+     "coco": "/content/data/m3fd/sahne/val/coco.json"
+    }
+   },
+   "yaml": {
+    "dual": "/content/gorunum/rgbt/sahne/dual.yaml",
+    "rgb": "/content/gorunum/rgbt/sahne/rgb.yaml",
+    "ir": "/content/gorunum/rgbt/sahne/ir.yaml",
+    "cft": "/content/gorunum/cft/sahne/cft.yaml"
+   }
+  },
+  "yerel_calisma": "/content/calisma/20261207-230312_cft_ft20_s0",
+  "baslangic": "2026-12-07T23:55:48",
+  "colab": true,
+  "repo_commit": "fb591c9b163177c0e950db08e213e24ddc912d41",
+  "bitis": "2026-12-08T00:02:17"
+ },
+ "md_sayim": {
+  "p_d": 0.0,
+  "seed": 0,
+  "kanal_rgb": "0:3",
+  "kanal_ir": "3:6",
+  "epochlar": {
+   "0": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "1": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "2": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "3": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "4": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "5": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "6": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "7": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "8": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "9": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "10": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "11": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "12": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "13": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "14": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "15": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "16": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "17": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "18": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   },
+   "19": {
+    "goruntu": 2948,
+    "rgb_sifir": 0,
+    "ir_sifir": 0,
+    "ikisi": 0,
+    "batch": 185
+   }
+  },
+  "toplam": {
+   "goruntu": 58960,
+   "rgb_sifir": 0,
+   "ir_sifir": 0,
+   "ikisi": 0,
+   "batch": 3700
+  },
+  "oran": {
+   "rgb": 0.0,
+   "ir": 0.0,
+   "ikisi": 0.0
+  }
+ }
+}

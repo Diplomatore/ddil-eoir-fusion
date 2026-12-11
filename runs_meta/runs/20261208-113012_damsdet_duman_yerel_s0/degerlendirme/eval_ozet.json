@@ -1,0 +1,235 @@
+{
+ "rakip": "damsdet",
+ "repo_commit": "faeed361a0ff668550339fcf48a3b4eeeb128eb8",
+ "config": "configs/damsdet/damsdet_r50vd_m3fd.yml",
+ "agirlik": "<WS>\\rakip\\agirliklar\\damsdet\\m3fd_best_model.pdparams",
+ "agirlik_sha256": "e1a37c649d69437d3a35c545db395fdd02e18b94a8e40f0ebc70237b2a7624d3",
+ "agirlik_eslesme": {
+  "model_anahtar": 1191,
+  "dosya_anahtar": 1191,
+  "eslesen": 1191,
+  "eksik": [],
+  "fazla": []
+ },
+ "bolum": "<WS>\\data\\m3fd\\sahne\\val",
+ "bolum_turu": "egitimde_goruldu",
+ "n_goruntu": 50,
+ "eval_reader": [
+  {
+   "Multi_Decode": {}
+  },
+  {
+   "Multi_Resize": {
+    "target_size": [
+     640,
+     640
+    ],
+    "keep_ratio": false,
+    "interp": 2
+   }
+  },
+  {
+   "Multi_NormalizeImage": {
+    "mean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "std": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "norm_type": "none"
+   }
+  },
+  {
+   "Multi_Permute": {}
+  }
+ ],
+ "sinif_eslemesi": {
+  "0": "People",
+  "1": "Car",
+  "2": "Bus",
+  "3": "Motorcycle",
+  "4": "Lamp",
+  "5": "Truck"
+ },
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "bozulma_olcegi": "640x640 (Multi_Resize sonrası)",
+ "cihaz": "gpu:0 / NVIDIA GeForce GTX 1650",
+ "paddle": "2.5.2",
+ "param_sayisi": 79062150,
+ "fp_guven_esigi": 0.25,
+ "metrik": "yok",
+ "kurulum_sn": 7.1,
+ "dll_yollari": [
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cudnn\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cublas\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cuda_runtime\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cuda_nvrtc\\bin"
+ ],
+ "senaryo": {
+  "temiz": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 437,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 14.7
+  },
+  "rgb_karartma": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 225,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 14.0
+  },
+  "ir_karartma": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 174,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 13.8
+  },
+  "paket_kaybi_p30": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 399,
+   "dusen_modalite": {
+    "rgb": 23,
+    "ir": 27
+   },
+   "sure_sn": 14.1
+  },
+  "paket_kaybi_p50": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 365,
+   "dusen_modalite": {
+    "rgb": 25,
+    "ir": 25
+   },
+   "sure_sn": 14.2
+  },
+  "gurultu": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 210,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 16.9
+  },
+  "bulaniklik": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 221,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 15.0
+  },
+  "sis": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 428,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 20.3
+  },
+  "ir_kontrast_kaybi": {
+   "n_tespit": 15000,
+   "n_tespit_c50": 397,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 20.4
+  }
+ },
+ "uyari": "mAP HESAPLANMADI (ağırlık bu bölümü eğitimde gördü ya da --metrik yok); yalnız tahmin + tanı",
+ "gecikme_ms": 209.15435001370497,
+ "gecikme_ucuca_ms": 279.96459999121726,
+ "gecikme_n": 40,
+ "tani": {
+  "sinif_eslemesi_argmax": {
+   "People": "People",
+   "Car": "Car",
+   "Bus": "Bus",
+   "Motorcycle": "Motorcycle",
+   "Lamp": "Lamp",
+   "Truck": "Truck"
+  },
+  "sinif_eslemesi_sayim": {
+   "People": [
+    261,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Car": [
+    1,
+    195,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Bus": [
+    0,
+    0,
+    4,
+    0,
+    0,
+    0
+   ],
+   "Motorcycle": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0
+   ],
+   "Lamp": [
+    0,
+    0,
+    0,
+    0,
+    8,
+    0
+   ],
+   "Truck": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    5
+   ]
+  },
+  "sinif_eslemesi_ozdes": true,
+  "kanal_sirasi": {
+   "gt_kutu": 502,
+   "eslesen_c50_dogru_sira": 401,
+   "eslesen_c50_takasli": 239,
+   "not": "TANI — performans metriği değil; doğru sıra takaslıdan belirgin yüksek olmalı"
+  },
+  "kutu": {
+   "tespit_per_kare": 300.0,
+   "skor_max": 0.9635123014450073,
+   "c50_kare_basi": 8.74,
+   "c50_goruntu_disi_5px": 0,
+   "pozitif_genislik_yukseklik": true
+  }
+ },
+ "degerlendirme_sure_sn": 164.2
+}

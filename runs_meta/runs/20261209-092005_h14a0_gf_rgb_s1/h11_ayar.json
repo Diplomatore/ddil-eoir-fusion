@@ -1,0 +1,79 @@
+{
+ "kart": "hipotezler/H11.md",
+ "model": "rgb_s1",
+ "ebeveyn_run": "20261206-154644_yolov8_rgb_s1",
+ "rakip": "yolov8_rgb",
+ "ek_modul": null,
+ "kume": "ek",
+ "senaryolar": [
+  "paket_kaybi_p30_zaman",
+  "paket_kaybi_p50_zaman"
+ ],
+ "agirlik": "runs/20261206-154644_yolov8_rgb_s1/egitim/weights/best.pt",
+ "agirlik_sha256": "956016abeb2bd4ab6f574060608b7c8241039b1580bf0cdc5eed4e68b5945efb",
+ "referans_metrics": "<WS>\\runs\\20261206-154644_yolov8_rgb_s1\\metrics.json",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": "bozulma-ek-dolgu-v2 (2026-12-09; v1 gri/satir bayt-aynı + H14 zaman)",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "mekanizma_tanim": "GT kutu merkezi (model girdi ölçeğinde y) düşen modalitenin kayıp 16-satır şeridinde mi; eşleme rakip_degerlendir.fp_say ile aynı (güven ≥ 0.25, IoU ≥ 0.5, sınıf-duyarlı açgözlü)",
+ "mekanizma_ham": {
+  "paket_kaybi_p30_zaman|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 198,
+   "gt_saglam": 1538,
+   "tp_saglam": 577,
+   "fp_kayip": 215,
+   "fp_saglam": 397,
+   "kare": 201
+  },
+  "paket_kaybi_p30_zaman|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 286,
+   "gt_saglam": 1625,
+   "tp_saglam": 721,
+   "fp_kayip": 159,
+   "fp_saglam": 415,
+   "kare": 219
+  },
+  "paket_kaybi_p50_zaman|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 443,
+   "gt_saglam": 877,
+   "tp_saglam": 434,
+   "fp_kayip": 247,
+   "fp_saglam": 223,
+   "kare": 199
+  },
+  "paket_kaybi_p50_zaman|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 350,
+   "gt_saglam": 1269,
+   "tp_saglam": 460,
+   "fp_kayip": 426,
+   "fp_saglam": 351,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30_zaman": {
+   "rgb_dustu": 22.51575276103656,
+   "ir_dustu": 25.315285202515785,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50_zaman": {
+   "rgb_dustu": 13.253484930618686,
+   "ir_dustu": 31.483403831863242,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 840,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T09:22:33",
+ "sure_sn": 143.9
+}

@@ -1,0 +1,291 @@
+% baskin-modalite.bib -- hedefli yenilik taramasi (baskin modalite + modalite-dropout)
+% Hazirlayan: literatur-arastirmacisi, 2026-12-08. Tum alanlar acilan birincil/indeks sayfasindan
+% (arXiv abs/html, PMLR, CVF, OpenAlex DOI kaydi). references-cekirdek.bib ile cakisan anahtar yok.
+% Not: OpenAlex "publication_year" cevrimici yili verir; cilt/sayi basili yila aitse yorumda belirtildi.
+
+% ---------- Modalite dengesizligi / baskinlik (teori ve siniflandirma) ----------
+
+@inproceedings{wang_2020_gradblend,
+  author    = {Wang, Weiyao and Tran, Du and Feiszli, Matt},
+  title     = {What Makes Training Multi-Modal Classification Networks Hard?},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages     = {12692--12702},
+  year      = {2020},
+  publisher = {IEEE},
+  doi       = {10.1109/CVPR42600.2020.01271}
+}
+
+@inproceedings{peng_2022_ogmge,
+  author    = {Peng, Xiaokang and Wei, Yake and Deng, Andong and Wang, Dong and Hu, Di},
+  title     = {Balanced Multimodal Learning via On-the-fly Gradient Modulation},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages     = {8228--8237},
+  year      = {2022},
+  publisher = {IEEE},
+  doi       = {10.1109/CVPR52688.2022.00806}
+}
+
+% OpenAlex yayin yili 2024 (cevrimici); cilt 47 sayi 1 (basili 2025 olabilir -- dogrulanmadi).
+@article{wei_2024_opm,
+  author  = {Wei, Yake and Hu, Di and Du, Henghui and Wen, Ji-Rong},
+  title   = {On-the-Fly Modulation for Balanced Multimodal Learning},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {47},
+  number  = {1},
+  pages   = {469--485},
+  year    = {2024},
+  doi     = {10.1109/TPAMI.2024.3468315}
+}
+
+@inproceedings{wu_2022_greedy,
+  author    = {Wu, Nan and Jastrz{\k{e}}bski, Stanis{\l}aw and Cho, Kyunghyun and Geras, Krzysztof J.},
+  title     = {Characterizing and Overcoming the Greedy Nature of Learning in Multi-modal Deep Neural Networks},
+  booktitle = {Proceedings of the 39th International Conference on Machine Learning ({ICML})},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {162},
+  pages     = {24043--24055},
+  year      = {2022},
+  publisher = {PMLR}
+}
+
+@inproceedings{huang_2022_competition,
+  author    = {Huang, Yu and Lin, Junyang and Zhou, Chang and Yang, Hongxia and Huang, Longbo},
+  title     = {Modality Competition: What Makes Joint Training of Multi-modal Network Fail in Deep Learning? ({P}rovably)},
+  booktitle = {Proceedings of the 39th International Conference on Machine Learning ({ICML})},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {162},
+  pages     = {9226--9259},
+  year      = {2022},
+  publisher = {PMLR}
+}
+
+@misc{du_2021_umt,
+  author        = {Du, Chenzhuang and Li, Tingle and Liu, Yichen and Wen, Zixin and Hua, Tianyu and Wang, Yue and Zhao, Hang},
+  title         = {Improving Multi-Modal Learning with Uni-Modal Teachers},
+  year          = {2021},
+  eprint        = {2106.11059},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2106.11059}
+}
+
+@inproceedings{du_2023_unimodal,
+  author    = {Du, Chenzhuang and Teng, Jiaye and Li, Tingle and Liu, Yichen and Yuan, Tianyuan and Wang, Yue and Yuan, Yang and Zhao, Hang},
+  title     = {On Uni-Modal Feature Learning in Supervised Multi-Modal Learning},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning ({ICML})},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {202},
+  pages     = {8632--8656},
+  year      = {2023},
+  publisher = {PMLR}
+}
+
+@inproceedings{zhang_2024_unimodalbias,
+  author    = {Zhang, Yedi and Latham, Peter E. and Saxe, Andrew M.},
+  title     = {Understanding Unimodal Bias in Multimodal Deep Linear Networks},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning ({ICML})},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {59100--59125},
+  year      = {2024},
+  publisher = {PMLR}
+}
+
+% ---------- Modalite-dropout ve eksik modalite (genel) ----------
+
+% OpenAlex yayin yili 2015 (cevrimici); cilt 38 sayi 8.
+@article{neverova_2016_moddrop,
+  author  = {Neverova, Natalia and Wolf, Christian and Taylor, Graham W. and Nebout, Florian},
+  title   = {{ModDrop}: Adaptive Multi-Modal Gesture Recognition},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {38},
+  number  = {8},
+  pages   = {1692--1706},
+  year    = {2016},
+  doi     = {10.1109/TPAMI.2015.2461544}
+}
+
+@inproceedings{hussenabdelaziz_2020_moddropout,
+  author    = {Hussen Abdelaziz, Ahmed and Theobald, Barry-John and Dixon, Paul and Knothe, Reinhard and Apostoloff, Nicholas and Kajareker, Sachin},
+  title     = {Modality Dropout for Improved Performance-driven Talking Faces},
+  booktitle = {Proceedings of the 2020 International Conference on Multimodal Interaction ({ICMI})},
+  pages     = {378--386},
+  year      = {2020},
+  publisher = {ACM},
+  doi       = {10.1145/3382507.3418840}
+}
+
+@inproceedings{deblois_2020_inputdropout,
+  author    = {de Blois, S{\'e}bastien and Garon, Mathieu and Gagn{\'e}, Christian and Lalonde, Jean-Fran{\c{c}}ois},
+  title     = {Input Dropout for Spatially Aligned Modalities},
+  booktitle = {Proceedings of the IEEE International Conference on Image Processing ({ICIP})},
+  pages     = {733--737},
+  year      = {2020},
+  publisher = {IEEE},
+  doi       = {10.1109/ICIP40778.2020.9190858}
+}
+
+@inproceedings{ma_2022_missingtransformer,
+  author    = {Ma, Mengmeng and Ren, Jian and Zhao, Long and Testuggine, Davide and Peng, Xi},
+  title     = {Are Multimodal Transformers Robust to Missing Modality?},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages     = {18156--18165},
+  year      = {2022},
+  publisher = {IEEE},
+  doi       = {10.1109/CVPR52688.2022.01764}
+}
+
+@inproceedings{wang_2023_shaspec,
+  author    = {Wang, Hu and Chen, Yuanhong and Ma, Congbo and Avery, Jodie and Hull, Mary Louise and Carneiro, Gustavo},
+  title     = {Multi-Modal Learning with Missing Modality via Shared-Specific Feature Modelling},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition ({CVPR})},
+  pages     = {15878--15887},
+  year      = {2023},
+  publisher = {IEEE},
+  doi       = {10.1109/CVPR52729.2023.01524}
+}
+
+@inproceedings{mckinzie_2023_mismatch,
+  author    = {McKinzie, Brandon and Shankar, Vaishaal and Cheng, Joseph and Yang, Yinfei and Shlens, Jonathon and Toshev, Alexander},
+  title     = {Robustness in Multimodal Learning under Train-Test Modality Mismatch},
+  booktitle = {Proceedings of the 40th International Conference on Machine Learning ({ICML})},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {202},
+  pages     = {24291--24303},
+  year      = {2023},
+  publisher = {PMLR}
+}
+
+@misc{li_2023_robustmissing,
+  author        = {Li, Siting and Du, Chenzhuang and Zhao, Yue and Huang, Yu and Zhao, Hang},
+  title         = {What Makes for Robust Multi-Modal Models in the Face of Missing Modalities?},
+  year          = {2023},
+  eprint        = {2310.06383},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  doi           = {10.48550/arXiv.2310.06383}
+}
+
+@inproceedings{maheshwari_2024_m3l,
+  author    = {Maheshwari, Harsh and Liu, Yen-Cheng and Kira, Zsolt},
+  title     = {Missing Modality Robustness in Semi-Supervised Multi-Modal Semantic Segmentation},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision ({WACV})},
+  pages     = {1009--1019},
+  year      = {2024},
+  publisher = {IEEE},
+  doi       = {10.1109/WACV57701.2024.00106}
+}
+
+% ICLR 2025 surumunun basligi OpenAlex'ten; arXiv v1 basligi "Combating Missing Modalities in
+% Egocentric Videos at Test Time". Asimetri sayilari arXiv v1 Tablo 5'ten okundu. Sayfa numarasi yok.
+@inproceedings{ramazanova_2025_midl,
+  author        = {Ramazanova, Merey and Pardo, Alejandro and Ghanem, Bernard and Alfarra, Motasem},
+  title         = {Test Time Adaptation for Combating Missing Modalities in Egocentric Videos},
+  booktitle     = {International Conference on Learning Representations ({ICLR})},
+  year          = {2025},
+  doi           = {10.25781/KAUST-DNP18},
+  eprint        = {2404.15161},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+@misc{nezakati_2024_mmp,
+  author        = {Nezakati, Niki and Reza, Md Kaykobad and Patil, Ameya and Solh, Mashhour and Asif, M. Salman},
+  title         = {{MMP}: Towards Robust Multi-Modal Learning with Masked Modality Projection},
+  year          = {2024},
+  eprint        = {2410.03010},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2410.03010}
+}
+
+@misc{wei_2026_pdmp,
+  author        = {Wei, Shicai and Luo, Chunbo and Zhu, Qiang and Luo, Yang},
+  title         = {{PDMP}: Rethinking Balanced Multimodal Learning via Performance-Dominant Modality Prioritization},
+  year          = {2026},
+  eprint        = {2604.05773},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2604.05773}
+}
+
+@misc{nizam_2026_shapko,
+  author        = {Nizam, Nusrat Binta and Liu, Fengbei and Kwak, Sunwoo and Nguyen, Minh and Deng, Ruining and Sabuncu, Mert R.},
+  title         = {{ShapKO}: Shapley-Adaptive Modality Knockout for Robust Multimodal Learning},
+  year          = {2026},
+  eprint        = {2607.09884},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}
+
+% ---------- Surus (kamera-LiDAR) ----------
+
+% CVPR 2023 Workshop (E2EAD) surumu CVF acik erisimde var; CVF PDF 403 verdi, sayfa numarasi alinamadi
+% -> arXiv olarak atiflanir.
+@misc{yu_2022_lidarcamrobust,
+  author        = {Yu, Kaicheng and Tao, Tang and Xie, Hongwei and Lin, Zhiwei and Wu, Zhongwei and Xia, Zhongyu and Liang, Tingting and Sun, Haiyang and Deng, Jiong and Hao, Dayang and Wang, Yongtao and Liang, Xiaodan and Wang, Bing},
+  title         = {Benchmarking the Robustness of {LiDAR}-Camera Fusion for {3D} Object Detection},
+  year          = {2022},
+  eprint        = {2205.14951},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2205.14951}
+}
+
+@inproceedings{wang_2024_unibev,
+  author    = {Wang, Shiming and Caesar, Holger and Nan, Liangliang and Kooij, Julian F. P.},
+  title     = {{UniBEV}: Multi-modal {3D} Object Detection with Uniform {BEV} Encoders for Robustness against Missing Sensor Modalities},
+  booktitle = {Proceedings of the IEEE Intelligent Vehicles Symposium ({IV})},
+  pages     = {2776--2783},
+  year      = {2024},
+  publisher = {IEEE},
+  doi       = {10.1109/IV55156.2024.10588783}
+}
+
+% ---------- RGB-IR / RGB-T tespit ve izleme ----------
+
+@misc{yang_2025_scarfdetr,
+  author        = {Yang, Shuo and Xing, Yinghui and Zhang, Shizhou and Niu, Zhilong},
+  title         = {On Modality Incomplete Infrared-Visible Object Detection: An Architecture Compatibility Perspective},
+  year          = {2025},
+  eprint        = {2511.06406},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2511.06406}
+}
+
+@misc{jiang_2026_contamination,
+  author        = {Jiang, Siqi and Liu, Xianhui and Hu, Lingyun},
+  title         = {Beyond Missing Information: Contamination Control and Cross-State Calibration for Missing-Modality {RGB-IR} Object Detection},
+  year          = {2026},
+  eprint        = {2612.01770},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2612.01770}
+}
+
+@misc{karacaoglan_2026_visibledeg,
+  author        = {Karacaoglan, Enes and Gardi, Hamza A. A.},
+  title         = {Robustness of {RGB-T} Pedestrian Detection Under Controlled Visible-Branch Degradation},
+  year          = {2026},
+  eprint        = {2612.04661},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2612.04661}
+}
+
+% Yazar sirasi arXiv sayfasindan (OpenAlex: Lu, Li, Zhao, Tang, Luo -- farkli). OpenAlex yili 2024; cilt 133.
+@article{lu_2024_missingrgbt,
+  author  = {Lu, Andong and Zhao, Jiacong and Li, Chenglong and Tang, Jin and Luo, Bin},
+  title   = {Modality-missing {RGBT} Tracking: Invertible Prompt Learning and High-quality Benchmarks},
+  journal = {International Journal of Computer Vision},
+  volume  = {133},
+  number  = {5},
+  pages   = {2599--2619},
+  year    = {2024},
+  doi     = {10.1007/s11263-024-02311-4}
+}
+
+% DOGRULANAMADI (bib'e alinmadi): Univ. of Twente yuksek lisans tezi "Evaluating (and Improving)
+% Multimodal Fusion Robustness in Drone-Based Object Detection (Under Sensor Degradation)" --
+% essay.utwente.nl/p/110866 icerik dondurmedi; yazar/yil/baslik teyit edilemedi.

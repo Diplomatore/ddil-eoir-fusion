@@ -1,0 +1,34 @@
+{
+  "run_id": "20261207-081613_cft_s0",
+  "varyant": "cft",
+  "seed": "0",
+  "etiket": "CFT resmî protokol 100ep sahne",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k3-cft-v2",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 10,
+    "alt_sinir": {
+      "val_map50": 2.0
+    },
+    "sabit_sn": 1800,
+    "ilerleme_zorunlu_sn": 3600
+  },
+  "komut": [
+    "python",
+    "scripts/rakip_kos.py",
+    "--rakip",
+    "cft",
+    "--bolme",
+    "sahne",
+    "--seed",
+    "0",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261207-081613_cft_s0"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-07T08:16:17",
+  "makine": "e600df0917d4"
+}

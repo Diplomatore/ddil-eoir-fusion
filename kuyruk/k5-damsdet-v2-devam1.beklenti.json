@@ -1,0 +1,119 @@
+{
+ "_aciklama": "K5 DAMSDet v2 — eski k5-damsdet (rakip-kurucu, 2026-12-08) İPTAL: a1 duman satırı test_map50 yazmadığı için aşama kapısı 'başarılı koşum yok' ile düşecekti ve şef 2026-12-09 'özgün ölçekte, YOLO/CFT ile aynı nokta' istedi. Ana karşılaştırma = ortak geometri; resmî = replikasyon. Kodek satırı k5-m3fd-test'in test kodek önbelleğinden SONRA. Test satırları DDIL_TEST_KILIDI=ACIK + K5_TEST_KILIDI.json ister. Ana anahtar k5_map50 (duman: senaryo sayısı).",
+ "_yazim": "2026-12-09T13:38:06 (deney-yürütücü; koşumdan ÖNCE, test görülmeden)",
+ "metrik": "k5_map50",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "duman",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "duman_preds_bicim_ok",
+     "alt": 9,
+     "ust": 22,
+     "kaynak": "her senaryo preds_<s>.json.gz ortak biçimde (resmî 9, ortak 22)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "duman_resmi_esdeger",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "damsdet_esdegerlik.py (yalnız resmî duman yazar)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "duman_agirlik_eslesen_anahtar_orani",
+     "alt": 1.0,
+     "ust": 1.0,
+     "kaynak": "yayımlı pdparams tam eşleşme"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "duman_c50_goruntu_disi",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "kutular özgün piksel sınırında"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "duman_bozulma_etkili",
+     "alt": 4,
+     "ust": 21,
+     "kaynak": "CPU dumanı 2026-12-09 (5 kare): 7 bozulmanın 5'i c50 sayısını değiştirdi; 20 karede en az 4 beklenir"
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "kilitli test + OOD",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 5
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "damsdet_resmi-test",
+     "alt": 78.2,
+     "ust": 82.2,
+     "kaynak": "Guo vd. 2024 DAMSDet T1: M3FD mAP50 80.2 ± 2.0 (k5-damsdet ön-kaydıyla aynı; rakip-kurucu 2026-12-08)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "damsdet_ortak-test",
+     "alt": 72.2,
+     "ust": 82.2,
+     "kaynak": "resmî aralık + alt pay −6: çift yeniden örnekleme (640×480 doğrusal → 640×640 kübik); 5-kare CPU dumanında resmî↔ortak c50 kutu IoU ort 0.934 → küçük düşüş beklenir; resmîyi aşması beklenmez"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "damsdet_kodek-test",
+     "alt": 68.2,
+     "ust": 82.2,
+     "kaynak": "k5_map50 = kodek_temiz; ortak aralık − 4 (H.264 QP23 tüm-intra artefaktı; val'de YOLO kodek_temiz − temiz ≈ −1…−3, H15)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "damsdet_flir-test",
+     "alt": 0.5,
+     "ust": 80.0,
+     "kaynak": "sıfır-atış OOD; FLIR alan içi CFT mAP50 78.7 (Qingyun vd. 2021) → M3FD ağırlığı bunu aşamaz; alt yalnız mekanik"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "damsdet_llvip-test",
+     "alt": 0.5,
+     "ust": 97.6,
+     "kaynak": "sıfır-atış OOD; LLVIP alan içi YOLOv5 IR mAP50 ≈ 94.6–97.6 (Jia vd. 2021) → aşılamaz; alt yalnız mekanik"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "test_map50__rgb_karartma",
+     "alt": 30.0,
+     "ust": 82.2,
+     "kaynak": "Yang vd. 2025 Scarf-DETR T1: DAMSDet IR-only 44.4 (M3FD); OOD satırları da bu anahtarı yazar → geniş"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "test_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "literatur-cipa §6 tavan kuralı 2"
+    }
+   ]
+  }
+ }
+}

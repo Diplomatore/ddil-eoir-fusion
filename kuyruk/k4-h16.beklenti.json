@@ -1,0 +1,22 @@
+{
+ "_aciklama": "ÖN-KAYIT (şef, 2026-12-10; hipotezler/H16.md'den SONRA, k4-h16'nın hiçbir koşumu yokken). YEREL GTX 1650, 0 L4. H05 sS × zamansal kopya T (H14-a0/H13 makinesi, kol noop). KEŞİFSEL, yalnız val. Sonucun yönü durdurmaz; yalnız kart tavanları (a)-(c) ve mekanik ihlaller durdurur.",
+ "kartlar": {"hipotezler/H16.md": {"mtime": "2026-12-10"}},
+ "metrik": "h16_ana",
+ "metrik_tanim": "h16_ana = paket_T(H05) = ort(val_map50__paket_kaybi_p30_zaman, val_map50__paket_kaybi_p50_zaman)",
+ "yon": "max",
+ "kart_beklenti_bantlari": {"_not": "KURAL DEĞİL", "paket_T_H05_merkez": 29.0, "paket_T_H05_bant": [26, 32], "delta_K_merkez": 2.0, "delta_K_bant": [-1, 5]},
+ "asama": {
+  "1": {"aciklama": "H05 s0 × T (kısa tam koşum = duman) — tavanlar DURDURUR",
+        "kurallar": [{"tur": "sonlu"},
+                     {"tur": "aralik", "alt": 15.0, "ust": 34.27, "kaynak": "H16 tavan (c) alt = dual sıfır val altı; tavan (a) üst = H05 val temiz en düşük tohum (34.28)"},
+                     {"tur": "ikincil_aralik", "metrik": "h13_esleme_ihlal", "alt": 0, "ust": 0, "kaynak": "H16 tavan (b)"},
+                     {"tur": "ikincil_aralik", "metrik": "h13_f_ihlal", "alt": 0, "ust": 0, "kaynak": "H16 tavan (b)"},
+                     {"tur": "min_kosum", "n": 1}]},
+  "3": {"aciklama": "H05 s1, s2 × T — aynı tavanlar",
+        "kurallar": [{"tur": "sonlu"},
+                     {"tur": "aralik", "alt": 15.0, "ust": 34.27, "kaynak": "H16 tavan (a)/(c)"},
+                     {"tur": "ikincil_aralik", "metrik": "h13_esleme_ihlal", "alt": 0, "ust": 0, "kaynak": "H16 tavan (b)"},
+                     {"tur": "ikincil_aralik", "metrik": "h13_f_ihlal", "alt": 0, "ust": 0, "kaynak": "H16 tavan (b)"},
+                     {"tur": "min_kosum", "n": 2}]}
+ }
+}

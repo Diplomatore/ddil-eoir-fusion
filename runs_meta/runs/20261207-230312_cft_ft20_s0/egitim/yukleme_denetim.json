@@ -1,0 +1,20 @@
+{
+ "kol": "B",
+ "p_d": 0.0,
+ "aktarim": {
+  "istenen_exclude": [
+   "anchor"
+  ],
+  "aktarilan": 1445,
+  "model": 1445,
+  "checkpoint": 1445
+ },
+ "anchor_esit": {
+  "model.46.anchors": true,
+  "model.46.anchor_grid": true
+ },
+ "durum_sozlugu_anahtar": 1445,
+ "checkpoint_anahtar": 1445,
+ "noautoanchor": true,
+ "baslangic": "/content/calisma/20261207-230312_cft_ft20_s0/taban_best.pt"
+}

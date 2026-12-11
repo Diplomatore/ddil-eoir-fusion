@@ -1,0 +1,57 @@
+{
+ "rakip": "yolov8_dual_rgbcoco_md",
+ "bolme": "duman",
+ "seed": 0,
+ "epochs": 2,
+ "imgsz": 320,
+ "batch": 8,
+ "workers": 8,
+ "amp": "acik",
+ "cache": "False",
+ "close_mosaic": 0,
+ "bozulma": "hepsi",
+ "bozulma_seed": 0,
+ "cihaz": "cuda:0 / NVIDIA L4",
+ "torch": "2.5.1+cu121",
+ "veri": "/content/data",
+ "gorunum": {
+  "bolme": "duman",
+  "veri": "/content/data",
+  "gorunum": "/content/gorunum",
+  "bolumler": {
+   "train": {
+    "kaynak": "/content/data/m3fd_duman/train",
+    "n": 64,
+    "imza": "87cd2f3fa08e",
+    "yeni_kuruldu": false,
+    "coco": "/content/data/m3fd_duman/train/coco.json"
+   },
+   "val": {
+    "kaynak": "/content/data/m3fd_duman/val",
+    "n": 32,
+    "imza": "6545bb76c72f",
+    "yeni_kuruldu": false,
+    "coco": "/content/data/m3fd_duman/val/coco.json"
+   }
+  },
+  "yaml": {
+   "dual": "/content/gorunum/rgbt/duman/dual.yaml",
+   "rgb": "/content/gorunum/rgbt/duman/rgb.yaml",
+   "ir": "/content/gorunum/rgbt/duman/ir.yaml",
+   "cft": "/content/gorunum/cft/duman/cft.yaml"
+  }
+ },
+ "yerel_calisma": "/content/calisma/20261208-205831_yolov8_dual_rgbcoco_md_duman_s0",
+ "baslangic": "2026-12-08T20:58:34",
+ "colab": true,
+ "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+ "modalite_dropout": 0.3,
+ "egit_betigi": "varyantlar/h07_baskinlik_rgbcoco/egit.py",
+ "h07": {
+  "kol": "dual",
+  "mod": "rgbdal",
+  "agirlik": "yolov8n.pt (Ultralytics COCO)",
+  "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+ },
+ "bitis": "2026-12-08T20:59:22"
+}

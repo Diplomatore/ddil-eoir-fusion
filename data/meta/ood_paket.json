@@ -1,0 +1,18 @@
+{
+ "llvip": {
+  "zip": "data/ood_paket/ood_llvip_test.zip",
+  "bayt": 779295189,
+  "sha256": "bdc7befbe3468c888b534a06a7a282fe063fbfcae0eb7b523d222eb4592b5623",
+  "uye": 10397,
+  "colab_acma": "unzip -q ood_llvip_test.zip -d /content/data  → /content/data/ood/llvip/test",
+  "liste_imzasi": "12eb83821d7765c734133a1509a0050d6efa6e48d7e580b685ce21f8346cb38a"
+ },
+ "flir": {
+  "zip": "data/ood_paket/ood_flir_test.zip",
+  "bayt": 196115560,
+  "sha256": "34eb133cc914daa18fde3346a3d18b9708f22acf3d89e9f9ccbc061358e8284c",
+  "uye": 3047,
+  "colab_acma": "unzip -q ood_flir_test.zip -d /content/data  → /content/data/ood/flir/test",
+  "liste_imzasi": "f0e22242ccd37622c1eaba36a70c7a35b7cf2d2ba3c623eae7e1a097de5f9464"
+ }
+}

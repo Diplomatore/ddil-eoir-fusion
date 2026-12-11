@@ -1,0 +1,90 @@
+{
+ "kosul": "C3",
+ "agirlik": "runs/20261208-051836_yolov8_dual_kapi_s0/egitim/weights/best.pt",
+ "agirlik_sha256": "dec2b20cdfa20b613ba8d652627d21aabe6025069a7d0d54c602d8846d634e31",
+ "wbar": "<WS>\\sonuclar\\analiz\\h09_wbar.json",
+ "wbar_anahtar": "20261208-051836_yolov8_dual_kapi_s0",
+ "ek_modul": "varyantlar.h02_uzamsal_kapi.moduller",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "bolum_dir": "data/m3fd_duman/val",
+ "maske_esik": 0.5,
+ "mudahale_ozet": {
+  "paket_kaybi_p30": {
+   "21": {
+    "kare": 32,
+    "w_rgb_ort_uygulanan": 0.7721091664972759,
+    "w_ir_ort_uygulanan": 0.8054666675272442,
+    "w_min": 0.029637280851602554,
+    "w_max": 1.6115657091140747,
+    "degisen_hucre": 46080,
+    "degisen_hucre_orani": 0.26785714285714285
+   },
+   "22": {
+    "kare": 32,
+    "w_rgb_ort_uygulanan": 0.6421463901088351,
+    "w_ir_ort_uygulanan": 0.7720247776735396,
+    "w_min": 0.09087267518043518,
+    "w_max": 1.5822190046310425,
+    "degisen_hucre": 11520,
+    "degisen_hucre_orani": 0.26785714285714285
+   },
+   "23": {
+    "kare": 32,
+    "w_rgb_ort_uygulanan": 0.544222837402707,
+    "w_ir_ort_uygulanan": 0.663315726178033,
+    "w_min": 0.15860699117183685,
+    "w_max": 1.1479942798614502,
+    "degisen_hucre": 4860,
+    "degisen_hucre_orani": 0.45200892857142855
+   }
+  },
+  "paket_kaybi_p50": {
+   "21": {
+    "kare": 32,
+    "w_rgb_ort_uygulanan": 0.7836585087435586,
+    "w_ir_ort_uygulanan": 0.7637645375160944,
+    "w_min": 0.024921981617808342,
+    "w_max": 1.6351773738861084,
+    "degisen_hucre": 76800,
+    "degisen_hucre_orani": 0.44642857142857145
+   },
+   "22": {
+    "kare": 32,
+    "w_rgb_ort_uygulanan": 0.6221197999659038,
+    "w_ir_ort_uygulanan": 0.7610637616543543,
+    "w_min": 0.0876251757144928,
+    "w_max": 1.5702494382858276,
+    "degisen_hucre": 19200,
+    "degisen_hucre_orani": 0.44642857142857145
+   },
+   "23": {
+    "kare": 32,
+    "w_rgb_ort_uygulanan": 0.5060548739773887,
+    "w_ir_ort_uygulanan": 0.6537335614363352,
+    "w_min": 0.18231382966041565,
+    "w_max": 1.0415147542953491,
+    "degisen_hucre": 7114,
+    "degisen_hucre_orani": 0.6616443452380952
+   }
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 29.102143386967743,
+   "ir_dustu": 14.94913132991867,
+   "n_rgb_dustu": 16,
+   "n_ir_dustu": 16
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 22.61402336196089,
+   "ir_dustu": 17.789003421207276,
+   "n_rgb_dustu": 21,
+   "n_ir_dustu": 11
+  }
+ },
+ "zaman": "2026-12-08T11:34:42",
+ "sure_sn": 14.5
+}

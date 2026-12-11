@@ -1,0 +1,423 @@
+{
+ "kart": "hipotezler/H13.md",
+ "model": "h01",
+ "seed": 0,
+ "kol": "K0",
+ "ebeveyn_run": "20261207-044840_yolov8_dual_md_s0",
+ "agirlik": "<WS>\\runs\\20261207-044840_yolov8_dual_md_s0\\egitim\\weights\\best.pt",
+ "agirlik_sha256": "0da73c937d308439c1efc2780f98d46c1a76d62352cbd6657a56df2889c38df9",
+ "senaryolar": [
+  "kodek_p30_U",
+  "kodek_p50_U",
+  "kodek_p30_Z",
+  "kodek_p50_Z",
+  "kodek_p30_sifir",
+  "kodek_p50_sifir"
+ ],
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\test",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": "bozulma-ek-dolgu-v2 (2026-12-09; v1 gri/satir bayt-aynı + H14 zaman)",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "maske_uretici": "h09_kapi_mudahale.Mudahale.hucre_maske (H09b K0 ile aynı); kayıt = ana senaryonun bozulma RNG'si",
+ "maske_esik": 0.5,
+ "kanca": "h09b_ayristirma.concat_kanca_tak (model.model[21|22|23] Concat)",
+ "h01_kanal": {
+  "21": [
+   64,
+   64
+  ],
+  "22": [
+   128,
+   128
+  ],
+  "23": [
+   256,
+   256
+  ]
+ },
+ "kol_tanimi": {
+  "noop": "maske boş",
+  "K0": "düşen × (1 − M_m)",
+  "KR": "düşen × (1 − M_m); ayakta kalan × (1 + M_m) (= × 2)",
+  "Kp": "düşen × (1 − p̂) bütün hücreler; p̂ = Σ kayıp satır / h1 (bozulma kaydı)",
+  "K0kay": "K0, şerit kümesi (k + s) mod n_şerit; s = random.Random(sha256('<id>|<bozulma_seed>|h13kay')[:8]).randint(1, n−1)"
+ },
+ "mudahale_ozet": {
+  "kodek_p30_U": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1194080,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 1194080,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 298520,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 298520,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 125525,
+    "maske_orani": 0.4506469354931357,
+    "degisen_hucre": 125525,
+    "degisen_hucre_orani": 0.4506469354931357
+   }
+  },
+  "kodek_p30_Z": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1194080,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 1194080,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 298520,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 298520,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 125525,
+    "maske_orani": 0.4506469354931357,
+    "degisen_hucre": 125525,
+    "degisen_hucre_orani": 0.4506469354931357
+   }
+  },
+  "kodek_p30_sifir": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1194080,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 1194080,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 298520,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 298520,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 125525,
+    "maske_orani": 0.4506469354931357,
+    "degisen_hucre": 125525,
+    "degisen_hucre_orani": 0.4506469354931357
+   }
+  },
+  "kodek_p50_U": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1989280,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 1989280,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 497320,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 497320,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 188095,
+    "maske_orani": 0.6752793095525303,
+    "degisen_hucre": 188095,
+    "degisen_hucre_orani": 0.6752793095525303
+   }
+  },
+  "kodek_p50_Z": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1989280,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 1989280,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 497320,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 497320,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 188095,
+    "maske_orani": 0.6752793095525303,
+    "degisen_hucre": 188095,
+    "degisen_hucre_orani": 0.6752793095525303
+   }
+  },
+  "kodek_p50_sifir": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1989280,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 1989280,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 497320,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 497320,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 188095,
+    "maske_orani": 0.6752793095525303,
+    "degisen_hucre": 188095,
+    "degisen_hucre_orani": 0.6752793095525303
+   }
+  }
+ },
+ "maske_hash": {
+  "paket_kaybi_p30": {
+   "dolgu_ozet_sha256": {
+    "kodek_U": "e621ea13b5a82e97b81196d6e095e47d541b8637c294e997ad001fe4792414ba",
+    "kodek_Z": "e621ea13b5a82e97b81196d6e095e47d541b8637c294e997ad001fe4792414ba",
+    "kodek_sifir": "e621ea13b5a82e97b81196d6e095e47d541b8637c294e997ad001fe4792414ba"
+   },
+   "n": {
+    "kodek_U": 831,
+    "kodek_Z": 831,
+    "kodek_sifir": 831
+   }
+  },
+  "paket_kaybi_p50": {
+   "dolgu_ozet_sha256": {
+    "kodek_U": "81eb3ea03bc3c49b36a34a9f589013e48b3ff858ce89aa15264bf8c644df176d",
+    "kodek_Z": "81eb3ea03bc3c49b36a34a9f589013e48b3ff858ce89aa15264bf8c644df176d",
+    "kodek_sifir": "81eb3ea03bc3c49b36a34a9f589013e48b3ff858ce89aa15264bf8c644df176d"
+   },
+   "n": {
+    "kodek_U": 831,
+    "kodek_Z": 831,
+    "kodek_sifir": 831
+   }
+  }
+ },
+ "maske_hash_esit": true,
+ "f_denetim": {
+  "denetlenen": 14958,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "kp": {
+  "sapma_maks": 0.0,
+  "phat_ozet": {}
+ },
+ "kay": {
+  "serit_farkli": 0,
+  "piksel_farkli": 0,
+  "hucre_farkli_kare": {
+   "21": 0,
+   "22": 0,
+   "23": 0
+  },
+  "kismi_serit_kare": 0,
+  "kaydirma_aralik_disi": 0,
+  "ortusme_ozet": {},
+  "k23_not": "stride-32 hücresi iki şeridi kapsar; tek sayılı kaydırma şerit eşleşmesini değiştirir (betimleyici)"
+ },
+ "referanslar": {},
+ "mekanizma_ham": {
+  "kodek_p30_U|rgb": {
+   "gt_kayip": 983,
+   "tp_kayip": 487,
+   "gt_saglam": 2305,
+   "tp_saglam": 1422,
+   "fp_kayip": 92,
+   "fp_saglam": 543,
+   "kare": 404
+  },
+  "kodek_p30_U|ir": {
+   "gt_kayip": 1134,
+   "tp_kayip": 598,
+   "gt_saglam": 2652,
+   "tp_saglam": 1637,
+   "fp_kayip": 199,
+   "fp_saglam": 600,
+   "kare": 427
+  },
+  "kodek_p50_U|ir": {
+   "gt_kayip": 1733,
+   "tp_kayip": 911,
+   "gt_saglam": 1697,
+   "tp_saglam": 1047,
+   "fp_kayip": 248,
+   "fp_saglam": 481,
+   "kare": 410
+  },
+  "kodek_p50_U|rgb": {
+   "gt_kayip": 1763,
+   "tp_kayip": 833,
+   "gt_saglam": 1881,
+   "tp_saglam": 1056,
+   "fp_kayip": 159,
+   "fp_saglam": 374,
+   "kare": 421
+  },
+  "kodek_p30_Z|rgb": {
+   "gt_kayip": 983,
+   "tp_kayip": 492,
+   "gt_saglam": 2305,
+   "tp_saglam": 1432,
+   "fp_kayip": 100,
+   "fp_saglam": 527,
+   "kare": 404
+  },
+  "kodek_p30_Z|ir": {
+   "gt_kayip": 1134,
+   "tp_kayip": 605,
+   "gt_saglam": 2652,
+   "tp_saglam": 1657,
+   "fp_kayip": 189,
+   "fp_saglam": 589,
+   "kare": 427
+  },
+  "kodek_p50_Z|ir": {
+   "gt_kayip": 1733,
+   "tp_kayip": 917,
+   "gt_saglam": 1697,
+   "tp_saglam": 1051,
+   "fp_kayip": 233,
+   "fp_saglam": 487,
+   "kare": 410
+  },
+  "kodek_p50_Z|rgb": {
+   "gt_kayip": 1763,
+   "tp_kayip": 852,
+   "gt_saglam": 1881,
+   "tp_saglam": 1061,
+   "fp_kayip": 167,
+   "fp_saglam": 367,
+   "kare": 421
+  },
+  "kodek_p30_sifir|rgb": {
+   "gt_kayip": 983,
+   "tp_kayip": 441,
+   "gt_saglam": 2305,
+   "tp_saglam": 1316,
+   "fp_kayip": 93,
+   "fp_saglam": 402,
+   "kare": 404
+  },
+  "kodek_p30_sifir|ir": {
+   "gt_kayip": 1134,
+   "tp_kayip": 562,
+   "gt_saglam": 2652,
+   "tp_saglam": 1530,
+   "fp_kayip": 144,
+   "fp_saglam": 538,
+   "kare": 427
+  },
+  "kodek_p50_sifir|ir": {
+   "gt_kayip": 1733,
+   "tp_kayip": 850,
+   "gt_saglam": 1697,
+   "tp_saglam": 937,
+   "fp_kayip": 225,
+   "fp_saglam": 386,
+   "kare": 410
+  },
+  "kodek_p50_sifir|rgb": {
+   "gt_kayip": 1763,
+   "tp_kayip": 799,
+   "gt_saglam": 1881,
+   "tp_saglam": 940,
+   "fp_kayip": 152,
+   "fp_saglam": 278,
+   "kare": 421
+  }
+ },
+ "dusen_alt": {
+  "kodek_p30_U": {
+   "rgb_dustu": 45.151669787472024,
+   "ir_dustu": 47.1917365617647,
+   "n_rgb_dustu": 404,
+   "n_ir_dustu": 427
+  },
+  "kodek_p50_U": {
+   "rgb_dustu": 38.52263460916937,
+   "ir_dustu": 45.7175738039292,
+   "n_rgb_dustu": 421,
+   "n_ir_dustu": 410
+  },
+  "kodek_p30_Z": {
+   "rgb_dustu": 45.92294724651092,
+   "ir_dustu": 48.25727754828034,
+   "n_rgb_dustu": 404,
+   "n_ir_dustu": 427
+  },
+  "kodek_p50_Z": {
+   "rgb_dustu": 38.384960781369564,
+   "ir_dustu": 46.972166022543696,
+   "n_rgb_dustu": 421,
+   "n_ir_dustu": 410
+  },
+  "kodek_p30_sifir": {
+   "rgb_dustu": 41.43650998142184,
+   "ir_dustu": 42.58770335238991,
+   "n_rgb_dustu": 404,
+   "n_ir_dustu": 427
+  },
+  "kodek_p50_sifir": {
+   "rgb_dustu": 35.34508085253151,
+   "ir_dustu": 41.116409883497894,
+   "n_rgb_dustu": 421,
+   "n_ir_dustu": 410
+  }
+ },
+ "esleme": {
+  "ihlal": 0,
+  "denetlenen": 4986,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T20:32:55",
+ "sure_sn": 704.7,
+ "h15": {
+  "kart": "hipotezler/H15.md",
+  "onbellek": "<WS>\\data\\kodek_onbellek_test\\yolo",
+  "kodek_kayit_sha256": "e268093f5689a908ce12b179420d7f43737767142d2a533f78267bbe584eabbe",
+  "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+  "kol_z": "Z-a",
+  "kodek_sayac": {
+   "sha_denetlenen": 9972,
+   "esleme_ihlal": 0,
+   "esleme_denetlenen": 9972,
+   "ornek": [],
+   "dis4_bilgi": 1359
+  },
+  "not": "maske bozulma kaydından (H13 kare_kaydi), görüntü kodek önbelleğinden; harita ↔ RNG eşitliği kodek_sayac"
+ }
+}

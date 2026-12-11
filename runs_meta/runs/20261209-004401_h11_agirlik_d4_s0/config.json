@@ -1,0 +1,22 @@
+{
+  "run_id": "20261209-004401_h11_agirlik_d4_s0",
+  "varyant": "h11_agirlik_d4",
+  "seed": "0",
+  "etiket": "H11 d4: 9 CFT ağırlığı Drive → runs/<id>/egitim/weights/ (taban best.pt, H04 kolları last.pt = metrics.json'ı üreten dosya), sha256 kaydı",
+  "ebeveyn": null,
+  "hipotez": "H11",
+  "kuyruk": "k4-h11-d4-v2",
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "varyantlar/h11_dolgu/agirlik_kopyala.py",
+    "--dalga",
+    "4",
+    "--run-dir",
+    "<WS>\\runs\\20261209-004401_h11_agirlik_d4_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-09T00:44:01",
+  "makine": "LAPTOP-SKK5GIC3"
+}

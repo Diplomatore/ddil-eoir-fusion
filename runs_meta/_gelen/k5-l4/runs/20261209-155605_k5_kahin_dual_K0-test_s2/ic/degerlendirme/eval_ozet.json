@@ -1,0 +1,136 @@
+{
+ "rakip": "yolov8_dual",
+ "agirlik": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261206-192142_yolov8_dual_s2/egitim/weights/best.pt",
+ "bolum": "/content/data/m3fd/sahne/test",
+ "n_goruntu": 831,
+ "imgsz": 640,
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "cihaz": "NVIDIA L4",
+ "param_sayisi": 4362434,
+ "fp_guven_esigi": 0.25,
+ "senaryo": {
+  "paket_kaybi_p30": {
+   "map50": 34.204585054533844,
+   "map5095": 19.00757209240072,
+   "ap50_sinif": {
+    "People": 40.385393969082294,
+    "Car": 69.82383182869573,
+    "Bus": 30.28217536761601,
+    "Motorcycle": 14.66580790352634,
+    "Lamp": 16.864946670886937,
+    "Truck": 33.20535458739581
+   },
+   "fp": 1107,
+   "fppi": 1.332129963898917,
+   "duyarlilik_c25": 0.46833474696070115,
+   "n_tespit": 33752,
+   "dusen_modalite": {
+    "rgb": 404,
+    "ir": 427
+   }
+  },
+  "paket_kaybi_p50": {
+   "map50": 24.276321101174755,
+   "map5095": 13.481002578804585,
+   "ap50_sinif": {
+    "People": 32.89042172098574,
+    "Car": 60.119796663230716,
+    "Bus": 13.917378555752455,
+    "Motorcycle": 7.2547780980833645,
+    "Lamp": 9.679051946714056,
+    "Truck": 21.796499622282198
+   },
+   "fp": 837,
+   "fppi": 1.0072202166064983,
+   "duyarlilik_c25": 0.3640090472151541,
+   "n_tespit": 27568,
+   "dusen_modalite": {
+    "rgb": 421,
+    "ir": 410
+   }
+  },
+  "paket_kaybi_p30_gri": {
+   "map50": 36.45890414696981,
+   "map5095": 20.61785856905515,
+   "ap50_sinif": {
+    "People": 43.648645960142716,
+    "Car": 73.32212639710112,
+    "Bus": 31.323941479085367,
+    "Motorcycle": 13.828152391501746,
+    "Lamp": 17.049501950900357,
+    "Truck": 39.581056703087505
+   },
+   "fp": 1246,
+   "fppi": 1.4993983152827919,
+   "duyarlilik_c25": 0.5005654509471303,
+   "n_tespit": 34549,
+   "dusen_modalite": {
+    "rgb": 404,
+    "ir": 427
+   }
+  },
+  "paket_kaybi_p50_gri": {
+   "map50": 27.230756197883384,
+   "map5095": 15.166561911260072,
+   "ap50_sinif": {
+    "People": 34.7571117413393,
+    "Car": 64.2305466239286,
+    "Bus": 13.287778262495312,
+    "Motorcycle": 8.286427189355374,
+    "Lamp": 11.994744380537211,
+    "Truck": 30.827928989644448
+   },
+   "fp": 979,
+   "fppi": 1.178098676293622,
+   "duyarlilik_c25": 0.4059937800395816,
+   "n_tespit": 28905,
+   "dusen_modalite": {
+    "rgb": 421,
+    "ir": 410
+   }
+  },
+  "paket_kaybi_p30_satir": {
+   "map50": 38.019425764134304,
+   "map5095": 21.52529418446122,
+   "ap50_sinif": {
+    "People": 47.39325014861632,
+    "Car": 74.57556830175854,
+    "Bus": 32.64444572965537,
+    "Motorcycle": 15.60865810115986,
+    "Lamp": 19.110118006195655,
+    "Truck": 38.78451429742012
+   },
+   "fp": 1254,
+   "fppi": 1.5090252707581226,
+   "duyarlilik_c25": 0.5286966355668645,
+   "n_tespit": 35450,
+   "dusen_modalite": {
+    "rgb": 404,
+    "ir": 427
+   }
+  },
+  "paket_kaybi_p50_satir": {
+   "map50": 29.112724571096827,
+   "map5095": 15.925433362274925,
+   "ap50_sinif": {
+    "People": 39.92017170212504,
+    "Car": 65.55350737701872,
+    "Bus": 16.790363130230705,
+    "Motorcycle": 12.20180321868738,
+    "Lamp": 13.702538807520733,
+    "Truck": 26.507963190998375
+   },
+   "fp": 1019,
+   "fppi": 1.2262334536702768,
+   "duyarlilik_c25": 0.43115634718688156,
+   "n_tespit": 29973,
+   "dusen_modalite": {
+    "rgb": 421,
+    "ir": 410
+   }
+  }
+ },
+ "bozulma_ek_surum": "bozulma-ek-dolgu-v2 (2026-12-09; v1 gri/satir bayt-aynı + H14 zaman)",
+ "degerlendirme_sure_sn": 424.5
+}

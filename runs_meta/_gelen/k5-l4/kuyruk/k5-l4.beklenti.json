@@ -1,0 +1,275 @@
+{
+ "_aciklama": "v2 bölüşüm (2026-12-09 ~14:30, şef/kullanıcı süre kararı); satır komutları ve aralık kaynakları kuyruk_yaz.py v1 ile AYNI (v1 dosyaları başlatılmadan '.IPTAL-2026-12-09b' oldu). Test satırları DDIL_TEST_KILIDI=ACIK + kuyruk/K5_TEST_KILIDI.json ister. Colab L4 --paralel N (sonuç-nötr: değerlendirme yalnız çıkarım; aynı GPU'da eşzamanlı süreçler deterministik çıktıyı değiştirmez — yerel ölçüm 2026-12-09: YOLO N=1/2/3 eşzamanlı, val mAP50 aynı 33.35). Sıra: a1 köprü dumanı → M3FD model (katman A, CFT, kâhin, H07/H02/H05) → OOD FLIR A → OOD LLVIP A. OOD katman B (H02/H05/H07) KAPSAM DIŞI (k5-finalistler.md §1).",
+ "_yazim": "2026-12-09T14:13:01 (deney-yürütücü; koşumdan ÖNCE, test görülmeden)",
+ "metrik": "k5_map50",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "köprü dumanı (L4)",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 4
+    },
+    {
+     "tur": "aralik",
+     "alt": 5.0,
+     "ust": 90.0,
+     "kaynak": "CPU köprü dumanı 2026-12-09 (aynı 32 kare): h02_s0 37.50, kolA_s0 38.32; yalnız mekanik"
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "M3FD model + kâhin + OOD A",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "k5_n_goruntu",
+     "alt": 831,
+     "ust": 3463,
+     "kaynak": "M3FD test 831 · FLIR 1013 · LLVIP 3463 (köprü ayrıca tam sayıyı assert eder)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "test_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 1.0,
+     "kaynak": "literatur-cipa §6 tavan kuralı 2 (k3/k4 kuyruklarıyla aynı); OOD satırları da yazar → ≤ 1"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 88
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_dual-test",
+     "alt": 24.67,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 32.67 (n=3; runs 20261206-145017, 20261206-170559, 20261206-192142) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_rgb-test",
+     "alt": 17.88,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 25.88 (n=3; runs 20261206-133058, 20261206-154644, 20261206-180202) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ir-test",
+     "alt": 23.83,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 31.83 (n=3; runs 20261206-141059, 20261206-162645, 20261206-184217) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_h01-test",
+     "alt": 27.03,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 35.03 (n=3; runs 20261207-044840, 20261207-054530, 20261207-064208) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kolA-test",
+     "alt": 32.45,
+     "ust": 80.2,
+     "kaynak": "alt = val temiz ort 40.45 (n=3; runs 20261207-220321, 20261208-000219, 20261208-020110) − 8 (3 × blok-bootstrap SD 2.6); üst 80.2 = DAMSDet M3FD mAP50 (Guo vd. 2024 T1, SOTA) — CFT ailesi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kolB-test",
+     "alt": 31.34,
+     "ust": 80.2,
+     "kaynak": "alt = val temiz ort 39.34 (n=3; runs 20261207-230312, 20261208-010208, 20261208-030047) − 8 (3 × blok-bootstrap SD 2.6); üst 80.2 = DAMSDet M3FD mAP50 (Guo vd. 2024 T1, SOTA) — CFT ailesi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_cft-test",
+     "alt": 33.7,
+     "ust": 80.2,
+     "kaynak": "alt = val temiz ort 41.70 (n=3; runs 20261207-081613, 20261207-124014, 20261207-170535) − 8 (3 × blok-bootstrap SD 2.6); üst 80.2 = DAMSDet M3FD mAP50 (Guo vd. 2024 T1, SOTA) — CFT ailesi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_h07N-test",
+     "alt": 30.22,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 38.22 (n=3; runs 20261208-210145, 20261208-215730, 20261208-225228) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_h07D-test",
+     "alt": 30.2,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 38.20 (n=3; runs 20261209-014541, 20261209-043907, 20261209-053808) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_h07tani-test",
+     "alt": 27.33,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 35.33 (n=3; runs 20261208-234737, 20261209-002655, 20261209-010612) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_h02-test",
+     "alt": 27.59,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 35.59 (n=3; runs 20261208-051836, 20261208-121144, 20261208-131106) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_h05-test",
+     "alt": 26.28,
+     "ust": 82.5,
+     "kaynak": "alt = val temiz ort 34.28 (n=1; runs 20261208-100019) − 8 (3 × blok-bootstrap SD 2.6); üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_cft-test",
+     "alt": 66.2,
+     "ust": 70.2,
+     "kaynak": "CFT replikasyon çıpası: Qingyun vd. CFT M3FD sahne testi mAP50 68.2 (DAMSDet T1 aktarımı) ± 2.0 (literatur-cipa §3)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kahin_h01_noop-test",
+     "alt": 12.55,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = p50 mAP50; val ort 20.55 (n=3, runs *_h13_h01_noop_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kahin_h01_K0-test",
+     "alt": 18.72,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = p50 mAP50; val ort 26.72 (n=3, runs *_h13_h01_K0_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kahin_dual_noop-test",
+     "alt": 5.38,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = p50 mAP50; val ort 13.38 (n=3, runs *_h13_dual_noop_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_kahin_dual_K0-test",
+     "alt": 10.16,
+     "ust": 82.5,
+     "kaynak": "k5_map50 = p50 mAP50; val ort 18.16 (n=3, runs *_h13_dual_K0_s*) − 8; üst 82.5 = YOLOv8n dual rastgele 8:2 (sızıntılı) kalibrasyon K3 — sahne testi bunu aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_flir_dual-test",
+     "alt": 0.5,
+     "ust": 80.0,
+     "kaynak": "sıfır-atış; M3FD→flir aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: FLIR alan içi CFT mAP50 78.7 (Qingyun vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_flir_rgb-test",
+     "alt": 0.5,
+     "ust": 80.0,
+     "kaynak": "sıfır-atış; M3FD→flir aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: FLIR alan içi CFT mAP50 78.7 (Qingyun vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_flir_ir-test",
+     "alt": 0.5,
+     "ust": 80.0,
+     "kaynak": "sıfır-atış; M3FD→flir aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: FLIR alan içi CFT mAP50 78.7 (Qingyun vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_flir_h01-test",
+     "alt": 0.5,
+     "ust": 80.0,
+     "kaynak": "sıfır-atış; M3FD→flir aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: FLIR alan içi CFT mAP50 78.7 (Qingyun vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_flir_cft-test",
+     "alt": 0.5,
+     "ust": 80.0,
+     "kaynak": "sıfır-atış; M3FD→flir aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: FLIR alan içi CFT mAP50 78.7 (Qingyun vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_flir_kolA-test",
+     "alt": 0.5,
+     "ust": 80.0,
+     "kaynak": "sıfır-atış; M3FD→flir aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: FLIR alan içi CFT mAP50 78.7 (Qingyun vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_flir_kolB-test",
+     "alt": 0.5,
+     "ust": 80.0,
+     "kaynak": "sıfır-atış; M3FD→flir aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: FLIR alan içi CFT mAP50 78.7 (Qingyun vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_llvip_dual-test",
+     "alt": 0.5,
+     "ust": 97.6,
+     "kaynak": "sıfır-atış; M3FD→llvip aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: LLVIP alan içi YOLOv5 IR mAP50 ≈ 94.6–97.6 (Jia vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_llvip_rgb-test",
+     "alt": 0.5,
+     "ust": 97.6,
+     "kaynak": "sıfır-atış; M3FD→llvip aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: LLVIP alan içi YOLOv5 IR mAP50 ≈ 94.6–97.6 (Jia vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_llvip_ir-test",
+     "alt": 0.5,
+     "ust": 97.6,
+     "kaynak": "sıfır-atış; M3FD→llvip aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: LLVIP alan içi YOLOv5 IR mAP50 ≈ 94.6–97.6 (Jia vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_llvip_h01-test",
+     "alt": 0.5,
+     "ust": 97.6,
+     "kaynak": "sıfır-atış; M3FD→llvip aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: LLVIP alan içi YOLOv5 IR mAP50 ≈ 94.6–97.6 (Jia vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_llvip_cft-test",
+     "alt": 0.5,
+     "ust": 97.6,
+     "kaynak": "sıfır-atış; M3FD→llvip aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: LLVIP alan içi YOLOv5 IR mAP50 ≈ 94.6–97.6 (Jia vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_llvip_kolA-test",
+     "alt": 0.5,
+     "ust": 97.6,
+     "kaynak": "sıfır-atış; M3FD→llvip aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: LLVIP alan içi YOLOv5 IR mAP50 ≈ 94.6–97.6 (Jia vd. 2021) → sıfır-atış aşamaz"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "k5_ood_llvip_kolB-test",
+     "alt": 0.5,
+     "ust": 97.6,
+     "kaynak": "sıfır-atış; M3FD→llvip aktarım değeri literatürde yok → alt yalnız mekanik (0 = sınıf eşlemesi hatası); üst: LLVIP alan içi YOLOv5 IR mAP50 ≈ 94.6–97.6 (Jia vd. 2021) → sıfır-atış aşamaz"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "rakip": "yolov8_dual",
+ "agirlik": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261206-192142_yolov8_dual_s2/egitim/weights/best.pt",
+ "bolum": "/content/data/ood/llvip/test",
+ "n_goruntu": 3463,
+ "imgsz": 640,
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "cihaz": "NVIDIA L4",
+ "param_sayisi": 4362434,
+ "fp_guven_esigi": 0.25,
+ "senaryo": {
+  "temiz": {
+   "map50": 33.13301161402802,
+   "map5095": 16.52293376512023,
+   "ap50_sinif": {
+    "People": 33.13301161402802
+   },
+   "fp": 4589,
+   "fppi": 1.325151602656656,
+   "duyarlilik_c25": 0.37039267646350277,
+   "n_tespit": 139023,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "rgb_karartma": {
+   "map50": 31.512646223376727,
+   "map5095": 15.812880550223053,
+   "ap50_sinif": {
+    "People": 31.512646223376727
+   },
+   "fp": 11266,
+   "fppi": 3.253248628356916,
+   "duyarlilik_c25": 0.43868947241628525,
+   "n_tespit": 299471,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "ir_karartma": {
+   "map50": 1.0990648786474524,
+   "map5095": 0.4184642394815188,
+   "ap50_sinif": {
+    "People": 1.0990648786474524
+   },
+   "fp": 15,
+   "fppi": 0.004331504475887958,
+   "duyarlilik_c25": 0.0013249819320645627,
+   "n_tespit": 19697,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "paket_kaybi_p30": {
+   "map50": 12.487192624742056,
+   "map5095": 6.233129930610109,
+   "ap50_sinif": {
+    "People": 12.487192624742056
+   },
+   "fp": 7687,
+   "fppi": 2.219751660410049,
+   "duyarlilik_c25": 0.19236328595519153,
+   "n_tespit": 188713,
+   "dusen_modalite": {
+    "rgb": 1763,
+    "ir": 1700
+   }
+  },
+  "paket_kaybi_p50": {
+   "map50": 10.56168813320133,
+   "map5095": 5.512126703355254,
+   "ap50_sinif": {
+    "People": 10.56168813320133
+   },
+   "fp": 7548,
+   "fppi": 2.179613052266821,
+   "duyarlilik_c25": 0.16008190797398217,
+   "n_tespit": 176583,
+   "dusen_modalite": {
+    "rgb": 1785,
+    "ir": 1678
+   }
+  },
+  "gurultu": {
+   "map50": 0.08609556607834697,
+   "map5095": 0.01568922546622181,
+   "ap50_sinif": {
+    "People": 0.08609556607834697
+   },
+   "fp": 8,
+   "fppi": 0.002310135720473578,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 53985,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "bulaniklik": {
+   "map50": 18.068411586951573,
+   "map5095": 8.741748626753663,
+   "ap50_sinif": {
+    "People": 18.068411586951573
+   },
+   "fp": 4015,
+   "fppi": 1.1593993647126768,
+   "duyarlilik_c25": 0.254516983859311,
+   "n_tespit": 114798,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "sis": {
+   "map50": 29.91160754509174,
+   "map5095": 15.274380840633805,
+   "ap50_sinif": {
+    "People": 29.91160754509174
+   },
+   "fp": 3347,
+   "fppi": 0.9665030320531331,
+   "duyarlilik_c25": 0.3205251746567092,
+   "n_tespit": 92287,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "ir_kontrast_kaybi": {
+   "map50": 28.35274798709941,
+   "map5095": 14.941956735400064,
+   "ap50_sinif": {
+    "People": 28.35274798709941
+   },
+   "fp": 265,
+   "fppi": 0.07652324574068727,
+   "duyarlilik_c25": 0.16490002409058058,
+   "n_tespit": 58739,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  }
+ },
+ "fp_kurali": {
+  "surum": "k5-ood-fppi-v1 (2026-12-09)",
+  "degerlendirilen_kategoriler": [
+   0
+  ],
+  "yoksay_bolge_sayisi": 0,
+  "kural": "GT kategorisi dışı tahmin sayılmaz; iscrowd bölgesiyle kesişim/tespit-alanı ≥ 0.5 olan eşleşmemiş tahmin FP sayılmaz; crowd GT duyarlılık paydasına girmez (pycocotools ile aynı)"
+ },
+ "gecikme_ms": 11.879343499458628,
+ "gecikme_ucuca_ms": 19.55106550030905,
+ "gecikme_n": 100,
+ "degerlendirme_sure_sn": 1121.5
+}

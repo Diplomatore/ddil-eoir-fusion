@@ -1,0 +1,44 @@
+{
+  "run_id": "20261209-071317_yolov8_dual_md_dilim_s1",
+  "varyant": "yolov8_dual_md_dilim",
+  "seed": "1",
+  "etiket": "H05-tamamlama (BUDAMA §2 geri dönüş; karar ÖLDÜR (vi) n=1 DEĞİŞMEZ; amaç sıfır-imza bulgusunun n=3 tekrarı + H11 dolgu ek değerlendirmesi) · H05 dilim-modu dropout (eşit bütçe p_d=0.30: H01 ile aynı u; RGB tam .075 / blok .075, IR tam .075 / blok .075; blok c∈{32,48,64}, q~U(.2,.6); DilimTrainer.preprocess_batch) · sahne 100ep, cache=False, close_mosaic=0 · ebeveyn yolov8_dual_md (eşli koşum 20261207-054530_yolov8_dual_md_s1)",
+  "ebeveyn": "yolov8_dual_md",
+  "hipotez": "H05",
+  "kuyruk": "k4-h05b",
+  "asama": 2,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 30,
+    "alt_sinir": {
+      "val_map50": 2.0
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 2400
+  },
+  "komut": [
+    "python",
+    "scripts/rakip_kos.py",
+    "--rakip",
+    "yolov8_dual_md_dilim",
+    "--bolme",
+    "sahne",
+    "--seed",
+    "1",
+    "--epochs",
+    "100",
+    "--cache",
+    "False",
+    "--close-mosaic",
+    "0",
+    "--modalite-dropout",
+    "0.30",
+    "--dilim-pay",
+    "0.5",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261209-071317_yolov8_dual_md_dilim_s1"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-09T07:13:19",
+  "makine": "e1bc4be53ab0"
+}

@@ -1,0 +1,61 @@
+{
+ "kart": "hipotezler/H15.md",
+ "model": "h01_s0",
+ "ebeveyn_run": "20261207-044840_yolov8_dual_md_s0",
+ "rakip": "yolov8_dual",
+ "boru": "yolo",
+ "agirlik": "<WS>\\runs\\20261207-044840_yolov8_dual_md_s0\\egitim\\weights\\best.pt",
+ "agirlik_sha256": "0da73c937d308439c1efc2780f98d46c1a76d62352cbd6657a56df2889c38df9",
+ "senaryolar": [
+  "paket_kaybi_p50"
+ ],
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "onbellek": "<WS>\\data\\kodek_onbellek\\yolo",
+ "onbellek_manifest_sha256": "65798a9398cae6fcadf348807bb0976fa8af12e5718e24af2f5e6e06f345c502",
+ "kodek_kayit_sha256": "d10dce6431d15038044e9c9335bcff056f54102ee725724992f28db8048fb824",
+ "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+ "kol_z": "Z-a",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "rakip_degerlendir_sha256": "43ef215332420df2f7005dc76e135f4baeae77da7014238aa6ade74d29e7ca74",
+ "mekanizma_ham": {
+  "paket_kaybi_p50|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 191,
+   "gt_saglam": 877,
+   "tp_saglam": 254,
+   "fp_kayip": 28,
+   "fp_saglam": 107,
+   "kare": 199
+  },
+  "paket_kaybi_p50|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 509,
+   "gt_saglam": 1269,
+   "tp_saglam": 566,
+   "fp_kayip": 158,
+   "fp_saglam": 175,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p50": {
+   "rgb_dustu": 21.9161847218708,
+   "ir_dustu": 22.08036617530927,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 0,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "kodek_sayac": {
+  "sha_denetlenen": 0,
+  "esleme_ihlal": 0,
+  "esleme_denetlenen": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T10:18:57",
+ "sure_sn": 33.2
+}

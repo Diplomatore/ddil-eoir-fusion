@@ -1,0 +1,68 @@
+{
+ "aciklama": "Sentetik tahmin (model yok): A = tüm iscrowd=0 GT kutuları skor 0.5 + her görüntüye 1 sahte Lamp(4) kutusu; B = A + her iscrowd=1 (bicycle/dog) bölgesine skor 0.95 (TP lerden yüksek) People(0) tahmini. Beklenen: A→100; B→coco.json 100 (yok-sayma çalışıyor), coco_cikar.json <100.",
+ "komut": "env/.venv/Scripts/python.exe -I scripts/teshis/ood_bicim_denetimi.py .",
+ "llvip": {
+  "coco.json|A": {
+   "map50": 100.0,
+   "map5095": 100.0,
+   "sinif": {
+    "People": 100.0
+   }
+  },
+  "coco.json|B": {
+   "map50": 100.0,
+   "map5095": 100.0,
+   "sinif": {
+    "People": 100.0
+   }
+  },
+  "coco_cikar.json|A": {
+   "map50": 100.0,
+   "map5095": 100.0,
+   "sinif": {
+    "People": 100.0
+   }
+  },
+  "coco_cikar.json|B": {
+   "map50": 100.0,
+   "map5095": 100.0,
+   "sinif": {
+    "People": 100.0
+   }
+  }
+ },
+ "flir": {
+  "coco.json|A": {
+   "map50": 100.0,
+   "map5095": 100.0,
+   "sinif": {
+    "People": 100.0,
+    "Car": 100.0
+   }
+  },
+  "coco.json|B": {
+   "map50": 100.0,
+   "map5095": 100.0,
+   "sinif": {
+    "People": 100.0,
+    "Car": 100.0
+   }
+  },
+  "coco_cikar.json|A": {
+   "map50": 100.0,
+   "map5095": 100.0,
+   "sinif": {
+    "People": 100.0,
+    "Car": 100.0
+   }
+  },
+  "coco_cikar.json|B": {
+   "map50": 95.847,
+   "map5095": 95.847,
+   "sinif": {
+    "People": 91.695,
+    "Car": 100.0
+   }
+  }
+ }
+}

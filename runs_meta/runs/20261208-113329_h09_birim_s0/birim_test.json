@@ -1,0 +1,16 @@
+{
+ "c0_bit_esit_cuda": true,
+ "takilan_katmanlar": [
+  21,
+  22,
+  23
+ ],
+ "c0_bit_esit_cpu": true,
+ "c2_dogru": true,
+ "c1_dogru": true,
+ "c3c4_maske_hizali": true,
+ "c3c4_yalniz_maskeli_hucre": true,
+ "c3c4_maskeli_hucre_orani_ort": 0.402497970395618,
+ "gecti": true,
+ "sure_sn": 13.0
+}

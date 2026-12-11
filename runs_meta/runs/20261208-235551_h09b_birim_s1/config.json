@@ -1,0 +1,29 @@
+{
+  "run_id": "20261208-235551_h09b_birim_s1",
+  "varyant": "h09b_birim",
+  "seed": "1",
+  "etiket": "H09b n=3: kanca birim testi (C5/C6, H01 noop/K0) · H02 s1 + H01 s1",
+  "ebeveyn": "20261208-121144_yolov8_dual_kapi_s1",
+  "hipotez": "H09b",
+  "kuyruk": "k4-h09-n3",
+  "asama": 1,
+  "kural": {
+    "nan_kes": true,
+    "sabit_sn": 600,
+    "ilerleme_zorunlu_sn": 600
+  },
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h09b_ayristirma.py",
+    "birim",
+    "--agirlik-kapi",
+    "runs/20261208-121144_yolov8_dual_kapi_s1/egitim/weights/best.pt",
+    "--agirlik-h01",
+    "runs/20261207-054530_yolov8_dual_md_s1/egitim/weights/best.pt",
+    "--run-dir",
+    "<WS>\\runs\\20261208-235551_h09b_birim_s1"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T23:55:53",
+  "makine": "LAPTOP-SKK5GIC3"
+}

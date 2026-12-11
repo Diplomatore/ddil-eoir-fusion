@@ -1,0 +1,84 @@
+===== paket
+H01 Δ_K0(sifir) seeds [6.05, 6.12, 4.67] ort 5.613 sd 0.819
+H01 Δ_K0(gri) seeds [4.12, 4.45, 2.9] ort 3.824 sd 0.814
+H01 Δ_K0(satir) seeds [3.1, 2.04, 1.44] ort 2.190 sd 0.842
+H01 Δ_KR(sifir) seeds [4.64, 6.27, 4.95] ort 5.289 sd 0.865
+H01 Δ_KR(gri) seeds [2.64, 4.65, 3.14] ort 3.478 sd 1.047
+H01 Δ_KR(satir) seeds [1.15, 1.61, 0.22] ort 0.994 sd 0.709
+H01 Δ_Kp(sifir) seeds [3.88, 4.75, 3.39] ort 4.006 sd 0.688
+H01 Δ_Kp(gri) seeds [2.73, 3.57, 2.8] ort 3.032 sd 0.465
+H01 Δ_Kp(satir) seeds [1.94, 1.5, 1.09] ort 1.512 sd 0.427
+H01 Δ_K0kay(sifir) seeds [3.29, 3.16, 2.25] ort 2.899 sd 0.570
+H01 Δ_K0kay(gri) seeds [2.17, 2.02, 1.11] ort 1.766 sd 0.573
+H01 Δ_K0kay(satir) seeds [0.85, 0.0, -0.2] ort 0.218 sd 0.558
+R_gri 0.6814  E_gri 0.362  D_gri 2.150
+R_satir 0.3903  E_satir 2.340  D_satir 5.762
+[sifir] L [2.76, 2.96, 2.42] 2.71 | KR-K0 [-1.41, 0.15, 0.28] -0.32 | K0-Kp [2.17, 1.37, 1.28] 1.61 | Kp-kay [0.59, 1.58, 1.14] 1.11 | dualΔK0 [4.04, 3.34, 5.03] 4.14 | I_do [2.01, 2.78, -0.36] 1.47
+[gri] L [1.95, 2.43, 1.8] 2.06 | KR-K0 [-1.48, 0.2, 0.24] -0.35 | K0-Kp [1.39, 0.88, 0.1] 0.79 | Kp-kay [0.56, 1.55, 1.69] 1.27 | dualΔK0 [0.81, 2.38, 1.93] 1.71 | I_do [3.31, 2.07, 0.98] 2.12
+[satir] L [2.25, 2.03, 1.64] 1.97 | KR-K0 [-1.95, -0.42, -1.22] -1.20 | K0-Kp [1.16, 0.53, 0.35] 0.68 | Kp-kay [1.09, 1.5, 1.29] 1.29 | dualΔK0 [-0.86, 1.21, 0.58] 0.31 | I_do [3.96, 0.82, 0.85] 1.88
+===== p30
+H01 Δ_K0(sifir) seeds [5.49, 5.74, 3.93] ort 5.055 sd 0.979
+H01 Δ_K0(gri) seeds [2.72, 4.51, 1.27] ort 2.831 sd 1.622
+H01 Δ_K0(satir) seeds [1.5, 0.81, 0.46] ort 0.925 sd 0.528
+H01 Δ_KR(sifir) seeds [4.26, 5.89, 4.57] ort 4.907 sd 0.863
+H01 Δ_KR(gri) seeds [2.57, 3.99, 1.99] ort 2.848 sd 1.028
+H01 Δ_KR(satir) seeds [0.55, 0.37, -1.12] ort -0.066 sd 0.914
+H01 Δ_Kp(sifir) seeds [2.66, 4.74, 2.41] ort 3.269 sd 1.278
+H01 Δ_Kp(gri) seeds [1.65, 3.05, 1.36] ort 2.023 sd 0.903
+H01 Δ_Kp(satir) seeds [1.24, 0.99, 0.33] ort 0.854 sd 0.468
+H01 Δ_K0kay(sifir) seeds [1.93, 2.29, 0.77] ort 1.662 sd 0.791
+H01 Δ_K0kay(gri) seeds [0.59, 1.66, -0.68] ort 0.525 sd 1.172
+H01 Δ_K0kay(satir) seeds [-0.44, -1.07, -0.98] ort -0.828 sd 0.341
+R_gri 0.5600  E_gri 0.078  D_gri 2.302
+R_satir 0.1830  E_satir 2.671  D_satir 6.801
+[sifir] L [3.57, 3.45, 3.16] 3.39 | KR-K0 [-1.23, 0.15, 0.63] -0.15 | K0-Kp [2.83, 1.0, 1.53] 1.79 | Kp-kay [0.74, 2.45, 1.63] 1.61 | dualΔK0 [3.6, 3.05, 3.84] 3.50 | I_do [1.89, 2.69, 0.09] 1.56
+[gri] L [2.13, 2.84, 1.95] 2.31 | KR-K0 [-0.15, -0.52, 0.72] 0.02 | K0-Kp [1.07, 1.45, -0.09] 0.81 | Kp-kay [1.06, 1.39, 2.04] 1.50 | dualΔK0 [0.68, 1.86, 1.41] 1.31 | I_do [2.04, 2.65, -0.14] 1.52
+[satir] L [1.94, 1.88, 1.44] 1.75 | KR-K0 [-0.95, -0.45, -1.58] -0.99 | K0-Kp [0.26, -0.18, 0.13] 0.07 | Kp-kay [1.67, 2.06, 1.31] 1.68 | dualΔK0 [-0.9, 0.49, -0.13] -0.18 | I_do [2.4, 0.33, 0.59] 1.11
+===== p50
+H01 Δ_K0(sifir) seeds [6.61, 6.5, 5.4] ort 6.170 sd 0.667
+H01 Δ_K0(gri) seeds [5.52, 4.39, 4.54] ort 4.818 sd 0.612
+H01 Δ_K0(satir) seeds [4.7, 3.26, 2.41] ort 3.456 sd 1.156
+H01 Δ_KR(sifir) seeds [5.02, 6.66, 5.34] ort 5.671 sd 0.867
+H01 Δ_KR(gri) seeds [2.71, 5.32, 4.29] ort 4.108 sd 1.312
+H01 Δ_KR(satir) seeds [1.75, 2.86, 1.56] ort 2.054 sd 0.702
+H01 Δ_Kp(sifir) seeds [5.1, 4.76, 4.37] ort 4.742 sd 0.365
+H01 Δ_Kp(gri) seeds [3.81, 4.08, 4.24] ort 4.041 sd 0.217
+H01 Δ_Kp(satir) seeds [2.65, 2.01, 1.85] ort 2.170 sd 0.425
+H01 Δ_K0kay(sifir) seeds [4.65, 4.04, 3.72] ort 4.137 sd 0.475
+H01 Δ_K0kay(gri) seeds [3.74, 2.38, 2.9] ort 3.007 sd 0.688
+H01 Δ_K0kay(satir) seeds [2.14, 1.07, 0.57] ort 1.263 sd 0.798
+R_gri 0.7808  E_gri 0.646  D_gri 1.999
+R_satir 0.5601  E_satir 2.010  D_satir 4.724
+[sifir] L [1.95, 2.46, 1.68] 2.03 | KR-K0 [-1.59, 0.15, -0.07] -0.50 | K0-Kp [1.51, 1.75, 1.03] 1.43 | Kp-kay [0.45, 0.72, 0.65] 0.61 | dualΔK0 [4.49, 3.64, 6.22] 4.78 | I_do [2.12, 2.86, -0.82] 1.39
+[gri] L [1.78, 2.01, 1.64] 1.81 | KR-K0 [-2.81, 0.92, -0.25] -0.71 | K0-Kp [1.71, 0.31, 0.3] 0.78 | Kp-kay [0.06, 1.7, 1.34] 1.03 | dualΔK0 [0.94, 2.89, 2.45] 2.10 | I_do [4.57, 1.5, 2.09] 2.72
+[satir] L [2.56, 2.18, 1.84] 2.19 | KR-K0 [-2.95, -0.4, -0.86] -1.40 | K0-Kp [2.05, 1.25, 0.57] 1.29 | Kp-kay [0.51, 0.94, 1.27] 0.91 | dualΔK0 [-0.81, 1.94, 1.3] 0.81 | I_do [5.51, 1.31, 1.12] 2.65
+===== mutlak paket ort (n=3)
+h01 noop {'sifir': 21.63, 'gri': 23.78, 'satir': 27.39} sd {'sifir': 0.7, 'gri': 0.65, 'satir': 0.57}
+h01 K0 {'sifir': 27.24, 'gri': 27.6, 'satir': 29.58} sd {'sifir': 1.01, 'gri': 1.13, 'satir': 1.11}
+h01 KR {'sifir': 26.92, 'gri': 27.26, 'satir': 28.39} sd {'sifir': 0.26, 'gri': 0.67, 'satir': 1.26}
+h01 Kp {'sifir': 25.63, 'gri': 26.81, 'satir': 28.9} sd {'sifir': 0.55, 'gri': 0.49, 'satir': 0.82}
+h01 K0kay {'sifir': 24.53, 'gri': 25.55, 'satir': 27.61} sd {'sifir': 0.92, 'gri': 1.06, 'satir': 0.81}
+dual noop {'sifir': 15.98, 'gri': 20.35, 'satir': 24.45} sd {'sifir': 0.93, 'gri': 0.2, 'satir': 0.55}
+dual K0 {'sifir': 20.12, 'gri': 22.05, 'satir': 24.76} sd {'sifir': 0.55, 'gri': 0.65, 'satir': 0.52}
+===== betimleyici (n=3 ort; p30+p50 ort)
+h01 noop sifir {'h13_duy_kayip': 0.304, 'h13_duy_saglam': 0.428, 'val_fppi': 1.646, 'h13_n_tespit': 26587, 'h13_fp_kayip_serit': 152.833, 'h13_fp_saglam_serit': 538.333, 'val_map50@rgb_dustu': 23.663, 'val_map50@ir_dustu': 21.231, 'h13_duy_saglam@ir_dustu': 0.408, 'h13_duy_saglam@rgb_dustu': 0.441, 'h13_duy_kayip@ir_dustu': 0.219, 'h13_duy_kayip@rgb_dustu': 0.383, 'val_ap50_people': 40.459, 'val_ap50_car': 56.171}
+h01 noop gri {'h13_duy_kayip': 0.307, 'h13_duy_saglam': 0.447, 'val_fppi': 1.688, 'h13_n_tespit': 23382.833, 'h13_fp_kayip_serit': 128.333, 'h13_fp_saglam_serit': 580.5, 'val_map50@rgb_dustu': 24.655, 'val_map50@ir_dustu': 23.937, 'h13_duy_saglam@ir_dustu': 0.423, 'h13_duy_saglam@rgb_dustu': 0.464, 'h13_duy_kayip@ir_dustu': 0.232, 'h13_duy_kayip@rgb_dustu': 0.375, 'val_ap50_people': 40.882, 'val_ap50_car': 58.425}
+h01 noop satir {'h13_duy_kayip': 0.379, 'h13_duy_saglam': 0.538, 'val_fppi': 1.945, 'h13_n_tespit': 28089.667, 'h13_fp_kayip_serit': 171.167, 'h13_fp_saglam_serit': 645.667, 'val_map50@rgb_dustu': 27.591, 'val_map50@ir_dustu': 28.846, 'h13_duy_saglam@ir_dustu': 0.511, 'h13_duy_saglam@rgb_dustu': 0.555, 'h13_duy_kayip@ir_dustu': 0.339, 'h13_duy_kayip@rgb_dustu': 0.416, 'val_ap50_people': 48.042, 'val_ap50_car': 65.95}
+h01 K0 sifir {'h13_duy_kayip': 0.401, 'h13_duy_saglam': 0.484, 'val_fppi': 1.805, 'h13_n_tespit': 29856.167, 'h13_fp_kayip_serit': 225.5, 'h13_fp_saglam_serit': 532.5, 'val_map50@rgb_dustu': 29.226, 'val_map50@ir_dustu': 26.776, 'h13_duy_saglam@ir_dustu': 0.463, 'h13_duy_saglam@rgb_dustu': 0.498, 'h13_duy_kayip@ir_dustu': 0.302, 'h13_duy_kayip@rgb_dustu': 0.493, 'val_ap50_people': 46.001, 'val_ap50_car': 65.767}
+h01 K0 gri {'h13_duy_kayip': 0.412, 'h13_duy_saglam': 0.509, 'val_fppi': 1.964, 'h13_n_tespit': 30065.667, 'h13_fp_kayip_serit': 231, 'h13_fp_saglam_serit': 593.833, 'val_map50@rgb_dustu': 29.429, 'val_map50@ir_dustu': 27.226, 'h13_duy_saglam@ir_dustu': 0.476, 'h13_duy_saglam@rgb_dustu': 0.533, 'h13_duy_kayip@ir_dustu': 0.315, 'h13_duy_kayip@rgb_dustu': 0.502, 'val_ap50_people': 48.035, 'val_ap50_car': 66.998}
+h01 K0 satir {'h13_duy_kayip': 0.45, 'h13_duy_saglam': 0.563, 'val_fppi': 2.279, 'h13_n_tespit': 33517.5, 'h13_fp_kayip_serit': 262.5, 'h13_fp_saglam_serit': 694.667, 'val_map50@rgb_dustu': 30.618, 'val_map50@ir_dustu': 29.705, 'h13_duy_saglam@ir_dustu': 0.541, 'h13_duy_saglam@rgb_dustu': 0.579, 'h13_duy_kayip@ir_dustu': 0.361, 'h13_duy_kayip@rgb_dustu': 0.533, 'val_ap50_people': 51.156, 'val_ap50_car': 70.952}
+h01 KR sifir {'h13_duy_kayip': 0.539, 'h13_duy_saglam': 0.525, 'val_fppi': 3.383, 'h13_n_tespit': 47887.333, 'h13_fp_kayip_serit': 779.5, 'h13_fp_saglam_serit': 641.5, 'val_map50@rgb_dustu': 28.456, 'val_map50@ir_dustu': 26.585, 'h13_duy_saglam@ir_dustu': 0.529, 'h13_duy_saglam@rgb_dustu': 0.518, 'h13_duy_kayip@ir_dustu': 0.458, 'h13_duy_kayip@rgb_dustu': 0.612, 'val_ap50_people': 47.763, 'val_ap50_car': 68.342}
+h01 KR gri {'h13_duy_kayip': 0.55, 'h13_duy_saglam': 0.548, 'val_fppi': 3.499, 'h13_n_tespit': 47879.833, 'h13_fp_kayip_serit': 782, 'h13_fp_saglam_serit': 687.5, 'val_map50@rgb_dustu': 28.551, 'val_map50@ir_dustu': 27.247, 'h13_duy_saglam@ir_dustu': 0.542, 'h13_duy_saglam@rgb_dustu': 0.55, 'h13_duy_kayip@ir_dustu': 0.469, 'h13_duy_kayip@rgb_dustu': 0.623, 'val_ap50_people': 50.179, 'val_ap50_car': 69.386}
+h01 KR satir {'h13_duy_kayip': 0.562, 'h13_duy_saglam': 0.586, 'val_fppi': 3.782, 'h13_n_tespit': 50485.833, 'h13_fp_kayip_serit': 821.833, 'h13_fp_saglam_serit': 766.5, 'val_map50@rgb_dustu': 29.551, 'val_map50@ir_dustu': 28.681, 'h13_duy_saglam@ir_dustu': 0.584, 'h13_duy_saglam@rgb_dustu': 0.585, 'h13_duy_kayip@ir_dustu': 0.484, 'h13_duy_kayip@rgb_dustu': 0.632, 'val_ap50_people': 52.132, 'val_ap50_car': 71.69}
+h01 Kp sifir {'h13_duy_kayip': 0.35, 'h13_duy_saglam': 0.435, 'val_fppi': 1.292, 'h13_n_tespit': 21980.167, 'h13_fp_kayip_serit': 170.167, 'h13_fp_saglam_serit': 372.5, 'val_map50@rgb_dustu': 28.145, 'val_map50@ir_dustu': 24.354, 'h13_duy_saglam@ir_dustu': 0.388, 'h13_duy_saglam@rgb_dustu': 0.47, 'h13_duy_kayip@ir_dustu': 0.249, 'h13_duy_kayip@rgb_dustu': 0.443, 'val_ap50_people': 43.896, 'val_ap50_car': 62.909}
+h01 Kp gri {'h13_duy_kayip': 0.341, 'h13_duy_saglam': 0.443, 'val_fppi': 1.248, 'h13_n_tespit': 20787.333, 'h13_fp_kayip_serit': 147.5, 'h13_fp_saglam_serit': 376.667, 'val_map50@rgb_dustu': 28.256, 'val_map50@ir_dustu': 26.5, 'h13_duy_saglam@ir_dustu': 0.393, 'h13_duy_saglam@rgb_dustu': 0.481, 'h13_duy_kayip@ir_dustu': 0.252, 'h13_duy_kayip@rgb_dustu': 0.423, 'val_ap50_people': 44.306, 'val_ap50_car': 63.696}
+h01 Kp satir {'h13_duy_kayip': 0.398, 'h13_duy_saglam': 0.501, 'val_fppi': 1.485, 'h13_n_tespit': 23680.333, 'h13_fp_kayip_serit': 177.167, 'h13_fp_saglam_serit': 446.667, 'val_map50@rgb_dustu': 29.899, 'val_map50@ir_dustu': 29.383, 'h13_duy_saglam@ir_dustu': 0.456, 'h13_duy_saglam@rgb_dustu': 0.534, 'h13_duy_kayip@ir_dustu': 0.329, 'h13_duy_kayip@rgb_dustu': 0.461, 'val_ap50_people': 48.716, 'val_ap50_car': 68.644}
+h01 K0kay sifir {'h13_duy_kayip': 0.345, 'h13_duy_saglam': 0.429, 'val_fppi': 1.549, 'h13_n_tespit': 27063.333, 'h13_fp_kayip_serit': 186.333, 'h13_fp_saglam_serit': 464.333, 'val_map50@rgb_dustu': 27.297, 'val_map50@ir_dustu': 22.77, 'h13_duy_saglam@ir_dustu': 0.368, 'h13_duy_saglam@rgb_dustu': 0.478, 'h13_duy_kayip@ir_dustu': 0.242, 'h13_duy_kayip@rgb_dustu': 0.439, 'val_ap50_people': 40.9, 'val_ap50_car': 61.696}
+h01 K0kay gri {'h13_duy_kayip': 0.351, 'h13_duy_saglam': 0.443, 'val_fppi': 1.593, 'h13_n_tespit': 25192.667, 'h13_fp_kayip_serit': 181.167, 'h13_fp_saglam_serit': 487.833, 'val_map50@rgb_dustu': 28.135, 'val_map50@ir_dustu': 24.267, 'h13_duy_saglam@ir_dustu': 0.385, 'h13_duy_saglam@rgb_dustu': 0.49, 'h13_duy_kayip@ir_dustu': 0.254, 'h13_duy_kayip@rgb_dustu': 0.439, 'val_ap50_people': 41.851, 'val_ap50_car': 62.629}
+h01 K0kay satir {'h13_duy_kayip': 0.4, 'h13_duy_saglam': 0.489, 'val_fppi': 1.702, 'h13_n_tespit': 27860.167, 'h13_fp_kayip_serit': 200.833, 'h13_fp_saglam_serit': 514.167, 'val_map50@rgb_dustu': 28.863, 'val_map50@ir_dustu': 27.463, 'h13_duy_saglam@ir_dustu': 0.444, 'h13_duy_saglam@rgb_dustu': 0.526, 'h13_duy_kayip@ir_dustu': 0.332, 'h13_duy_kayip@rgb_dustu': 0.46, 'val_ap50_people': 45.925, 'val_ap50_car': 66.648}
+dual noop sifir {'h13_duy_kayip': 0.204, 'h13_duy_saglam': 0.347, 'val_fppi': 1.671, 'h13_n_tespit': 19113, 'h13_fp_kayip_serit': 144.333, 'h13_fp_saglam_serit': 557.667, 'val_map50@rgb_dustu': 18.123, 'val_map50@ir_dustu': 15.355, 'h13_duy_saglam@ir_dustu': 0.321, 'h13_duy_saglam@rgb_dustu': 0.366, 'h13_duy_kayip@ir_dustu': 0.118, 'h13_duy_kayip@rgb_dustu': 0.282, 'val_ap50_people': 30.692, 'val_ap50_car': 42.29}
+dual noop gri {'h13_duy_kayip': 0.261, 'h13_duy_saglam': 0.435, 'val_fppi': 2.004, 'h13_n_tespit': 18024.167, 'h13_fp_kayip_serit': 109, 'h13_fp_saglam_serit': 732.667, 'val_map50@rgb_dustu': 21.137, 'val_map50@ir_dustu': 21.124, 'h13_duy_saglam@ir_dustu': 0.424, 'h13_duy_saglam@rgb_dustu': 0.44, 'h13_duy_kayip@ir_dustu': 0.208, 'h13_duy_kayip@rgb_dustu': 0.309, 'val_ap50_people': 37.584, 'val_ap50_car': 50.465}
+dual noop satir {'h13_duy_kayip': 0.357, 'h13_duy_saglam': 0.532, 'val_fppi': 2.157, 'h13_n_tespit': 22078.333, 'h13_fp_kayip_serit': 208.667, 'h13_fp_saglam_serit': 697.333, 'val_map50@rgb_dustu': 24.317, 'val_map50@ir_dustu': 26.65, 'h13_duy_saglam@ir_dustu': 0.531, 'h13_duy_saglam@rgb_dustu': 0.531, 'h13_duy_kayip@ir_dustu': 0.363, 'h13_duy_kayip@rgb_dustu': 0.351, 'val_ap50_people': 45.782, 'val_ap50_car': 62.032}
+dual K0 sifir {'h13_duy_kayip': 0.256, 'h13_duy_saglam': 0.399, 'val_fppi': 1.331, 'h13_n_tespit': 16242.833, 'h13_fp_kayip_serit': 96.833, 'h13_fp_saglam_serit': 462.333, 'val_map50@rgb_dustu': 22.425, 'val_map50@ir_dustu': 19.016, 'h13_duy_saglam@ir_dustu': 0.356, 'h13_duy_saglam@rgb_dustu': 0.433, 'h13_duy_kayip@ir_dustu': 0.164, 'h13_duy_kayip@rgb_dustu': 0.341, 'val_ap50_people': 36.741, 'val_ap50_car': 52.124}
+dual K0 gri {'h13_duy_kayip': 0.295, 'h13_duy_saglam': 0.453, 'val_fppi': 1.575, 'h13_n_tespit': 16662.5, 'h13_fp_kayip_serit': 119.833, 'h13_fp_saglam_serit': 541.833, 'val_map50@rgb_dustu': 24.24, 'val_map50@ir_dustu': 21.169, 'h13_duy_saglam@ir_dustu': 0.41, 'h13_duy_saglam@rgb_dustu': 0.486, 'h13_duy_kayip@ir_dustu': 0.197, 'h13_duy_kayip@rgb_dustu': 0.384, 'val_ap50_people': 41.798, 'val_ap50_car': 55.813}
+dual K0 satir {'h13_duy_kayip': 0.341, 'h13_duy_saglam': 0.513, 'val_fppi': 1.802, 'h13_n_tespit': 19284.833, 'h13_fp_kayip_serit': 147.167, 'h13_fp_saglam_serit': 609.667, 'val_map50@rgb_dustu': 26.13, 'val_map50@ir_dustu': 25.183, 'h13_duy_saglam@ir_dustu': 0.475, 'h13_duy_saglam@rgb_dustu': 0.542, 'h13_duy_kayip@ir_dustu': 0.257, 'h13_duy_kayip@rgb_dustu': 0.418, 'val_ap50_people': 45.49, 'val_ap50_car': 62.768}

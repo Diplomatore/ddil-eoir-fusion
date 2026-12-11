@@ -1,0 +1,134 @@
+{
+ "_aciklama": "ÖN-KAYIT (şef, 2026-12-06; kuyruk başlamadan ÖNCE). Kuyruk k3-yolo-v3 = k3-yolo-v2 aşama 1 (duman) + aşama 4 (sahne tam, 3 kol × 3 seed, 100 ep) satırları; TEK fark: --cache False --close-mosaic 0 (kalibrasyon kök neden düzeltmesi + Wan checkpoint ayarı; rakip/TESHIS-kalib-2026-12-06.md, KURULUM P10-DÜZELTME/P12). Kalibrasyon aşaması burada YOK: k3-teshis-v1 aşama 3'te koştu, replikasyon kapısını şef yerelde koşar; kapı YEŞİL/SARI-onaylı değilse bu kuyruk BAŞLATILMAZ. Aşama eşlemesi: v2 aşama 1→1, v2 aşama 4→2. Kurallar k3-yolo-v2 ön-kaydından aynen alındı (gevşetme yok); yalnız aşama 2'ye epoch süresi patoloji tavanı eklendi.",
+ "metrik": "val_map50",
+ "yon": "max",
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN — kod/veri/pin yolu Colab'da çalışıyor mu (3 kol, 1 seed, 2 epoch, imgsz 320, 64/32 görüntü)",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde); 2 epoch'ta ~0 beklenir (yerel duman 2026-11-23: 0.00)"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "TAM — sahne bölmesi, 100 ep (KULLANICI KARARI 2026-11-26, bütçe; literatür protokolü 300 ep — sapma rakip/KURULUM.md P1'de ve makalede beyan edilir; K4 varyantları da aynı 100 ep ile eğitilir), 3 kol × seed {0,1,2}; mekanik kurallar + gevşek makullük aralıkları (sahne bölmesinde YOLOv8 literatür değeri YOK → ana kapı SARI-gerekçeli, R2)",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 9
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_dual",
+     "alt": 45.0,
+     "ust": 80.2,
+     "kaynak": "Üst: DAMSDet 80.2 (sahne bölmesi SOTA, Guo vd. 2024 T1). Alt: sahne/segment bölmelerinde tek-modalite YOLO 57-69 (YOLOv7-RGB 69.0/IR 60.5 DAMSDet T1; YOLOv5 RGB 60.2/IR 57.2 zxSplit EME T3); YOLOv8n daha küçük ve ön-eğitimsiz → ~7-10 puan pay; 2026-11-26: 300→100 ep (kullanıcı kararı, koşum öncesi) → ön-eğitimsiz YOLOv8n 100 epoch'ta yakınsama tamamlanmayabilir, alt sınır 5 puan gevşetildi (yalnız patoloji alt sınırı; kalibrasyon kapısı uygulama doğruluğunu 300 ep'te ayrıca sınar)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_rgb",
+     "alt": 40.0,
+     "ust": 80.2,
+     "kaynak": "aynı; tek modalite RGB; 2026-11-26: 300→100 ep (kullanıcı kararı, koşum öncesi) → ön-eğitimsiz YOLOv8n 100 epoch'ta yakınsama tamamlanmayabilir, alt sınır 5 puan gevşetildi (yalnız patoloji alt sınırı; kalibrasyon kapısı uygulama doğruluğunu 300 ep'te ayrıca sınar)"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_ir",
+     "alt": 35.0,
+     "ust": 80.2,
+     "kaynak": "aynı; tek modalite IR (YOLOv7-IR 60.5); 2026-11-26: 300→100 ep (kullanıcı kararı, koşum öncesi) → ön-eğitimsiz YOLOv8n 100 epoch'ta yakınsama tamamlanmayabilir, alt sınır 5 puan gevşetildi (yalnız patoloji alt sınırı; kalibrasyon kapısı uygulama doğruluğunu 300 ep'te ayrıca sınar)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "§6 tavan kuralı 2"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 75,
+     "kaynak": "k3-teshis-v1 beklenti aynı tavan (Wan 42.8 s/epoch cache=False); sahne train 2.948 < lit8020 3.360 → daha kısa beklenir"
+    }
+   ]
+  }
+ },
+ "ozel_kurallar": [
+  {
+   "tur": "capraz_tavan",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_dual",
+   "metrik": "val_map50__ir_karartma",
+   "referans": "yolov8_rgb",
+   "referans_metrik": "val_map50",
+   "en_cok": 2.0,
+   "seviye": "İHLAL",
+   "kaynak": "§6 tavan kuralı 1"
+  },
+  {
+   "tur": "capraz_tavan",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_dual",
+   "metrik": "val_map50__rgb_karartma",
+   "referans": "yolov8_ir",
+   "referans_metrik": "val_map50",
+   "en_cok": 2.0,
+   "seviye": "İHLAL",
+   "kaynak": "§6 tavan kuralı 1"
+  },
+  {
+   "tur": "metrik_aralik",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_rgb",
+   "metrik": "val_tutma__ir_karartma",
+   "alt": 0.999,
+   "ust": 1.001,
+   "seviye": "İHLAL",
+   "kaynak": "mekanik: RGB-only model IR görmez → IR kararmasında temizle birebir aynı olmalı (yerel doğrulama 2026-11-23: 11.46=11.46)"
+  },
+  {
+   "tur": "metrik_aralik",
+   "asamalar": [
+    2
+   ],
+   "varyant": "yolov8_ir",
+   "metrik": "val_tutma__rgb_karartma",
+   "alt": 0.999,
+   "ust": 1.001,
+   "seviye": "İHLAL",
+   "kaynak": "mekanik: IR-only model RGB görmez"
+  }
+ ],
+ "_degisiklik_gunlugu": [
+  "2026-11-26 (rakip-kurucu; KOŞUMDAN ÖNCE — kuyruk hiç başlatılmadı, runs/ altında k3-yolo koşumu yok): KULLANICI KARARI (bütçe seçeneği a): sahne bölmesi tam koşumları (aşama 4) 300→100 epoch. Kalibrasyon (aşama 3, lit8020) 300 ep KALIR; kollar/seed'ler değişmez. Bu dosyada değişenler: _aciklama, asama.2 epoch_sure_sn gerekçe METNİ (sınır aynı: 60 s), asama.4 aciklama + aralik alt sınırları dual 50→45, rgb 45→40, ir 40→35 (gerekçe: 1/3 epoch bütçesi, sıfırdan eğitim). Üst sınırlar, aşama 1–3 sınırları ve ozel_kurallar DEĞİŞMEDİ. Önceki sürüm: 2026-11-23 ön-kaydı. Ayrıntı rakip/KURULUM.md §Protokol farkları P1.",
+  "2026-12-06 (şef): k3-yolo-v3 için türetildi; aralık sınırları değişmedi."
+ ]
+}

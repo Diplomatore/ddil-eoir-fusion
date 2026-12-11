@@ -1,0 +1,280 @@
+{
+ "ornek_kimlik": [
+  989,
+  2924,
+  3390
+ ],
+ "val_test_kesisim": {
+  "val_id": 0,
+  "val_ad": 0,
+  "test_id": 0,
+  "test_ad": 0
+ },
+ "cihazlar": [
+  "cuda:0",
+  "cpu"
+ ],
+ "h01_agirlik_sha256": "0da73c937d308439c1efc2780f98d46c1a76d62352cbd6657a56df2889c38df9",
+ "h01_kapi_yok": true,
+ "h01_katman_tipleri": {
+  "21": "Concat",
+  "22": "Concat",
+  "23": "Concat"
+ },
+ "h01_kay_ortusme": [
+  0.2222222222222222,
+  0.2222222222222222,
+  0.2222222222222222,
+  0.4,
+  0.4,
+  0.4,
+  0.2222222222222222,
+  0.2222222222222222,
+  0.2222222222222222,
+  0.4,
+  0.4,
+  0.4,
+  0.2222222222222222,
+  0.2222222222222222,
+  0.2222222222222222,
+  0.4,
+  0.4,
+  0.4,
+  0.2857142857142857,
+  0.2857142857142857,
+  0.2857142857142857,
+  0.5833333333333334,
+  0.5833333333333334,
+  0.5833333333333334,
+  0.2857142857142857,
+  0.2857142857142857,
+  0.2857142857142857,
+  0.5833333333333334,
+  0.5833333333333334,
+  0.5833333333333334,
+  0.2857142857142857,
+  0.2857142857142857,
+  0.2857142857142857,
+  0.5833333333333334,
+  0.5833333333333334,
+  0.5833333333333334,
+  0.4444444444444444,
+  0.4444444444444444,
+  0.4444444444444444,
+  0.4666666666666667,
+  0.4666666666666667,
+  0.4666666666666667,
+  0.4444444444444444,
+  0.4444444444444444,
+  0.4444444444444444,
+  0.4666666666666667,
+  0.4666666666666667,
+  0.4666666666666667,
+  0.4444444444444444,
+  0.4444444444444444,
+  0.4444444444444444,
+  0.4666666666666667,
+  0.4666666666666667,
+  0.4666666666666667
+ ],
+ "h01_kay_k23_hucre_fark": [
+  0,
+  -17,
+  0,
+  -17,
+  0,
+  -17,
+  -19,
+  0,
+  -19,
+  0,
+  -19,
+  0,
+  -17,
+  0,
+  -17,
+  0,
+  -17,
+  0
+ ],
+ "h01_takilan_katmanlar": [
+  21,
+  22,
+  23
+ ],
+ "h01_param": 4362434,
+ "dual_agirlik_sha256": "c17dfb50f1248eec9e3902b9d53b20469ca3f06558968b7e90b5b29e9e40051c",
+ "dual_kapi_yok": true,
+ "dual_katman_tipleri": {
+  "21": "Concat",
+  "22": "Concat",
+  "23": "Concat"
+ },
+ "dual_takilan_katmanlar": [
+  21,
+  22,
+  23
+ ],
+ "dual_param": 4362434,
+ "kontroller": {
+  "h01_noop_bit_esit_cuda": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_f_denetim_temiz": {
+   "gecti": true,
+   "n": 270
+  },
+  "h01_p0_K0_bit_esit_cuda": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_p0_KR_bit_esit_cuda": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_p0_Kp_bit_esit_cuda": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_p0_K0kay_bit_esit_cuda": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_noop_bit_esit_cpu": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_p0_K0_bit_esit_cpu": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_p0_KR_bit_esit_cpu": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_p0_Kp_bit_esit_cpu": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_p0_K0kay_bit_esit_cpu": {
+   "gecti": true,
+   "n": 18
+  },
+  "h01_maske_hizali_sifir": {
+   "gecti": true,
+   "n": 6
+  },
+  "h01_kanal_64_128_256": {
+   "gecti": true,
+   "n": 270
+  },
+  "h01_noop_yalniz_tanimli_dilim_hucre": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_K0_yalniz_tanimli_dilim_hucre": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_K0_h09b_K0_bit_esit": {
+   "gecti": true,
+   "n": 6
+  },
+  "h01_KR_yalniz_tanimli_dilim_hucre": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_kp_olcek_1e-6": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_kp_phat_kayit": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_kp_phat_0_1": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_Kp_yalniz_tanimli_dilim_hucre": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_kay_kaydirma_1_n-1": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_kay_serit_sayisi_ayni": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_kay_deterministik": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_kay_hucre_sayisi_ayni_k21_k22": {
+   "gecti": true,
+   "n": 36
+  },
+  "h01_K0kay_yalniz_tanimli_dilim_hucre": {
+   "gecti": true,
+   "n": 54
+  },
+  "h01_maske_hizali_gri": {
+   "gecti": true,
+   "n": 6
+  },
+  "h01_maske_hash_uc_dolguda_ayni": {
+   "gecti": true,
+   "n": 6
+  },
+  "dual_noop_bit_esit_cuda": {
+   "gecti": true,
+   "n": 18
+  },
+  "dual_f_denetim_temiz": {
+   "gecti": true,
+   "n": 108
+  },
+  "dual_p0_K0_bit_esit_cuda": {
+   "gecti": true,
+   "n": 18
+  },
+  "dual_noop_bit_esit_cpu": {
+   "gecti": true,
+   "n": 18
+  },
+  "dual_p0_K0_bit_esit_cpu": {
+   "gecti": true,
+   "n": 18
+  },
+  "dual_maske_hizali_sifir": {
+   "gecti": true,
+   "n": 6
+  },
+  "dual_kanal_64_128_256": {
+   "gecti": true,
+   "n": 108
+  },
+  "dual_noop_yalniz_tanimli_dilim_hucre": {
+   "gecti": true,
+   "n": 54
+  },
+  "dual_K0_yalniz_tanimli_dilim_hucre": {
+   "gecti": true,
+   "n": 54
+  },
+  "dual_maske_hizali_gri": {
+   "gecti": true,
+   "n": 6
+  },
+  "dual_maske_hash_uc_dolguda_ayni": {
+   "gecti": true,
+   "n": 6
+  }
+ },
+ "kay_k23_not": "stride-32 hücresi iki 16-satır şeridini kapsar; tek sayılı dairesel kaydırma şerit eşleşmesini değiştirir → k23 maskeli hücre sayısı kare başına değişebilir (betimleyici, (f) bayrağına girmez; şerit/piksel/k21/k22 tam)",
+ "gecti": true,
+ "sure_sn": 41.3
+}

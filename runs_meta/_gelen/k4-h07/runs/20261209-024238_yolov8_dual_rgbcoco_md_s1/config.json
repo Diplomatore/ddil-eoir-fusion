@@ -1,0 +1,45 @@
+{
+  "run_id": "20261209-024238_yolov8_dual_rgbcoco_md_s1",
+  "varyant": "yolov8_dual_rgbcoco_md",
+  "seed": "1",
+  "etiket": "H07 Kol D (yolov8_dual_rgbcoco_md): Kol N başlatması + H01 modalite-dropout p_d=0.30 (aynı MDTrainer) · ÖN-KAPI on_kapi.py (d12: manipülasyon + D_s0 patoloji/tavan) · sahne 100ep, cache=False, close_mosaic=0 · ebeveyn eşli koşum 20261207-054530_yolov8_dual_md_s1",
+  "ebeveyn": "yolov8_dual_md",
+  "hipotez": "H07",
+  "kuyruk": "k4-h07",
+  "asama": 4,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 30,
+    "alt_sinir": {
+      "val_map50": 2.0
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 2400
+  },
+  "komut": [
+    "python",
+    "varyantlar/h07_baskinlik_rgbcoco/varyant_kos.py",
+    "--on-kapi",
+    "d12",
+    "--",
+    "--rakip",
+    "yolov8_dual_rgbcoco_md",
+    "--bolme",
+    "sahne",
+    "--seed",
+    "1",
+    "--epochs",
+    "100",
+    "--cache",
+    "False",
+    "--close-mosaic",
+    "0",
+    "--modalite-dropout",
+    "0.30",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261209-024238_yolov8_dual_rgbcoco_md_s1"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-09T02:42:39",
+  "makine": "4a2ff78d2ad8"
+}

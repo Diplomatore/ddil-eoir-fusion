@@ -1,0 +1,24 @@
+{
+ "llvip": {
+  "damsdet_goruntu": 3463,
+  "damsdet_kutu": 8302,
+  "bizim_ham_kutu": 8302,
+  "eslesen_kutu": 8302,
+  "yalniz_bizde": {},
+  "yalniz_damsdette": 0,
+  "goruntu_kumesi_ayni": true,
+  "kaynak": "gjj45/DAMSDet @ faeed361a0ff668550339fcf48a3b4eeeb128eb8"
+ },
+ "flir": {
+  "damsdet_goruntu": 1013,
+  "damsdet_kutu": 8591,
+  "bizim_ham_kutu": 8604,
+  "eslesen_kutu": 8591,
+  "yalniz_bizde": {
+   "dog": 13
+  },
+  "yalniz_damsdette": 0,
+  "goruntu_kumesi_ayni": true,
+  "kaynak": "gjj45/DAMSDet @ faeed361a0ff668550339fcf48a3b4eeeb128eb8"
+ }
+}

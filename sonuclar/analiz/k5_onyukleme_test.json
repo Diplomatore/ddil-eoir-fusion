@@ -1,0 +1,19 @@
+{
+ "model": "dual_s0",
+ "senaryolar": "temiz,gurultu,paket_kaybi_p50_zaman",
+ "cihaz": "cuda:0",
+ "preds_dosya": 3,
+ "fark": [],
+ "GECTI": true,
+ "duvar_sn": {
+  "kapali": 113.1,
+  "isci3": 66.0
+ },
+ "hizlanma": 1.714,
+ "onyukleme_sayac": {
+  "isci": 3,
+  "onceden": 3339,
+  "dogrudan": 21
+ },
+ "zaman": "2026-12-09T14:15:18"
+}

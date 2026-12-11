@@ -1,0 +1,242 @@
+{
+ "kart": "hipotezler/H13b.md",
+ "ornek_kimlik": [
+  347,
+  556,
+  575,
+  582,
+  592,
+  626,
+  631,
+  657,
+  693,
+  696,
+  1921,
+  1929,
+  1931,
+  2974,
+  2976,
+  3000,
+  3008,
+  3326,
+  3732,
+  3740
+ ],
+ "bolum": "val (kart (a): val'den 20 görüntü)",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "cihazlar": [
+  "cuda:0",
+  "cpu"
+ ],
+ "h13_betik_sha256": "2f46d9343d97bf28006d14c0f838ff0d874479738c51a82af25e529b4820cec7",
+ "agirlik_sha256": "0da73c937d308439c1efc2780f98d46c1a76d62352cbd6657a56df2889c38df9",
+ "val_phat_ozet": {
+  "paket_kaybi_p30": {
+   "ort": 0.2992176870748298,
+   "min": 0.2857142857142857,
+   "max": 0.3,
+   "n": 420
+  },
+  "paket_kaybi_p50": {
+   "ort": 0.5,
+   "min": 0.5,
+   "max": 0.5,
+   "n": 420
+  },
+  "paket_kaybi_p30_gri": {
+   "ort": 0.2992176870748298,
+   "min": 0.2857142857142857,
+   "max": 0.3,
+   "n": 420
+  },
+  "paket_kaybi_p50_gri": {
+   "ort": 0.5,
+   "min": 0.5,
+   "max": 0.5,
+   "n": 420
+  },
+  "paket_kaybi_p30_satir": {
+   "ort": 0.2992176870748298,
+   "min": 0.2857142857142857,
+   "max": 0.3,
+   "n": 420
+  },
+  "paket_kaybi_p50_satir": {
+   "ort": 0.5,
+   "min": 0.5,
+   "max": 0.5,
+   "n": 420
+  }
+ },
+ "phat_fark_maks_s0": 0.0,
+ "phat_fark_maks_s1": 0.0,
+ "phat_fark_maks_s2": 0.0,
+ "olcek_goreli_sapma_maks": 5.5468963593507605e-08,
+ "kontroller": {
+  "agirlik_h01_s0_sha_on": {
+   "gecti": true,
+   "n": 1
+  },
+  "kapi_yok_concat": {
+   "gecti": true,
+   "n": 1
+  },
+  "coco_boyut_gercek_ayni": {
+   "gecti": true,
+   "n": 20
+  },
+  "noop_f_denetim_temiz_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kp_f_denetim_temiz_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kpters_f_denetim_temiz_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kpikisi_f_denetim_temiz_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "noop_kancasizla_bit_esit_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kp_H13_Kp_ile_bit_esit_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "phat_H13_ile_ayni_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "phat_0_1_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "dusen_rgb_ir_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kpters_Kpikisi_cikti_noop_dan_farkli_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kpters_Kp_cikti_farkli_cuda": {
+   "gecti": true,
+   "n": 40
+  },
+  "kanal_64_128_256_cuda": {
+   "gecti": true,
+   "n": 120
+  },
+  "olcek_1e-6_cuda": {
+   "gecti": true,
+   "n": 120
+  },
+  "Kpters_dusen_dilim_bit_esit_cuda": {
+   "gecti": true,
+   "n": 120
+  },
+  "Kpters_kalan_dilim_x_(1-phat)_cuda": {
+   "gecti": true,
+   "n": 120
+  },
+  "Kpikisi_iki_dilim_x_(1-phat)_cuda": {
+   "gecti": true,
+   "n": 120
+  },
+  "Kp_kalan_dilim_bit_esit_dusen_x_(1-phat)_cuda": {
+   "gecti": true,
+   "n": 120
+  },
+  "noop_f_denetim_temiz_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kp_f_denetim_temiz_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kpters_f_denetim_temiz_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kpikisi_f_denetim_temiz_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "noop_kancasizla_bit_esit_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kp_H13_Kp_ile_bit_esit_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "phat_H13_ile_ayni_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "phat_0_1_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "dusen_rgb_ir_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kpters_Kpikisi_cikti_noop_dan_farkli_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "Kpters_Kp_cikti_farkli_cpu": {
+   "gecti": true,
+   "n": 40
+  },
+  "kanal_64_128_256_cpu": {
+   "gecti": true,
+   "n": 120
+  },
+  "olcek_1e-6_cpu": {
+   "gecti": true,
+   "n": 120
+  },
+  "Kpters_dusen_dilim_bit_esit_cpu": {
+   "gecti": true,
+   "n": 120
+  },
+  "Kpters_kalan_dilim_x_(1-phat)_cpu": {
+   "gecti": true,
+   "n": 120
+  },
+  "Kpikisi_iki_dilim_x_(1-phat)_cpu": {
+   "gecti": true,
+   "n": 120
+  },
+  "Kp_kalan_dilim_bit_esit_dusen_x_(1-phat)_cpu": {
+   "gecti": true,
+   "n": 120
+  },
+  "phat_ozet_H13_Kp_ile_1e-12": {
+   "gecti": true,
+   "n": 3
+  },
+  "phat_n_420": {
+   "gecti": true,
+   "n": 3
+  },
+  "ref_kosumlar_h13_ozet_ile_ayni": {
+   "gecti": true,
+   "n": 1
+  }
+ },
+ "gecti": true,
+ "sure_sn": 37.6
+}

@@ -1,0 +1,2186 @@
+{
+ "p_d": 0.3,
+ "seed": 0,
+ "epochlar": {
+  "0": [
+   {
+    "b": 0,
+    "tohum": 0,
+    "yollar": [
+     "00004.png",
+     "00057.png"
+    ],
+    "on": [
+     "cf2aef4980db3790",
+     "47812812d7a19bcd"
+    ],
+    "son": [
+     "cf2aef4980db3790",
+     "47812812d7a19bcd"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 1,
+    "tohum": 1,
+    "yollar": [
+     "00247.png",
+     "00337.png"
+    ],
+    "on": [
+     "e5a3ec3c5898c1c5",
+     "6e74688ed1e93d8e"
+    ],
+    "son": [
+     "e5a3ec3c5898c1c5",
+     "2e90ab8dcec1bcdc"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 2,
+    "tohum": 2,
+    "yollar": [
+     "00339.png",
+     "00428.png"
+    ],
+    "on": [
+     "7924fa32eb454f10",
+     "56d8db25fb9d99a0"
+    ],
+    "son": [
+     "7924fa32eb454f10",
+     "56d8db25fb9d99a0"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 3,
+    "tohum": 3,
+    "yollar": [
+     "00508.png",
+     "00514.png"
+    ],
+    "on": [
+     "c59250d3f84b2f17",
+     "caa6952d40f01dcc"
+    ],
+    "son": [
+     "d58ca5adf307c66c",
+     "15bc62a048d69341"
+    ],
+    "rgb": [
+     1,
+     1
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 4,
+    "tohum": 4,
+    "yollar": [
+     "00530.png",
+     "00644.png"
+    ],
+    "on": [
+     "ae6db282d235c299",
+     "da13df15aa5aa383"
+    ],
+    "son": [
+     "ae6db282d235c299",
+     "da13df15aa5aa383"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 5,
+    "tohum": 5,
+    "yollar": [
+     "00890.png",
+     "00892.png"
+    ],
+    "on": [
+     "bb090233503f034f",
+     "4af17e8e43a23c28"
+    ],
+    "son": [
+     "bb090233503f034f",
+     "853edb859700276f"
+    ],
+    "rgb": [
+     0,
+     1
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 6,
+    "tohum": 6,
+    "yollar": [
+     "00903.png",
+     "00921.png"
+    ],
+    "on": [
+     "eb06cb4984cacb9c",
+     "59f33459004250d5"
+    ],
+    "son": [
+     "eb06cb4984cacb9c",
+     "59f33459004250d5"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 7,
+    "tohum": 7,
+    "yollar": [
+     "01122.png",
+     "01207.png"
+    ],
+    "on": [
+     "6ffaca57fef42e85",
+     "7ece1e8a917dca3c"
+    ],
+    "son": [
+     "6ffaca57fef42e85",
+     "c7dcc6f60b7bb8e8"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 8,
+    "tohum": 8,
+    "yollar": [
+     "01395.png",
+     "01409.png"
+    ],
+    "on": [
+     "95e21e13f6807070",
+     "59bdf5a4f241df84"
+    ],
+    "son": [
+     "95e21e13f6807070",
+     "59bdf5a4f241df84"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 9,
+    "tohum": 9,
+    "yollar": [
+     "01478.png",
+     "01500.png"
+    ],
+    "on": [
+     "25aeb3e28833a864",
+     "67557cc897be5323"
+    ],
+    "son": [
+     "25aeb3e28833a864",
+     "67557cc897be5323"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 10,
+    "tohum": 10,
+    "yollar": [
+     "01527.png",
+     "01561.png"
+    ],
+    "on": [
+     "8b6a8b9a05daef5e",
+     "a431ee74b082c487"
+    ],
+    "son": [
+     "8b6a8b9a05daef5e",
+     "a431ee74b082c487"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 11,
+    "tohum": 11,
+    "yollar": [
+     "01567.png",
+     "01655.png"
+    ],
+    "on": [
+     "e540abb74b697cea",
+     "db27bae2cfd04058"
+    ],
+    "son": [
+     "5dbfd1f67d457811",
+     "db27bae2cfd04058"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 12,
+    "tohum": 12,
+    "yollar": [
+     "01743.png",
+     "01771.png"
+    ],
+    "on": [
+     "f08218b052e59947",
+     "0b85fd17fb4612f5"
+    ],
+    "son": [
+     "f08218b052e59947",
+     "5465880843a19a18"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 13,
+    "tohum": 13,
+    "yollar": [
+     "01796.png",
+     "01833.png"
+    ],
+    "on": [
+     "7cb61369afe85e86",
+     "0f21ae7a79166173"
+    ],
+    "son": [
+     "d7e66aa3ae288e74",
+     "0f21ae7a79166173"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 14,
+    "tohum": 14,
+    "yollar": [
+     "01871.png",
+     "01883.png"
+    ],
+    "on": [
+     "37a1aca6d66f4316",
+     "b4b9dfea79304190"
+    ],
+    "son": [
+     "37a1aca6d66f4316",
+     "0cc974907865035a"
+    ],
+    "rgb": [
+     0,
+     1
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 15,
+    "tohum": 15,
+    "yollar": [
+     "02032.png",
+     "02049.png"
+    ],
+    "on": [
+     "675438a3decc9635",
+     "8692acc016fd8068"
+    ],
+    "son": [
+     "c1be78414dd31c48",
+     "36f06ea94375f8c3"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     1,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 16,
+    "tohum": 16,
+    "yollar": [
+     "02293.png",
+     "02349.png"
+    ],
+    "on": [
+     "d0b8adcd9802140c",
+     "b71c8e14fa8c8d21"
+    ],
+    "son": [
+     "fd565589cfa1ea88",
+     "b71c8e14fa8c8d21"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     1,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 17,
+    "tohum": 17,
+    "yollar": [
+     "02374.png",
+     "02438.png"
+    ],
+    "on": [
+     "09c1020cfae4e412",
+     "612f4b0d0c4b6a05"
+    ],
+    "son": [
+     "09c1020cfae4e412",
+     "612f4b0d0c4b6a05"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 18,
+    "tohum": 18,
+    "yollar": [
+     "02494.png",
+     "02529.png"
+    ],
+    "on": [
+     "6809525c855703ef",
+     "cc225b257b0dd3ca"
+    ],
+    "son": [
+     "6809525c855703ef",
+     "cc225b257b0dd3ca"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 19,
+    "tohum": 19,
+    "yollar": [
+     "02798.png",
+     "02817.png"
+    ],
+    "on": [
+     "495b93b421935fea",
+     "66de8735552b5ae1"
+    ],
+    "son": [
+     "495b93b421935fea",
+     "8a3ecec762a8b0a3"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 20,
+    "tohum": 20,
+    "yollar": [
+     "02818.png",
+     "02855.png"
+    ],
+    "on": [
+     "556d67526ec19c49",
+     "270122b830ecf6c6"
+    ],
+    "son": [
+     "556d67526ec19c49",
+     "1aa06ab451dd6c05"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 21,
+    "tohum": 21,
+    "yollar": [
+     "02886.png",
+     "02932.png"
+    ],
+    "on": [
+     "19bc7c00ae904dce",
+     "2c744d6ce215c08d"
+    ],
+    "son": [
+     "19bc7c00ae904dce",
+     "2c744d6ce215c08d"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 22,
+    "tohum": 22,
+    "yollar": [
+     "02959.png",
+     "03131.png"
+    ],
+    "on": [
+     "1d04220d0c58355c",
+     "8d9d8b1c8cd6659b"
+    ],
+    "son": [
+     "1d04220d0c58355c",
+     "8d9d8b1c8cd6659b"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 23,
+    "tohum": 23,
+    "yollar": [
+     "03177.png",
+     "03243.png"
+    ],
+    "on": [
+     "73b9f1e1a4c52fc0",
+     "187f9b4fb1383887"
+    ],
+    "son": [
+     "73b9f1e1a4c52fc0",
+     "9360e319e6313e59"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 24,
+    "tohum": 24,
+    "yollar": [
+     "03291.png",
+     "03358.png"
+    ],
+    "on": [
+     "6245d3bf47439db0",
+     "064d3e8d5b5eab7d"
+    ],
+    "son": [
+     "6245d3bf47439db0",
+     "064d3e8d5b5eab7d"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 25,
+    "tohum": 25,
+    "yollar": [
+     "03390.png",
+     "03455.png"
+    ],
+    "on": [
+     "0b567f2dda257bf4",
+     "13210b4646ac089c"
+    ],
+    "son": [
+     "0b567f2dda257bf4",
+     "eacc7dc0bf1b0f4a"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 26,
+    "tohum": 26,
+    "yollar": [
+     "03531.png",
+     "03568.png"
+    ],
+    "on": [
+     "83e2acaebf3e6a78",
+     "70683adc8a15e4c3"
+    ],
+    "son": [
+     "83e2acaebf3e6a78",
+     "70683adc8a15e4c3"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 27,
+    "tohum": 27,
+    "yollar": [
+     "03572.png",
+     "03635.png"
+    ],
+    "on": [
+     "7855849f2a82a0b3",
+     "f8b7625ec3bba10f"
+    ],
+    "son": [
+     "7855849f2a82a0b3",
+     "ec02aaaaf8e80ac4"
+    ],
+    "rgb": [
+     0,
+     1
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 28,
+    "tohum": 28,
+    "yollar": [
+     "03664.png",
+     "03782.png"
+    ],
+    "on": [
+     "ec2708ff699091e9",
+     "68d18d66d5142496"
+    ],
+    "son": [
+     "ec2708ff699091e9",
+     "68d18d66d5142496"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 29,
+    "tohum": 29,
+    "yollar": [
+     "03895.png",
+     "03960.png"
+    ],
+    "on": [
+     "4c9652cc147e52af",
+     "1ae892743991a4fc"
+    ],
+    "son": [
+     "c83d2f7ca43118df",
+     "1ae892743991a4fc"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 30,
+    "tohum": 30,
+    "yollar": [
+     "04086.png",
+     "04092.png"
+    ],
+    "on": [
+     "3a42bc7437f9f7ea",
+     "87cee73c457a1d75"
+    ],
+    "son": [
+     "3a42bc7437f9f7ea",
+     "87cee73c457a1d75"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 31,
+    "tohum": 31,
+    "yollar": [
+     "04116.png",
+     "04154.png"
+    ],
+    "on": [
+     "2ad50cdc7a7d2baf",
+     "2257633c6b1d5b1c"
+    ],
+    "son": [
+     "8ce8a2732358c219",
+     "2257633c6b1d5b1c"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     1,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   }
+  ],
+  "1": [
+   {
+    "b": 0,
+    "tohum": 1000003,
+    "yollar": [
+     "00004.png",
+     "00057.png"
+    ],
+    "on": [
+     "0804a48da8e56f83",
+     "57da57e6ad198298"
+    ],
+    "son": [
+     "132e5110de05d22d",
+     "57da57e6ad198298"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 1,
+    "tohum": 1000004,
+    "yollar": [
+     "00247.png",
+     "00337.png"
+    ],
+    "on": [
+     "e4944743dfe50a91",
+     "30f6ff6ed51fd0e9"
+    ],
+    "son": [
+     "e4944743dfe50a91",
+     "30f6ff6ed51fd0e9"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 2,
+    "tohum": 1000005,
+    "yollar": [
+     "00339.png",
+     "00428.png"
+    ],
+    "on": [
+     "445158a399b00dd7",
+     "497a1277fa70dfa7"
+    ],
+    "son": [
+     "fba96e42c69d189d",
+     "497a1277fa70dfa7"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     1,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 3,
+    "tohum": 1000006,
+    "yollar": [
+     "00508.png",
+     "00514.png"
+    ],
+    "on": [
+     "7926642d2837d367",
+     "f6578bf0f5a541a9"
+    ],
+    "son": [
+     "27eb07b3eea64665",
+     "f6578bf0f5a541a9"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     1,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 4,
+    "tohum": 1000007,
+    "yollar": [
+     "00530.png",
+     "00644.png"
+    ],
+    "on": [
+     "0c423741e32b7286",
+     "ee1a6e33749f9344"
+    ],
+    "son": [
+     "025751909c96a14f",
+     "ee1a6e33749f9344"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 5,
+    "tohum": 1000008,
+    "yollar": [
+     "00890.png",
+     "00892.png"
+    ],
+    "on": [
+     "db32731e60b4aefc",
+     "b9ea2364030d50c3"
+    ],
+    "son": [
+     "db32731e60b4aefc",
+     "b9ea2364030d50c3"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 6,
+    "tohum": 1000009,
+    "yollar": [
+     "00903.png",
+     "00921.png"
+    ],
+    "on": [
+     "ac54fe7ab970cffa",
+     "f76a90efeef7d615"
+    ],
+    "son": [
+     "ac54fe7ab970cffa",
+     "3e9a95895268fd78"
+    ],
+    "rgb": [
+     0,
+     1
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 7,
+    "tohum": 1000010,
+    "yollar": [
+     "01122.png",
+     "01207.png"
+    ],
+    "on": [
+     "1131c5d64a537cf5",
+     "80de7a91be87411c"
+    ],
+    "son": [
+     "1131c5d64a537cf5",
+     "5908ff3899a78a80"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 8,
+    "tohum": 1000011,
+    "yollar": [
+     "01395.png",
+     "01409.png"
+    ],
+    "on": [
+     "69559c5579a163c7",
+     "de8c27980b4adbfc"
+    ],
+    "son": [
+     "9fa2ee037fbfb64e",
+     "276921453932cd91"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 9,
+    "tohum": 1000012,
+    "yollar": [
+     "01478.png",
+     "01500.png"
+    ],
+    "on": [
+     "197be38127327b03",
+     "fbe63cecda25afa8"
+    ],
+    "son": [
+     "9615660b7aacee12",
+     "1d9855ed2a2211a6"
+    ],
+    "rgb": [
+     1,
+     1
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 10,
+    "tohum": 1000013,
+    "yollar": [
+     "01527.png",
+     "01561.png"
+    ],
+    "on": [
+     "0bb05c84f8a4ec80",
+     "77fb50867b1ad0a2"
+    ],
+    "son": [
+     "1b291f40a7d9e192",
+     "bcd19206173619d4"
+    ],
+    "rgb": [
+     0,
+     1
+    ],
+    "ir": [
+     1,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 11,
+    "tohum": 1000014,
+    "yollar": [
+     "01567.png",
+     "01655.png"
+    ],
+    "on": [
+     "d7776f79ca6dbe3c",
+     "bff49d1585c92703"
+    ],
+    "son": [
+     "d7776f79ca6dbe3c",
+     "4ce1e624cb0f951c"
+    ],
+    "rgb": [
+     0,
+     1
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 12,
+    "tohum": 1000015,
+    "yollar": [
+     "01743.png",
+     "01771.png"
+    ],
+    "on": [
+     "c6598b92dacb48c4",
+     "507da020be6a6980"
+    ],
+    "son": [
+     "c6598b92dacb48c4",
+     "507da020be6a6980"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 13,
+    "tohum": 1000016,
+    "yollar": [
+     "01796.png",
+     "01833.png"
+    ],
+    "on": [
+     "12ade85d3bb61601",
+     "918526536dfd397b"
+    ],
+    "son": [
+     "12ade85d3bb61601",
+     "9af2816af23f0d78"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 14,
+    "tohum": 1000017,
+    "yollar": [
+     "01871.png",
+     "01883.png"
+    ],
+    "on": [
+     "ef95c14db47030c5",
+     "685efa3603625660"
+    ],
+    "son": [
+     "ef95c14db47030c5",
+     "685efa3603625660"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 15,
+    "tohum": 1000018,
+    "yollar": [
+     "02032.png",
+     "02049.png"
+    ],
+    "on": [
+     "d1c4282ce29f4c94",
+     "515a5ebef7bb20d9"
+    ],
+    "son": [
+     "fca5a9a75aa13169",
+     "515a5ebef7bb20d9"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 16,
+    "tohum": 1000019,
+    "yollar": [
+     "02293.png",
+     "02349.png"
+    ],
+    "on": [
+     "d2d4c67a448bec93",
+     "25ce856b519f4079"
+    ],
+    "son": [
+     "d2d4c67a448bec93",
+     "4420dd2c895e1d76"
+    ],
+    "rgb": [
+     0,
+     1
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 17,
+    "tohum": 1000020,
+    "yollar": [
+     "02374.png",
+     "02438.png"
+    ],
+    "on": [
+     "73ad2baecfb7af6f",
+     "097c444882355f56"
+    ],
+    "son": [
+     "73ad2baecfb7af6f",
+     "85880c5b0540a324"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 18,
+    "tohum": 1000021,
+    "yollar": [
+     "02494.png",
+     "02529.png"
+    ],
+    "on": [
+     "0ed912a83c2c9372",
+     "67d79b0d5bd6357a"
+    ],
+    "son": [
+     "0ed912a83c2c9372",
+     "67d79b0d5bd6357a"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 19,
+    "tohum": 1000022,
+    "yollar": [
+     "02798.png",
+     "02817.png"
+    ],
+    "on": [
+     "40f2f1a19fe3e841",
+     "c610cc28c69e731c"
+    ],
+    "son": [
+     "40f2f1a19fe3e841",
+     "c610cc28c69e731c"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 20,
+    "tohum": 1000023,
+    "yollar": [
+     "02818.png",
+     "02855.png"
+    ],
+    "on": [
+     "0ded10a8ae96d5b2",
+     "672527cb95dc2326"
+    ],
+    "son": [
+     "93147af4e4569b30",
+     "672527cb95dc2326"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 21,
+    "tohum": 1000024,
+    "yollar": [
+     "02886.png",
+     "02932.png"
+    ],
+    "on": [
+     "51eb5950007ba0ae",
+     "2658a24e6bab9cc3"
+    ],
+    "son": [
+     "51eb5950007ba0ae",
+     "67d8c6bd912fdab7"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 22,
+    "tohum": 1000025,
+    "yollar": [
+     "02959.png",
+     "03131.png"
+    ],
+    "on": [
+     "e868dc6129a5ed73",
+     "26a82a2722b66d19"
+    ],
+    "son": [
+     "e868dc6129a5ed73",
+     "26a82a2722b66d19"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 23,
+    "tohum": 1000026,
+    "yollar": [
+     "03177.png",
+     "03243.png"
+    ],
+    "on": [
+     "e0f953c3d6adec52",
+     "5f03e97dc7341693"
+    ],
+    "son": [
+     "9fbe8259969180df",
+     "8a39f7f60b079613"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 24,
+    "tohum": 1000027,
+    "yollar": [
+     "03291.png",
+     "03358.png"
+    ],
+    "on": [
+     "9f48d5e198f0debd",
+     "7b8dc46d35e34e15"
+    ],
+    "son": [
+     "9f48d5e198f0debd",
+     "7b8dc46d35e34e15"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 25,
+    "tohum": 1000028,
+    "yollar": [
+     "03390.png",
+     "03455.png"
+    ],
+    "on": [
+     "62009d0a68192acc",
+     "9de600b17560a290"
+    ],
+    "son": [
+     "9bc6402db97daa5d",
+     "9de600b17560a290"
+    ],
+    "rgb": [
+     1,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 26,
+    "tohum": 1000029,
+    "yollar": [
+     "03531.png",
+     "03568.png"
+    ],
+    "on": [
+     "0821cf620e9516f5",
+     "6ccb3ff0c13f0f84"
+    ],
+    "son": [
+     "0821cf620e9516f5",
+     "4f5be8fbf8e1496e"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 27,
+    "tohum": 1000030,
+    "yollar": [
+     "03572.png",
+     "03635.png"
+    ],
+    "on": [
+     "693c6ff8d51356f4",
+     "66d5a9857940c1bc"
+    ],
+    "son": [
+     "693c6ff8d51356f4",
+     "452e05e6941c1bd1"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 28,
+    "tohum": 1000031,
+    "yollar": [
+     "03664.png",
+     "03782.png"
+    ],
+    "on": [
+     "5d1ce2eded77f24e",
+     "d1d895ce0d7c7029"
+    ],
+    "son": [
+     "32a4ba19ca2b888d",
+     "d1d895ce0d7c7029"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     1,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 29,
+    "tohum": 1000032,
+    "yollar": [
+     "03895.png",
+     "03960.png"
+    ],
+    "on": [
+     "0cb5b9cd1372533b",
+     "4ef12ab6930c815b"
+    ],
+    "son": [
+     "0cb5b9cd1372533b",
+     "4ef12ab6930c815b"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 30,
+    "tohum": 1000033,
+    "yollar": [
+     "04086.png",
+     "04092.png"
+    ],
+    "on": [
+     "451e6e32c833fa48",
+     "15c0e10b4ef022a9"
+    ],
+    "son": [
+     "451e6e32c833fa48",
+     "15c0e10b4ef022a9"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     0
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   },
+   {
+    "b": 31,
+    "tohum": 1000034,
+    "yollar": [
+     "04116.png",
+     "04154.png"
+    ],
+    "on": [
+     "f1b26e74c31ef741",
+     "841f0e6a2d0738cf"
+    ],
+    "son": [
+     "f1b26e74c31ef741",
+     "4431bc0bae2e9099"
+    ],
+    "rgb": [
+     0,
+     0
+    ],
+    "ir": [
+     0,
+     1
+    ],
+    "ihlal": [],
+    "ir_3kanal_esit": true,
+    "rgb_renkli": true,
+    "dtype": "torch.uint8",
+    "sekil": [
+     2,
+     6,
+     320,
+     320
+    ]
+   }
+  ]
+ }
+}

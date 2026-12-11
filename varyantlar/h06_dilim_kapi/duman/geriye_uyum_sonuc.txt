@@ -1,0 +1,45 @@
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+cft                      AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+yolov8_dual              AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+yolov8_rgb               AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+yolov8_ir                AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+yolov8_dual_md           AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+yolov8_dual_md_vars      AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+yolov8_dual_sadece_deg   AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+yolov8_dual_kapi         AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+yolov8_dual_md_dilim     AYNI  {'komut': True, 'kosum_ayar': True, 'metrics': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+H06 yolov8_dual_md_dilim_kapi GEÇTİ {'egit_h06': True, 'bayraklar_h05_ile_ayni': True, 'degerlendirici_h02': True, 'alanlar': True, 'ayar': True, 'test_yok': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+H06 eğitim argümanları = H05 eğitim argümanları (betik hariç): GEÇTİ
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+H07 yolov8_dual_rgbcoco GEÇTİ {'egit_h07': True, 'kol_mod': True, 'dropout': True, 'degerlendirici_ortak': True, 'alanlar': True, 'ayar': True, 'test_yok': True, 'D_tanim': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+H07 yolov8_dual_rgbcoco_md GEÇTİ {'egit_h07': True, 'kol_mod': True, 'dropout': True, 'degerlendirici_ortak': True, 'alanlar': True, 'ayar': True, 'test_yok': True, 'D_tanim': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+H07 yolov8_rgb_coco GEÇTİ {'egit_h07': True, 'kol_mod': True, 'dropout': True, 'degerlendirici_ortak': True, 'alanlar': True, 'ayar': True, 'test_yok': True}
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+[rakip_kos] metrics.json yazıldı: val_map50=30.00 val_map5095=15.00 mPC=25.50
+Kol N argümanları = taban + --h07-mod: GEÇTİ
+Kol D argümanları = H01 + --h07-mod: GEÇTİ
+Kol N'de --modalite-dropout reddi: GEÇTİ
+SONUÇ: HEPSİ AYNI / GEÇTİ

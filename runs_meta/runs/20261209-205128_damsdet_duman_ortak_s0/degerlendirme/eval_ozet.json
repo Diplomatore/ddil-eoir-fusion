@@ -1,0 +1,283 @@
+{
+ "rakip": "damsdet",
+ "repo_commit": "faeed361a0ff668550339fcf48a3b4eeeb128eb8",
+ "config": "configs/damsdet/damsdet_r50vd_m3fd.yml",
+ "agirlik": "<WS>\\rakip\\agirliklar\\damsdet\\m3fd_best_model.pdparams",
+ "agirlik_sha256": "e1a37c649d69437d3a35c545db395fdd02e18b94a8e40f0ebc70237b2a7624d3",
+ "agirlik_eslesme": {
+  "model_anahtar": 1191,
+  "dosya_anahtar": 1191,
+  "eslesen": 1191,
+  "eksik": [],
+  "fazla": []
+ },
+ "bolum": "<WS>\\data\\m3fd\\sahne\\val",
+ "bolum_turu": "egitimde_goruldu",
+ "n_goruntu": 20,
+ "eval_reader": [
+  {
+   "Multi_Decode": {}
+  },
+  {
+   "Multi_Resize": {
+    "target_size": [
+     640,
+     640
+    ],
+    "keep_ratio": false,
+    "interp": 2
+   }
+  },
+  {
+   "Multi_NormalizeImage": {
+    "mean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "std": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "norm_type": "none"
+   }
+  },
+  {
+   "Multi_Permute": {}
+  }
+ ],
+ "sinif_eslemesi": {
+  "0": "People",
+  "1": "Car",
+  "2": "Bus",
+  "3": "Motorcycle",
+  "4": "Lamp",
+  "5": "Truck"
+ },
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "bozulma_olcegi": "YOLO model-girdi ölçeği (uzun kenar 640, ceil, INTER_LINEAR) → sonra resmî Multi_Resize 640x640",
+ "geometri": "ortak",
+ "cihaz": "gpu:0 / NVIDIA GeForce GTX 1650",
+ "paddle": "2.5.2",
+ "param_sayisi": 79062150,
+ "fp_guven_esigi": 0.25,
+ "metrik": "yok",
+ "kurulum_sn": 6.0,
+ "dll_yollari": [
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cudnn\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cublas\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cuda_runtime\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cuda_nvrtc\\bin"
+ ],
+ "senaryo": {
+  "temiz": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 180,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 4.9
+  },
+  "rgb_karartma": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 86,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 4.7
+  },
+  "ir_karartma": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 68,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 4.7
+  },
+  "paket_kaybi_p30": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 158,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 4.9
+  },
+  "paket_kaybi_p50": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 129,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.5
+  },
+  "gurultu": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 70,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 5.5
+  },
+  "bulaniklik": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 77,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 4.8
+  },
+  "sis": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 173,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 6.1
+  },
+  "ir_kontrast_kaybi": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 161,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 4.8
+  },
+  "paket_kaybi_p30_gri": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 156,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 4.7
+  },
+  "paket_kaybi_p50_gri": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 132,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 4.7
+  },
+  "paket_kaybi_p30_satir": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 157,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 4.7
+  },
+  "paket_kaybi_p50_satir": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 113,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 4.7
+  },
+  "paket_kaybi_p30_zaman": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 173,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.3
+  },
+  "paket_kaybi_p50_zaman": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 179,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.3
+  },
+  "kodek_temiz": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 179,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 5.1
+  },
+  "kodek_p30_U": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 166,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.1
+  },
+  "kodek_p50_U": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 130,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.2
+  },
+  "kodek_p30_Z": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 174,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.1
+  },
+  "kodek_p50_Z": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 150,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.1
+  },
+  "kodek_p30_sifir": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 162,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.1
+  },
+  "kodek_p50_sifir": {
+   "n_tespit": 6000,
+   "n_tespit_c50": 127,
+   "dusen_modalite": {
+    "rgb": 9,
+    "ir": 11
+   },
+   "sure_sn": 5.0
+  }
+ },
+ "kodek_onbellek": "data\\kodek_onbellek\\yolo",
+ "kodek_manifest_sha256": "65798a9398cae6fcadf348807bb0976fa8af12e5718e24af2f5e6e06f345c502",
+ "komsu_esleme": "<WS>\\data\\splits\\m3fd_sahne_val_komsu.json",
+ "komsu_esleme_sha256": "1d9a620e47ce54941c51e3141b1b089c8cbf333602395cca79b31b28010e1652",
+ "uyari": "mAP HESAPLANMADI (ağırlık bu bölümü eğitimde gördü ya da --metrik yok); yalnız tahmin + tanı",
+ "gecikme_ms": 191.0453000018606,
+ "gecikme_ucuca_ms": 234.45245000038994,
+ "gecikme_n": 10,
+ "degerlendirme_sure_sn": 112.5
+}

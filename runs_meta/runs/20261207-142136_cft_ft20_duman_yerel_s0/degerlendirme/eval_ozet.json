@@ -1,0 +1,198 @@
+{
+ "rakip": "cft",
+ "agirlik": "<WS>\\runs\\20261207-142136_cft_ft20_duman_yerel_s0\\egitim\\weights\\last.pt",
+ "bolum": "<WS>\\data\\m3fd_duman\\val",
+ "n_goruntu": 32,
+ "imgsz": 320,
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "cihaz": "NVIDIA GeForce GTX 1650",
+ "param_sayisi": 206225635,
+ "fp_guven_esigi": 0.25,
+ "senaryo": {
+  "temiz": {
+   "map50": 0.022962500371500386,
+   "map5095": 0.004590652292338694,
+   "ap50_sinif": {
+    "People": 0.0006318436566056096,
+    "Car": 0.06781238500994086,
+    "Bus": NaN,
+    "Motorcycle": 0.04636827319095546,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "rgb_karartma": {
+   "map50": 0.012026761944617796,
+   "map5095": 0.00437096339424766,
+   "ap50_sinif": {
+    "People": 0.0,
+    "Car": 0.017413801681675705,
+    "Bus": NaN,
+    "Motorcycle": 0.04272000804141327,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "ir_karartma": {
+   "map50": 0.02313798538442135,
+   "map5095": 0.004509541593691612,
+   "ap50_sinif": {
+    "People": 0.0006346788525006346,
+    "Car": 0.07144985126049513,
+    "Bus": NaN,
+    "Motorcycle": 0.04360539680911096,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "paket_kaybi_p30": {
+   "map50": 0.024044597006564826,
+   "map5095": 0.004041912250069928,
+   "ap50_sinif": {
+    "People": 0.0005227555490501532,
+    "Car": 0.0899096398053371,
+    "Bus": NaN,
+    "Motorcycle": 0.029790589678436872,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 16,
+    "ir": 16
+   }
+  },
+  "paket_kaybi_p50": {
+   "map50": 0.030273678244308832,
+   "map5095": 0.011397540015862151,
+   "ap50_sinif": {
+    "People": 0.0004128853252297706,
+    "Car": 0.02148101998618489,
+    "Bus": NaN,
+    "Motorcycle": 0.1294744859101295,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 21,
+    "ir": 11
+   }
+  },
+  "gurultu": {
+   "map50": 0.009688259913985366,
+   "map5095": 0.0033715819464047495,
+   "ap50_sinif": {
+    "People": 0.0,
+    "Car": 0.014369066435682235,
+    "Bus": NaN,
+    "Motorcycle": 0.034072233134244595,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "bulaniklik": {
+   "map50": 0.019989249282010475,
+   "map5095": 0.00629613962930881,
+   "ap50_sinif": {
+    "People": 0.0012376237623762376,
+    "Car": 0.03985658359761729,
+    "Bus": NaN,
+    "Motorcycle": 0.05885203905005885,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "sis": {
+   "map50": 0.02599200314656847,
+   "map5095": 0.0073040732601401355,
+   "ap50_sinif": {
+    "People": 0.0006790802537043828,
+    "Car": 0.026019075550813852,
+    "Bus": NaN,
+    "Motorcycle": 0.10326185992832412,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "ir_kontrast_kaybi": {
+   "map50": 0.022478681111014125,
+   "map5095": 0.004568558463120094,
+   "ap50_sinif": {
+    "People": 0.0006367196205151062,
+    "Car": 0.06460911403450836,
+    "Bus": NaN,
+    "Motorcycle": 0.04714757190004715,
+    "Lamp": 0.0,
+    "Truck": 0.0
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 9600,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  }
+ },
+ "gecikme_ms": 64.05829999130219,
+ "gecikme_ucuca_ms": 69.24710000748746,
+ "gecikme_n": 22,
+ "degerlendirme_sure_sn": 35.7
+}

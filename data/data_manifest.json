@@ -1,0 +1,1246 @@
+{
+ "tarih": "2026-11-23",
+ "m3fd": {
+  "kaynak": "https://drive.google.com/drive/folders/1H-oO7bgRuVFYDcMGvxstT1nmy0WF_Y_6",
+  "gdrive_id": "1C8kkYkj1Xls6UtvJ4h6UajiPcvaQ7eeI",
+  "zip": "M3FD_Detection.zip",
+  "zip_bayt": 6117900029,
+  "zip_sha256": "62780f67569cd35e631aba449a45781e4eff4f3e2a4bb962dd02551f110a3407",
+  "zip_md5": "f0fc19e5357bdcd0cebbf3ebfc6ed403",
+  "acilmis_dosya": 12600,
+  "acilmis_bayt": 7249665218,
+  "tarama": {
+   "eslesme": {
+    "vis": 4200,
+    "ir": 4200,
+    "ann": 4200,
+    "vis_eksik_ir": [],
+    "ir_eksik_vis": [],
+    "ann_eksik_goruntu": [],
+    "goruntu_eksik_ann": []
+   },
+   "boyut_dagilimi": {
+    "1024x768": 3926,
+    "480x360": 34,
+    "800x480": 36,
+    "440x320": 32,
+    "440x280": 16,
+    "400x280": 23,
+    "780x420": 41,
+    "740x400": 43,
+    "880x520": 49
+   },
+   "vis_ir_boyut_uyumsuz": [],
+   "png_renk_tipleri": {
+    "vis_ct2_bd8|ir_ct2_bd8": 4200
+   },
+   "xml_boyut_farkli": [],
+   "sinif_adlari_ham": {
+    "People": 11477,
+    "Car": 18296,
+    "Lamp": 2405,
+    "Bus": 700,
+    "Motorcycle": 521,
+    "Truck": 1008
+   },
+   "difficult_toplam": 0
+  },
+  "sinif_nesne_tum": {
+   "People": 11477,
+   "Car": 18296,
+   "Bus": 700,
+   "Motorcycle": 521,
+   "Lamp": 2405,
+   "Truck": 1008
+  },
+  "nesne_tum": 34407,
+  "bolme_sha256": {
+   "m3fd_sahne_train.txt": "ffac2bc3f22ba99683ef04246e4989d702eed6f4fcf5930119d49013e631d458",
+   "m3fd_sahne_val.txt": "cc5e013691403d6ea06fe9043bdb752c5b98b43145cf6df53dfaed7b759a9beb",
+   "m3fd_sahne_test.txt": "992d6bf44accd1768266455a805e9fd949dc27cfdbadd999c7694f5e6bd6e4d7",
+   "m3fd_lituyum8020_train.txt": "d796d38640a9bc164eb9da67a93716338fa5c99a6591558182a1550872c44c60",
+   "m3fd_lituyum8020_test.txt": "dc3848ed22d65aa8a18150355d4b2feab46c55f7932ce9d28887dbdd88749365",
+   "m3fd_zxsplit_train.txt": "fc3cf15d52785870c9b18378d81de1bb870791730261207061d96de26fb4a61f",
+   "m3fd_zxsplit_test.txt": "0f1280e5330be1ecb972ce574ceee533c179968614ce64ace5ccb08a80d966cb"
+  },
+  "bolme": {
+   "sahne": {
+    "train": 2948,
+    "val": 420,
+    "test": 831
+   },
+   "lituyum8020": {
+    "train": 3360,
+    "test": 840
+   },
+   "zxsplit": {
+    "train": 2905,
+    "test": 1295
+   }
+  },
+  "istatistik": {
+   "sahne": {
+    "train": {
+     "cift": 2948,
+     "nesne_toplam": 22872,
+     "sinif_nesne": {
+      "People": 6913,
+      "Car": 12841,
+      "Bus": 518,
+      "Motorcycle": 377,
+      "Lamp": 1569,
+      "Truck": 654
+     },
+     "etiketsiz_goruntu": 0,
+     "atlanan_dejenere_kutu": 0,
+     "boyut_dagilimi": {
+      "1024x768": 2705,
+      "480x360": 34,
+      "800x480": 36,
+      "440x320": 32,
+      "440x280": 16,
+      "780x420": 41,
+      "740x400": 35,
+      "880x520": 49
+     },
+     "liste_sha256": "42dccdcb4dcf23712b9c41a0294ea26d45c68fb10be021045793920bebe4a7de"
+    },
+    "val": {
+     "cift": 420,
+     "nesne_toplam": 4452,
+     "sinif_nesne": {
+      "People": 2427,
+      "Car": 1827,
+      "Bus": 38,
+      "Motorcycle": 38,
+      "Lamp": 85,
+      "Truck": 37
+     },
+     "etiketsiz_goruntu": 0,
+     "atlanan_dejenere_kutu": 0,
+     "boyut_dagilimi": {
+      "1024x768": 397,
+      "400x280": 23
+     },
+     "liste_sha256": "601065cca201b2631bec4236a1c79be758199f7e111eec1abff8a57aa0d86c17"
+    },
+    "test": {
+     "cift": 831,
+     "nesne_toplam": 7074,
+     "sinif_nesne": {
+      "People": 2133,
+      "Car": 3623,
+      "Bus": 144,
+      "Motorcycle": 106,
+      "Lamp": 751,
+      "Truck": 317
+     },
+     "etiketsiz_goruntu": 0,
+     "atlanan_dejenere_kutu": 0,
+     "boyut_dagilimi": {
+      "1024x768": 823,
+      "740x400": 8
+     },
+     "liste_sha256": "d77357a955ba2ac9e0997b152226ab7e601a17b9a90148711d103029d9b2e87f"
+    }
+   },
+   "lituyum8020": {
+    "train": {
+     "cift": 3360,
+     "nesne_toplam": 27528,
+     "sinif_nesne": {
+      "People": 9034,
+      "Car": 14692,
+      "Bus": 576,
+      "Motorcycle": 417,
+      "Lamp": 2005,
+      "Truck": 804
+     },
+     "etiketsiz_goruntu": 0,
+     "atlanan_dejenere_kutu": 0,
+     "boyut_dagilimi": {
+      "1024x768": 3147,
+      "480x360": 29,
+      "800x480": 25,
+      "440x320": 26,
+      "440x280": 13,
+      "400x280": 17,
+      "780x420": 32,
+      "740x400": 36,
+      "880x520": 35
+     },
+     "liste_sha256": "af04573490205671721fdf0587f0b6afbcdcbcd9fad0e6348b570a7cbd068fcd"
+    },
+    "test": {
+     "cift": 840,
+     "nesne_toplam": 6879,
+     "sinif_nesne": {
+      "People": 2443,
+      "Car": 3604,
+      "Bus": 124,
+      "Motorcycle": 104,
+      "Lamp": 400,
+      "Truck": 204
+     },
+     "etiketsiz_goruntu": 0,
+     "atlanan_dejenere_kutu": 0,
+     "boyut_dagilimi": {
+      "1024x768": 779,
+      "480x360": 5,
+      "800x480": 11,
+      "440x320": 6,
+      "440x280": 3,
+      "400x280": 6,
+      "780x420": 9,
+      "740x400": 7,
+      "880x520": 14
+     },
+     "liste_sha256": "b86da8ddf34b6c3ff61101b5e115666c021e334ba3303eb68c84f441ddfd6fb3"
+    }
+   }
+  },
+  "duman": {
+   "train": {
+    "cift": 64,
+    "nesne_toplam": 418,
+    "sinif_nesne": {
+     "People": 124,
+     "Car": 237,
+     "Bus": 11,
+     "Motorcycle": 5,
+     "Lamp": 29,
+     "Truck": 12
+    },
+    "etiketsiz_goruntu": 0,
+    "atlanan_dejenere_kutu": 0,
+    "boyut_dagilimi": {
+     "1024x768": 60,
+     "800x480": 2,
+     "440x280": 1,
+     "880x520": 1
+    },
+    "liste_sha256": "87cd2f3fa08eae9ef48b91872820b3e5166df32772fac6f57d64d0c84d564838"
+   },
+   "val": {
+    "cift": 32,
+    "nesne_toplam": 366,
+    "sinif_nesne": {
+     "People": 221,
+     "Car": 129,
+     "Bus": 0,
+     "Motorcycle": 6,
+     "Lamp": 4,
+     "Truck": 6
+    },
+    "etiketsiz_goruntu": 0,
+    "atlanan_dejenere_kutu": 0,
+    "boyut_dagilimi": {
+     "1024x768": 32
+    },
+    "liste_sha256": "6545bb76c72f9a621d74b61942ad0a9588d0113eeddbf69a4e8b7f1644da13d3"
+   }
+  },
+  "sizinti": {
+   "veri_ici_tam_kopya": {
+    "vis_tekrar_eden_hash": 1,
+    "ir_tekrar_eden_hash": 1,
+    "gruplar": {
+     "vis": [
+      [
+       "00536",
+       "01300"
+      ]
+     ],
+     "ir": [
+      [
+       "00539",
+       "01300"
+      ]
+     ]
+    },
+    "not": "01300 bozuk çift: RGB=00536 RGB, IR=00539 IR (bayt düzeyinde); XML farklı → DAMSDet'te dışlanmış, sahne şemasında dışlandı"
+   },
+   "sahne": {
+    "val_train_tam_kopya_vis": 0,
+    "val_train_tam_kopya_ir": 0,
+    "val_train_id_cakisma": 0,
+    "val_nn_phash_vis": {
+     "n": 420,
+     "min": 6,
+     "p05": 12.0,
+     "p25": 14.0,
+     "medyan": 16.0,
+     "p75": 18.0,
+     "ort": 16.38,
+     "oran_le4": 0.0,
+     "oran_le8": 0.0024,
+     "oran_le12": 0.0929,
+     "esit0": 0
+    },
+    "val_nn_phash_ir": {
+     "n": 420,
+     "min": 6,
+     "p05": 10.0,
+     "p25": 14.0,
+     "medyan": 16.0,
+     "p75": 18.0,
+     "ort": 15.74,
+     "oran_le4": 0.0,
+     "oran_le8": 0.0333,
+     "oran_le12": 0.1262,
+     "esit0": 0
+    },
+    "val_idkomsu_trainde": 12,
+    "val_eme_segment_sayisi": 10,
+    "val_eme_segment_trainle_ortak": 0,
+    "val_kare_ortak_segmentte": 0,
+    "test_train_tam_kopya_vis": 0,
+    "test_train_tam_kopya_ir": 0,
+    "test_train_id_cakisma": 0,
+    "test_nn_phash_vis": {
+     "n": 831,
+     "min": 0,
+     "p05": 10.0,
+     "p25": 14.0,
+     "medyan": 16.0,
+     "p75": 18.0,
+     "ort": 15.84,
+     "oran_le4": 0.0325,
+     "oran_le8": 0.0421,
+     "oran_le12": 0.1095,
+     "esit0": 5
+    },
+    "test_nn_phash_ir": {
+     "n": 831,
+     "min": 2,
+     "p05": 10.0,
+     "p25": 14.0,
+     "medyan": 16.0,
+     "p75": 18.0,
+     "ort": 15.72,
+     "oran_le4": 0.0168,
+     "oran_le8": 0.0469,
+     "oran_le12": 0.1444,
+     "esit0": 0
+    },
+    "test_idkomsu_trainde": 34,
+    "test_eme_segment_sayisi": 24,
+    "test_eme_segment_trainle_ortak": 10,
+    "test_kare_ortak_segmentte": 375
+   },
+   "lituyum8020": {
+    "test_train_tam_kopya_vis": 0,
+    "test_train_tam_kopya_ir": 0,
+    "test_train_id_cakisma": 0,
+    "test_nn_phash_vis": {
+     "n": 840,
+     "min": 0,
+     "p05": 0.0,
+     "p25": 2.0,
+     "medyan": 6.0,
+     "p75": 12.0,
+     "ort": 7.12,
+     "oran_le4": 0.4167,
+     "oran_le8": 0.6238,
+     "oran_le12": 0.819,
+     "esit0": 151
+    },
+    "test_nn_phash_ir": {
+     "n": 840,
+     "min": 0,
+     "p05": 0.0,
+     "p25": 2.0,
+     "medyan": 6.0,
+     "p75": 10.0,
+     "ort": 6.2,
+     "oran_le4": 0.4988,
+     "oran_le8": 0.7202,
+     "oran_le12": 0.8595,
+     "esit0": 160
+    },
+    "test_idkomsu_trainde": 804,
+    "test_eme_segment_sayisi": 72,
+    "test_eme_segment_trainle_ortak": 72,
+    "test_kare_ortak_segmentte": 840
+   },
+   "zxsplit": {
+    "test_train_tam_kopya_vis": 0,
+    "test_train_tam_kopya_ir": 1,
+    "test_train_id_cakisma": 0,
+    "test_nn_phash_vis": {
+     "n": 1295,
+     "min": 0,
+     "p05": 0.0,
+     "p25": 10.0,
+     "medyan": 16.0,
+     "p75": 18.0,
+     "ort": 12.61,
+     "oran_le4": 0.1853,
+     "oran_le8": 0.2425,
+     "oran_le12": 0.3606,
+     "esit0": 93
+    },
+    "test_nn_phash_ir": {
+     "n": 1295,
+     "min": 0,
+     "p05": 0.0,
+     "p25": 6.0,
+     "medyan": 14.0,
+     "p75": 16.0,
+     "ort": 11.79,
+     "oran_le4": 0.1846,
+     "oran_le8": 0.2981,
+     "oran_le12": 0.4332,
+     "esit0": 77
+    },
+    "test_idkomsu_trainde": 145,
+    "test_eme_segment_sayisi": 73,
+    "test_eme_segment_trainle_ortak": 73,
+    "test_kare_ortak_segmentte": 1295
+   },
+   "_e2emfd_rastgele_olcum": {
+    "test_train_tam_kopya_vis": 0,
+    "test_train_tam_kopya_ir": 0,
+    "test_train_id_cakisma": 0,
+    "test_nn_phash_vis": {
+     "n": 1260,
+     "min": 0,
+     "p05": 0.0,
+     "p25": 2.0,
+     "medyan": 8.0,
+     "p75": 12.0,
+     "ort": 7.57,
+     "oran_le4": 0.3929,
+     "oran_le8": 0.5857,
+     "oran_le12": 0.7881,
+     "esit0": 218
+    },
+    "test_nn_phash_ir": {
+     "n": 1260,
+     "min": 0,
+     "p05": 0.0,
+     "p25": 2.0,
+     "medyan": 6.0,
+     "p75": 10.0,
+     "ort": 6.72,
+     "oran_le4": 0.4476,
+     "oran_le8": 0.6841,
+     "oran_le12": 0.8437,
+     "esit0": 208
+    },
+    "test_idkomsu_trainde": 1141,
+    "test_eme_segment_sayisi": 73,
+    "test_eme_segment_trainle_ortak": 73,
+    "test_kare_ortak_segmentte": 1260
+   },
+   "referans": {
+    "ardisik_id_vis": {
+     "n": 4199,
+     "min": 0,
+     "p05": 0.0,
+     "p25": 4.0,
+     "medyan": 10.0,
+     "p75": 16.0,
+     "ort": 11.26,
+     "oran_le4": 0.3008,
+     "oran_le8": 0.4742,
+     "oran_le12": 0.6516,
+     "esit0": 385
+    },
+    "rastgele_cift_vis": {
+     "n": 20000,
+     "min": 0,
+     "p05": 24.0,
+     "p25": 28.0,
+     "medyan": 32.0,
+     "p75": 34.0,
+     "ort": 30.95,
+     "oran_le4": 0.0015,
+     "oran_le8": 0.0026,
+     "oran_le12": 0.0036,
+     "esit0": 8
+    }
+   }
+  },
+  "bolme_meta": {
+   "seed": 0,
+   "val_oran_hedef": 0.1,
+   "sinif_sirasi": [
+    "People",
+    "Car",
+    "Bus",
+    "Motorcycle",
+    "Lamp",
+    "Truck"
+   ],
+   "sahne": {
+    "rol": "ANA",
+    "test_kaynak": "https://raw.githubusercontent.com/gjj45/DAMSDet/faeed361a0ff668550339fcf48a3b4eeeb128eb8/dataset/coco_m3fd/val.txt",
+    "train_havuz_kaynak": "https://raw.githubusercontent.com/gjj45/DAMSDet/faeed361a0ff668550339fcf48a3b4eeeb128eb8/dataset/coco_m3fd/train.txt",
+    "val_yontem": "DAMSDet train havuzu EME video segmentlerine (73 segment; zxSplit listesinden örtük; test→train geçişi = yeni segment) göre bloklandı; bloklar random.Random(0).shuffle ile karıştırılıp hedef 420 çifte ulaşana dek BÜTÜN blok olarak val'e alındı (hedefi %15'ten fazla aşan ya da hedefin 1/3'ünden büyük blok atlandı). Bir segment train ile val arasında bölünmez.",
+    "train_havuz_blok_sayisi": 62,
+    "val_blok_sayisi": 10,
+    "val_bloklari_ilk_son_n": [
+     [
+      "00342",
+      "00385",
+      44
+     ],
+     [
+      "00537",
+      "00642",
+      106
+     ],
+     [
+      "00655",
+      "00708",
+      54
+     ],
+     [
+      "01912",
+      "01934",
+      23
+     ],
+     [
+      "01935",
+      "01975",
+      41
+     ],
+     [
+      "02553",
+      "02555",
+      3
+     ],
+     [
+      "02716",
+      "02727",
+      12
+     ],
+     [
+      "02970",
+      "03048",
+      79
+     ],
+     [
+      "03313",
+      "03350",
+      38
+     ],
+     [
+      "03721",
+      "03740",
+      20
+     ]
+    ],
+    "dislanan": [
+     "01300"
+    ]
+   },
+   "lituyum8020": {
+    "rol": "kalibrasyon (tek koşum)",
+    "yontem": "random.Random(0).shuffle(00000..04199); ilk %80 train",
+    "not": "Literatür geleneği val=test; ayrı val yok (yalnız kalibrasyon, seçim yapılmaz)"
+   },
+   "zxsplit": {
+    "rol": "YEDEK (yalnız liste)",
+    "kaynak": [
+     "https://raw.githubusercontent.com/XueZ-phd/Efficient-RGB-T-Early-Fusion-Detection/603fb7ee5b395dc95955f8888f99cf9f3d9442de/dataset/m3fd-zxSplit/train.txt",
+     "https://raw.githubusercontent.com/XueZ-phd/Efficient-RGB-T-Early-Fusion-Detection/603fb7ee5b395dc95955f8888f99cf9f3d9442de/dataset/m3fd-zxSplit/test.txt"
+    ],
+    "eme_segment_sayisi": 73
+   }
+  }
+ },
+ "ood": {
+  "llvip": {
+   "zip": {
+    "zip": "raw/ood/LLVIP.zip",
+    "bayt": 4003858172,
+    "sha256": "b3b55475c093ac54663c467859eb31a82b840b53a7196ad1887cb547e4518b45",
+    "zip_uye_sayisi": 46473
+   },
+   "kaynak": "github.com/bupt-ai-cz/LLVIP download_dataset.md → Google Drive id 1VTlT3Y7e1h-Zsne4zahjx5q0TK2ClMVv",
+   "lisans": "https://github.com/bupt-ai-cz/LLVIP/blob/main/Term%20of%20Use%20and%20License.md",
+   "test_kaynak": "arşivdeki resmî bölme: LLVIP/{visible,infrared}/test/ (README: 12025 train / 3463 test)",
+   "tarama": {
+    "test_cift_uye": 3463,
+    "eksik": {
+     "rgb": 0,
+     "ir": 0,
+     "xml": 0
+    },
+    "eksik_ornek": {
+     "rgb": [],
+     "ir": [],
+     "xml": []
+    },
+    "cozulemeyen_cift": [],
+    "rgb_ir_boyut_farkli": 0,
+    "xml_boyut_farkli": 0,
+    "xml_boyut_farkli_ornek": [],
+    "gecerli_cift": 3463,
+    "cozunurluk": {
+     "rgb1280x1024|ir1280x1024": 3463
+    },
+    "kanal_tipi": {
+     "rgb_c3_uint8|ir_c3_uint8": 3463
+    },
+    "ir_3kanal_kanallar_esit": 3463,
+    "ir_3kanal_kanallar_farkli": 0,
+    "ir_kanal_maxfark": {
+     "n": 3463,
+     "min": 0.0,
+     "p05": 0.0,
+     "p25": 0.0,
+     "medyan": 0.0,
+     "p75": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "ort": 0.0
+    },
+    "ortalama_parlaklik_rgb": {
+     "n": 3463,
+     "min": 11.962,
+     "p05": 14.108,
+     "p25": 21.615,
+     "medyan": 39.05,
+     "p75": 62.49,
+     "p95": 107.896,
+     "max": 116.934,
+     "ort": 44.627
+    },
+    "ortalama_parlaklik_ir": {
+     "n": 3463,
+     "min": 44.668,
+     "p05": 65.351,
+     "p25": 77.977,
+     "medyan": 82.163,
+     "p75": 89.944,
+     "p95": 106.166,
+     "max": 109.023,
+     "ort": 84.411
+    },
+    "sinif_nesne_ham": {
+     "person": 8302
+    },
+    "nesne_ham_toplam": 8302,
+    "difficult": 0,
+    "nesnesiz_goruntu": 0,
+    "kutu_goruntu_disina_tasan": 0,
+    "kutu_dejenere_kirpma_sonrasi": 0,
+    "kutu_alan_kovasi": {
+     "person": {
+      "buyuk": 7879,
+      "orta<96²": 423
+     }
+    },
+    "zip_ici_test_train": {
+     "train_goruntu_uye": 24050,
+     "test_goruntu_uye": 6926,
+     "test_train_crc_boyut_esit": 0,
+     "test_ici_tekrar_eden_imza": 1
+    },
+    "hizalama": {
+     "yontem": "gri→320px genişlik, Sobel büyüklüğü (z-skor), Hanning pencereli cv2.phaseCorrelate; kayma özgün piksele ölçeklendi. Vekil ölçüdür (çapraz-modal kenar uyumu), piksel-doğru kayıt değil.",
+     "ood_test": {
+      "kayma_px": {
+       "n": 3463,
+       "min": 0.031,
+       "p05": 0.749,
+       "p25": 1.657,
+       "medyan": 2.769,
+       "p75": 5.833,
+       "p95": 10.891,
+       "max": 623.57,
+       "ort": 14.728
+      },
+      "kayma_genislik_orani": {
+       "n": 3463,
+       "min": 0.0,
+       "p05": 0.001,
+       "p25": 0.001,
+       "medyan": 0.002,
+       "p75": 0.005,
+       "p95": 0.009,
+       "max": 0.487,
+       "ort": 0.012
+      },
+      "yanit": {
+       "n": 3463,
+       "min": -0.045,
+       "p05": 0.098,
+       "p25": 0.162,
+       "medyan": 0.208,
+       "p75": 0.255,
+       "p95": 0.355,
+       "max": 0.483,
+       "ort": 0.212
+      },
+      "oran_kayma_le_%1": 0.9613,
+      "oran_kayma_le_%2": 0.9656
+     },
+     "m3fd_sahne_train_referans": {
+      "kayma_px": {
+       "n": 300,
+       "min": 0.291,
+       "p05": 0.862,
+       "p25": 2.402,
+       "medyan": 3.556,
+       "p75": 5.417,
+       "p95": 63.677,
+       "max": 484.341,
+       "ort": 15.128
+      },
+      "kayma_genislik_orani": {
+       "n": 300,
+       "min": 0.0,
+       "p05": 0.001,
+       "p25": 0.002,
+       "medyan": 0.003,
+       "p75": 0.005,
+       "p95": 0.062,
+       "max": 0.473,
+       "ort": 0.015
+      },
+      "yanit": {
+       "n": 300,
+       "min": -0.009,
+       "p05": 0.071,
+       "p25": 0.202,
+       "medyan": 0.295,
+       "p75": 0.392,
+       "p95": 0.512,
+       "max": 0.746,
+       "ort": 0.298
+      },
+      "oran_kayma_le_%1": 0.9367,
+      "oran_kayma_le_%2": 0.9367,
+      "n_kaynak": "random.Random(0).sample(300)"
+     },
+     "karisik_cift_negatif_kontrol": {
+      "kayma_px": {
+       "n": 300,
+       "min": 0.459,
+       "p05": 1.627,
+       "p25": 87.805,
+       "medyan": 249.449,
+       "p75": 372.435,
+       "p95": 559.437,
+       "max": 734.32,
+       "ort": 245.826
+      },
+      "kayma_genislik_orani": {
+       "n": 300,
+       "min": 0.0,
+       "p05": 0.001,
+       "p25": 0.069,
+       "medyan": 0.195,
+       "p75": 0.291,
+       "p95": 0.437,
+       "max": 0.574,
+       "ort": 0.192
+      },
+      "yanit": {
+       "n": 300,
+       "min": -0.064,
+       "p05": -0.007,
+       "p25": 0.022,
+       "medyan": 0.043,
+       "p75": 0.076,
+       "p95": 0.204,
+       "max": 0.337,
+       "ort": 0.061
+      },
+      "oran_kayma_le_%1": 0.1467,
+      "oran_kayma_le_%2": 0.1467
+     },
+     "esik_yanit_karisik_p95": 0.2038,
+     "oran_yanit_gt_karisik_p95": 0.5212
+    },
+    "phash": {
+     "nn_m3fd_gorulen_rgb": {
+      "n": 3463,
+      "min": 10.0,
+      "p05": 14.0,
+      "p25": 16.0,
+      "medyan": 18.0,
+      "p75": 20.0,
+      "p95": 20.0,
+      "max": 22.0,
+      "ort": 17.921,
+      "le4": 0
+     },
+     "nn_m3fd_gorulen_ir": {
+      "n": 3463,
+      "min": 12.0,
+      "p05": 16.0,
+      "p25": 18.0,
+      "medyan": 18.0,
+      "p75": 20.0,
+      "p95": 20.0,
+      "max": 22.0,
+      "ort": 18.089,
+      "le4": 0
+     },
+     "nn_m3fd_tum4200_rgb": {
+      "n": 3463,
+      "min": 10.0,
+      "p05": 14.0,
+      "p25": 16.0,
+      "medyan": 18.0,
+      "p75": 18.0,
+      "p95": 20.0,
+      "max": 22.0,
+      "ort": 17.707,
+      "le4": 0
+     },
+     "test_ici_nn_rgb": {
+      "n": 3463,
+      "min": 0.0,
+      "p05": 0.0,
+      "p25": 2.0,
+      "medyan": 4.0,
+      "p75": 8.0,
+      "p95": 14.0,
+      "max": 20.0,
+      "ort": 4.861,
+      "le4_oran": 0.6203,
+      "esit0": 634
+     },
+     "m3fd_gorulen_tanim": "M3FD sahne train+val (modellerin gördüğü 3.368 kare)"
+    }
+   },
+   "donustur": {
+    "cift": 3463,
+    "nesne_ortak_toplam": 8302,
+    "sinif_nesne_m3fd_uzayi": {
+     "People": 8302
+    },
+    "yoksay_bolgesi_kaynak": {},
+    "coco_ana_annotation": 8302,
+    "coco_ana_iscrowd": 0,
+    "coco_cikar_annotation": 8302,
+    "ortak_sinif_nesnesiz_goruntu": 0,
+    "atlanan_dejenere_kutu": 0,
+    "cozunurluk": {
+     "rgb1280x1024|ir1280x1024": 3463
+    },
+    "liste_sha256": "12eb83821d7765c734133a1509a0050d6efa6e48d7e580b685ce21f8346cb38a",
+    "coco_sha256": "5ee7dfb93251c602b207d9a0536b7115e3aee8b6dedd760e14b0420ee75267a6",
+    "coco_cikar_sha256": "7824b9c2daa967184082744708a33ea6f89de110359b6b85ae8540538bd1f9f4"
+   },
+   "damsdet": {
+    "damsdet_goruntu": 3463,
+    "damsdet_kutu": 8302,
+    "bizim_ham_kutu": 8302,
+    "eslesen_kutu": 8302,
+    "yalniz_bizde": {},
+    "yalniz_damsdette": 0,
+    "goruntu_kumesi_ayni": true,
+    "kaynak": "gjj45/DAMSDet @ faeed361a0ff668550339fcf48a3b4eeeb128eb8"
+   },
+   "bozulma_uyum": {
+    "ornek": 40,
+    "hata": [],
+    "hata_sayisi": 0,
+    "olcek": {
+     "cft:1280x1024->640x512": 40,
+     "catal:1280x1024->640x512": 40
+    },
+    "ir_okuma": {
+     "IMREAD_GRAYSCALE==kanal0": 40,
+     "farkli": 0
+    },
+    "serit": {
+     "paket_kaybi_p30": {
+      "serit_sayisi": 32,
+      "kayip_serit": 10,
+      "etkin_oran": 0.3125
+     },
+     "paket_kaybi_p50": {
+      "serit_sayisi": 32,
+      "kayip_serit": 16,
+      "etkin_oran": 0.5
+     }
+    },
+    "serit_ozgun_px": 32.0,
+    "dusen_modalite_ornek": {
+     "paket_kaybi_p30:ir": 21,
+     "paket_kaybi_p50:rgb": 18,
+     "paket_kaybi_p30:rgb": 19,
+     "paket_kaybi_p50:ir": 22
+    }
+   },
+   "paket": {
+    "zip": "data/ood_paket/ood_llvip_test.zip",
+    "bayt": 779295189,
+    "sha256": "bdc7befbe3468c888b534a06a7a282fe063fbfcae0eb7b523d222eb4592b5623",
+    "uye": 10397,
+    "colab_acma": "unzip -q ood_llvip_test.zip -d /content/data  → /content/data/ood/llvip/test",
+    "liste_imzasi": "12eb83821d7765c734133a1509a0050d6efa6e48d7e580b685ce21f8346cb38a"
+   }
+  },
+  "flir": {
+   "zip": {
+    "zip": "raw/ood/aligned.zip",
+    "bayt": 1358345083,
+    "sha256": "1771794405fcbbb90a7d898845bfe551e3f3f52b5ffae7185a88cb8c356e74ff",
+    "zip_uye_sayisi": 30858
+   },
+   "kaynak": "Zhang vd. 2020 (arXiv 2009.12664) FLIR-aligned → Google Drive id 1xHDMGl6HJZwtarNWkEV3T4O9X4ZQYz2Y",
+   "lisans": "https://www.flir.com/oem/adas/adas-dataset-form/ (FLIR ADAS v1.3 türevi)",
+   "test_kaynak": "arşivdeki align/align_validation.txt (1013; FLIR ADAS v1.3 'validation' klasörü). CFT FLIR_aligned.yaml val_*: align_validation.txt; DAMSDet coco_FLIR_align/val.txt aynı liste → literatürde 'test' = bu bölme",
+   "tarama": {
+    "test_cift_uye": 1013,
+    "eksik": {
+     "rgb": 0,
+     "ir": 0,
+     "xml": 0
+    },
+    "eksik_ornek": {
+     "rgb": [],
+     "ir": [],
+     "xml": []
+    },
+    "cozulemeyen_cift": [],
+    "rgb_ir_boyut_farkli": 0,
+    "xml_boyut_farkli": 0,
+    "xml_boyut_farkli_ornek": [],
+    "gecerli_cift": 1013,
+    "cozunurluk": {
+     "rgb640x512|ir640x512": 1013
+    },
+    "kanal_tipi": {
+     "rgb_c3_uint8|ir_c1_uint8": 1013
+    },
+    "ir_3kanal_kanallar_esit": 0,
+    "ir_3kanal_kanallar_farkli": 0,
+    "ir_kanal_maxfark": null,
+    "ortalama_parlaklik_rgb": {
+     "n": 1013,
+     "min": 74.243,
+     "p05": 110.167,
+     "p25": 132.676,
+     "medyan": 179.932,
+     "p75": 191.742,
+     "p95": 198.097,
+     "max": 205.867,
+     "ort": 166.339
+    },
+    "ortalama_parlaklik_ir": {
+     "n": 1013,
+     "min": 103.779,
+     "p05": 127.864,
+     "p25": 130.649,
+     "medyan": 132.953,
+     "p75": 135.536,
+     "p95": 144.77,
+     "max": 163.161,
+     "ort": 133.885
+    },
+    "sinif_nesne_ham": {
+     "car": 4124,
+     "person": 4107,
+     "bicycle": 360,
+     "dog": 13
+    },
+    "nesne_ham_toplam": 8604,
+    "difficult": 0,
+    "nesnesiz_goruntu": 0,
+    "kutu_goruntu_disina_tasan": 0,
+    "kutu_dejenere_kirpma_sonrasi": 0,
+    "kutu_alan_kovasi": {
+     "car": {
+      "orta<96²": 1944,
+      "kucuk<32²": 1594,
+      "buyuk": 586
+     },
+     "person": {
+      "buyuk": 269,
+      "orta<96²": 1950,
+      "kucuk<32²": 1888
+     },
+     "bicycle": {
+      "kucuk<32²": 167,
+      "orta<96²": 176,
+      "buyuk": 17
+     },
+     "dog": {
+      "orta<96²": 10,
+      "kucuk<32²": 3
+     }
+    },
+    "zip_ici_test_train": {
+     "train_goruntu_uye": 8258,
+     "test_goruntu_uye": 2026,
+     "test_train_crc_boyut_esit": 0,
+     "test_ici_tekrar_eden_imza": 0
+    },
+    "hizalama": {
+     "yontem": "gri→320px genişlik, Sobel büyüklüğü (z-skor), Hanning pencereli cv2.phaseCorrelate; kayma özgün piksele ölçeklendi. Vekil ölçüdür (çapraz-modal kenar uyumu), piksel-doğru kayıt değil.",
+     "ood_test": {
+      "kayma_px": {
+       "n": 1013,
+       "min": 0.102,
+       "p05": 0.793,
+       "p25": 1.795,
+       "medyan": 2.414,
+       "p75": 3.369,
+       "p95": 27.809,
+       "max": 758.24,
+       "ort": 7.316
+      },
+      "kayma_genislik_orani": {
+       "n": 1013,
+       "min": 0.0,
+       "p05": 0.001,
+       "p25": 0.003,
+       "medyan": 0.004,
+       "p75": 0.005,
+       "p95": 0.043,
+       "max": 1.185,
+       "ort": 0.011
+      },
+      "yanit": {
+       "n": 1013,
+       "min": -0.036,
+       "p05": 0.057,
+       "p25": 0.153,
+       "medyan": 0.251,
+       "p75": 0.323,
+       "p95": 0.415,
+       "max": 0.556,
+       "ort": 0.241
+      },
+      "oran_kayma_le_%1": 0.8944,
+      "oran_kayma_le_%2": 0.9378
+     },
+     "m3fd_sahne_train_referans": {
+      "kayma_px": {
+       "n": 300,
+       "min": 0.291,
+       "p05": 0.862,
+       "p25": 2.402,
+       "medyan": 3.556,
+       "p75": 5.417,
+       "p95": 63.677,
+       "max": 484.341,
+       "ort": 15.128
+      },
+      "kayma_genislik_orani": {
+       "n": 300,
+       "min": 0.0,
+       "p05": 0.001,
+       "p25": 0.002,
+       "medyan": 0.003,
+       "p75": 0.005,
+       "p95": 0.062,
+       "max": 0.473,
+       "ort": 0.015
+      },
+      "yanit": {
+       "n": 300,
+       "min": -0.009,
+       "p05": 0.071,
+       "p25": 0.202,
+       "medyan": 0.295,
+       "p75": 0.392,
+       "p95": 0.512,
+       "max": 0.746,
+       "ort": 0.298
+      },
+      "oran_kayma_le_%1": 0.9367,
+      "oran_kayma_le_%2": 0.9367,
+      "n_kaynak": "random.Random(0).sample(300)"
+     },
+     "karisik_cift_negatif_kontrol": {
+      "kayma_px": {
+       "n": 300,
+       "min": 3.826,
+       "p05": 14.459,
+       "p25": 38.218,
+       "medyan": 69.945,
+       "p75": 103.142,
+       "p95": 164.795,
+       "max": 264.241,
+       "ort": 75.528
+      },
+      "kayma_genislik_orani": {
+       "n": 300,
+       "min": 0.006,
+       "p05": 0.023,
+       "p25": 0.06,
+       "medyan": 0.109,
+       "p75": 0.161,
+       "p95": 0.257,
+       "max": 0.413,
+       "ort": 0.118
+      },
+      "yanit": {
+       "n": 300,
+       "min": -0.031,
+       "p05": -0.018,
+       "p25": 0.009,
+       "medyan": 0.029,
+       "p75": 0.047,
+       "p95": 0.078,
+       "max": 0.207,
+       "ort": 0.029
+      },
+      "oran_kayma_le_%1": 0.0033,
+      "oran_kayma_le_%2": 0.0367
+     },
+     "esik_yanit_karisik_p95": 0.0783,
+     "oran_yanit_gt_karisik_p95": 0.9191
+    },
+    "phash": {
+     "nn_m3fd_gorulen_rgb": {
+      "n": 1013,
+      "min": 10.0,
+      "p05": 14.0,
+      "p25": 16.0,
+      "medyan": 18.0,
+      "p75": 18.0,
+      "p95": 20.0,
+      "max": 22.0,
+      "ort": 17.5,
+      "le4": 0
+     },
+     "nn_m3fd_gorulen_ir": {
+      "n": 1013,
+      "min": 8.0,
+      "p05": 14.0,
+      "p25": 16.0,
+      "medyan": 18.0,
+      "p75": 18.0,
+      "p95": 20.0,
+      "max": 22.0,
+      "ort": 17.139,
+      "le4": 0
+     },
+     "nn_m3fd_tum4200_rgb": {
+      "n": 1013,
+      "min": 10.0,
+      "p05": 14.0,
+      "p25": 16.0,
+      "medyan": 18.0,
+      "p75": 18.0,
+      "p95": 20.0,
+      "max": 22.0,
+      "ort": 17.262,
+      "le4": 0
+     },
+     "test_ici_nn_rgb": {
+      "n": 1013,
+      "min": 0.0,
+      "p05": 0.0,
+      "p25": 6.0,
+      "medyan": 10.0,
+      "p75": 14.0,
+      "p95": 18.0,
+      "max": 22.0,
+      "ort": 9.694,
+      "le4_oran": 0.2428,
+      "esit0": 56
+     },
+     "m3fd_gorulen_tanim": "M3FD sahne train+val (modellerin gördüğü 3.368 kare)"
+    }
+   },
+   "donustur": {
+    "cift": 1013,
+    "nesne_ortak_toplam": 8231,
+    "sinif_nesne_m3fd_uzayi": {
+     "People": 4107,
+     "Car": 4124
+    },
+    "yoksay_bolgesi_kaynak": {
+     "bicycle": 360,
+     "dog": 13
+    },
+    "coco_ana_annotation": 8977,
+    "coco_ana_iscrowd": 746,
+    "coco_cikar_annotation": 8231,
+    "ortak_sinif_nesnesiz_goruntu": 0,
+    "atlanan_dejenere_kutu": 0,
+    "cozunurluk": {
+     "rgb640x512|ir640x512": 1013
+    },
+    "liste_sha256": "f0e22242ccd37622c1eaba36a70c7a35b7cf2d2ba3c623eae7e1a097de5f9464",
+    "coco_sha256": "723f5cc34d04432d7f05959fe132a6baa0839ab404c1aa28c9deb6424593d54c",
+    "coco_cikar_sha256": "720bd0ae2955df2c4b48df9e666ce22dfd3ea643888ba3e1b8a65538c19ffa0a"
+   },
+   "damsdet": {
+    "damsdet_goruntu": 1013,
+    "damsdet_kutu": 8591,
+    "bizim_ham_kutu": 8604,
+    "eslesen_kutu": 8591,
+    "yalniz_bizde": {
+     "dog": 13
+    },
+    "yalniz_damsdette": 0,
+    "goruntu_kumesi_ayni": true,
+    "kaynak": "gjj45/DAMSDet @ faeed361a0ff668550339fcf48a3b4eeeb128eb8"
+   },
+   "bozulma_uyum": {
+    "ornek": 40,
+    "hata": [],
+    "hata_sayisi": 0,
+    "olcek": {
+     "cft:640x512->640x512": 40,
+     "catal:640x512->640x512": 40
+    },
+    "ir_okuma": {
+     "IMREAD_GRAYSCALE==kanal0": 40,
+     "farkli": 0
+    },
+    "serit": {
+     "paket_kaybi_p30": {
+      "serit_sayisi": 32,
+      "kayip_serit": 10,
+      "etkin_oran": 0.3125
+     },
+     "paket_kaybi_p50": {
+      "serit_sayisi": 32,
+      "kayip_serit": 16,
+      "etkin_oran": 0.5
+     }
+    },
+    "serit_ozgun_px": 16.0,
+    "dusen_modalite_ornek": {
+     "paket_kaybi_p30:ir": 27,
+     "paket_kaybi_p50:ir": 25,
+     "paket_kaybi_p50:rgb": 15,
+     "paket_kaybi_p30:rgb": 13
+    }
+   },
+   "paket": {
+    "zip": "data/ood_paket/ood_flir_test.zip",
+    "bayt": 196115560,
+    "sha256": "34eb133cc914daa18fde3346a3d18b9708f22acf3d89e9f9ccbc061358e8284c",
+    "uye": 3047,
+    "colab_acma": "unzip -q ood_flir_test.zip -d /content/data  → /content/data/ood/flir/test",
+    "liste_imzasi": "f0e22242ccd37622c1eaba36a70c7a35b7cf2d2ba3c623eae7e1a097de5f9464"
+   }
+  },
+  "esleme": {
+   "gt": {
+    "person": 0,
+    "car": 1
+   },
+   "yoksay": [
+    "bicycle",
+    "dog"
+   ],
+   "kategori": {
+    "llvip": [
+     "People"
+    ],
+    "flir": [
+     "People",
+     "Car"
+    ]
+   }
+  },
+  "guncelleme": "2026-12-08 12:44"
+ }
+}

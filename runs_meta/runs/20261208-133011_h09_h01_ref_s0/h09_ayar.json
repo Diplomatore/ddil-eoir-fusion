@@ -1,0 +1,34 @@
+{
+ "kosul": "yok",
+ "agirlik": "runs/20261207-044840_yolov8_dual_md_s0/egitim/weights/best.pt",
+ "agirlik_sha256": "0da73c937d308439c1efc2780f98d46c1a76d62352cbd6657a56df2889c38df9",
+ "wbar": null,
+ "wbar_anahtar": null,
+ "ek_modul": "varyantlar.h02_uzamsal_kapi.moduller",
+ "senaryolar": [
+  "temiz",
+  "rgb_karartma",
+  "ir_karartma",
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "maske_esik": 0.5,
+ "mudahale_ozet": {},
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 28.01572214617125,
+   "ir_dustu": 19.93176298014277,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 21.9161847218708,
+   "ir_dustu": 22.08036617530927,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "zaman": "2026-12-08T13:32:44",
+ "sure_sn": 149.7
+}

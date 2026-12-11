@@ -1,0 +1,278 @@
+{
+ "rakip": "damsdet",
+ "repo_commit": "faeed361a0ff668550339fcf48a3b4eeeb128eb8",
+ "config": "configs/damsdet/damsdet_r50vd_m3fd.yml",
+ "agirlik": "<WS>\\rakip\\agirliklar\\damsdet\\m3fd_best_model.pdparams",
+ "agirlik_sha256": "e1a37c649d69437d3a35c545db395fdd02e18b94a8e40f0ebc70237b2a7624d3",
+ "agirlik_eslesme": {
+  "model_anahtar": 1191,
+  "dosya_anahtar": 1191,
+  "eslesen": 1191,
+  "eksik": [],
+  "fazla": []
+ },
+ "bolum": "<WS>\\data\\m3fd\\sahne\\test",
+ "bolum_turu": "test",
+ "n_goruntu": 831,
+ "eval_reader": [
+  {
+   "Multi_Decode": {}
+  },
+  {
+   "Multi_Resize": {
+    "target_size": [
+     640,
+     640
+    ],
+    "keep_ratio": false,
+    "interp": 2
+   }
+  },
+  {
+   "Multi_NormalizeImage": {
+    "mean": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "std": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "norm_type": "none"
+   }
+  },
+  {
+   "Multi_Permute": {}
+  }
+ ],
+ "sinif_eslemesi": {
+  "0": "People",
+  "1": "Car",
+  "2": "Bus",
+  "3": "Motorcycle",
+  "4": "Lamp",
+  "5": "Truck"
+ },
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "bozulma_olcegi": "640x640 (Multi_Resize sonrası)",
+ "geometri": "resmi",
+ "cihaz": "gpu:0 / NVIDIA GeForce GTX 1650",
+ "paddle": "2.5.2",
+ "param_sayisi": 79062150,
+ "fp_guven_esigi": 0.25,
+ "metrik": "var",
+ "kurulum_sn": 5.8,
+ "dll_yollari": [
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cudnn\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cublas\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cuda_runtime\\bin",
+  "<WS>\\env\\.venv-paddle\\Lib\\site-packages\\nvidia\\cuda_nvrtc\\bin"
+ ],
+ "senaryo": {
+  "temiz": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 6023,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 212.0,
+   "map50": 80.16375829603348,
+   "map5095": 52.89631704004463,
+   "ap50_sinif": {
+    "People": 74.47530627521755,
+    "Car": 93.225423334667,
+    "Bus": 78.67342896495386,
+    "Motorcycle": 79.98499788371109,
+    "Lamp": 75.01668932171496,
+    "Truck": 79.60670399593653
+   },
+   "fp": 2725,
+   "fppi": 3.2791817087845967,
+   "duyarlilik_c25": 0.8341815097540288
+  },
+  "rgb_karartma": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 1588,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 206.3,
+   "map50": 25.239889432465795,
+   "map5095": 13.555379949335611,
+   "ap50_sinif": {
+    "People": 63.3000749173396,
+    "Car": 41.265756268973355,
+    "Bus": 14.538122137981022,
+    "Motorcycle": 3.922382693642162,
+    "Lamp": 10.134138278809242,
+    "Truck": 18.278862298049383
+   },
+   "fp": 511,
+   "fppi": 0.614921780986763,
+   "duyarlilik_c25": 0.2731128074639525
+  },
+  "ir_karartma": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 3807,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 206.9,
+   "map50": 67.24180963591384,
+   "map5095": 42.67505265211327,
+   "ap50_sinif": {
+    "People": 39.822444063482784,
+    "Car": 85.77690597008005,
+    "Bus": 69.89809733060277,
+    "Motorcycle": 63.93154735736649,
+    "Lamp": 69.34217678612136,
+    "Truck": 74.67968630782961
+   },
+   "fp": 1285,
+   "fppi": 1.5463297232250302,
+   "duyarlilik_c25": 0.6294882668928471
+  },
+  "paket_kaybi_p30": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 5401,
+   "dusen_modalite": {
+    "rgb": 404,
+    "ir": 427
+   },
+   "sure_sn": 207.8,
+   "map50": 67.3498578575463,
+   "map5095": 40.09069111825437,
+   "ap50_sinif": {
+    "People": 62.28037929152349,
+    "Car": 83.29515500124664,
+    "Bus": 67.68194190108835,
+    "Motorcycle": 64.06743429625276,
+    "Lamp": 58.32675966080609,
+    "Truck": 68.44747699436039
+   },
+   "fp": 3144,
+   "fppi": 3.783393501805054,
+   "duyarlilik_c25": 0.7319762510602206
+  },
+  "paket_kaybi_p50": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 4740,
+   "dusen_modalite": {
+    "rgb": 421,
+    "ir": 410
+   },
+   "sure_sn": 207.5,
+   "map50": 58.39955212413235,
+   "map5095": 34.024172810984666,
+   "ap50_sinif": {
+    "People": 56.83415336830334,
+    "Car": 74.4299955005812,
+    "Bus": 62.88611297967912,
+    "Motorcycle": 44.68003856408503,
+    "Lamp": 47.366151836087234,
+    "Truck": 64.2008604960582
+   },
+   "fp": 2991,
+   "fppi": 3.5992779783393503,
+   "duyarlilik_c25": 0.6553576477240599
+  },
+  "gurultu": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 3483,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 241.1,
+   "map50": 51.13167910044807,
+   "map5095": 31.55025316342499,
+   "ap50_sinif": {
+    "People": 40.39095098668991,
+    "Car": 76.24898888182206,
+    "Bus": 56.07707320368076,
+    "Motorcycle": 41.026422117650604,
+    "Lamp": 31.748905450303845,
+    "Truck": 61.297733962541244
+   },
+   "fp": 1229,
+   "fppi": 1.4789410348977137,
+   "duyarlilik_c25": 0.5371783997738196
+  },
+  "bulaniklik": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 3133,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 209.5,
+   "map50": 47.21412487283721,
+   "map5095": 29.377567573960466,
+   "ap50_sinif": {
+    "People": 46.61362556779678,
+    "Car": 70.40473323507337,
+    "Bus": 43.88526319184064,
+    "Motorcycle": 39.73934764742039,
+    "Lamp": 30.506680873364633,
+    "Truck": 52.13509872152744
+   },
+   "fp": 1474,
+   "fppi": 1.7737665463297232,
+   "duyarlilik_c25": 0.5327961549335595
+  },
+  "sis": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 5690,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 270.6,
+   "map50": 76.53942232101727,
+   "map5095": 50.86642405250126,
+   "ap50_sinif": {
+    "People": 73.3119554013478,
+    "Car": 92.60725499451881,
+    "Bus": 74.32754794229223,
+    "Motorcycle": 73.8550050444275,
+    "Lamp": 67.18863896212277,
+    "Truck": 77.94613158139455
+   },
+   "fp": 2411,
+   "fppi": 2.901323706377858,
+   "duyarlilik_c25": 0.8111393836584676
+  },
+  "ir_kontrast_kaybi": {
+   "n_tespit": 249300,
+   "n_tespit_c50": 5635,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   },
+   "sure_sn": 211.4,
+   "map50": 78.49786014542752,
+   "map5095": 51.982781181880014,
+   "ap50_sinif": {
+    "People": 70.72011486736193,
+    "Car": 92.56966409200244,
+    "Bus": 78.01400331901993,
+    "Motorcycle": 76.74756711059797,
+    "Lamp": 74.32343916565894,
+    "Truck": 78.6123723179239
+   },
+   "fp": 2305,
+   "fppi": 2.7737665463297234,
+   "duyarlilik_c25": 0.8097257562906418
+  }
+ },
+ "gecikme_ms": 191.80065000182367,
+ "gecikme_ucuca_ms": 247.15854999885778,
+ "gecikme_n": 100,
+ "degerlendirme_sure_sn": 2111.4
+}

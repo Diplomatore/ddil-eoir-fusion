@@ -1,0 +1,275 @@
+{
+ "20261208-051836_yolov8_dual_kapi_s0": {
+  "agirlik": "runs\\20261208-051836_yolov8_dual_kapi_s0\\egitim\\weights\\best.pt",
+  "agirlik_sha256": "dec2b20cdfa20b613ba8d652627d21aabe6025069a7d0d54c602d8846d634e31",
+  "ek_modul": "varyantlar.h02_uzamsal_kapi.moduller",
+  "n": 300,
+  "ornek_seed": 0,
+  "ornek_kume": "data/m3fd/sahne/train (coco.json, id sıralı; numpy default_rng(ornek_seed).choice, yerine koymasız)",
+  "ornek_ids_sha256": "e4b17e68715ce93dec55b6cc98e9997c72c4b6176f6f859351a14f6e837bdf07",
+  "ornek_ilk10": [
+   "00007.png",
+   "00014.png",
+   "00022.png",
+   "00041.png",
+   "00043.png",
+   "00045.png",
+   "00059.png",
+   "00075.png",
+   "00076.png",
+   "00081.png"
+  ],
+  "kesisim": {
+   "val_id": 0,
+   "val_ad": 0,
+   "test_id": 0,
+   "test_ad": 0
+  },
+  "imgsz": 640,
+  "tanim": "w = 2·σ(kapı logiti), letterbox dolgusu dışındaki hücrelerin ortalaması (H02 KapiOlcer ile aynı hücre tanımı). temiz: senaryo 'temiz'; kar[d]: d modalitesi bozulma.py ile TAMAMEN karartılınca w_d; kar_kalan: aynı karelerde öbür modalitenin w'si",
+  "katman": {
+   "21": {
+    "temiz": {
+     "rgb": 0.7919002348801185,
+     "ir": 0.8978044156882641
+    },
+    "kar": {
+     "rgb": 0.784048889746701,
+     "ir": 0.8471978278453907
+    },
+    "kar_kalan": {
+     "rgb": 1.0850782271277912,
+     "ir": 1.0626916376246511
+    },
+    "hucre_n": {
+     "temiz": 1415200,
+     "rgb_karartma": 1415200,
+     "ir_karartma": 1415200
+    }
+   },
+   "22": {
+    "temiz": {
+     "rgb": 0.72404825870558,
+     "ir": 0.9132112744657895
+    },
+    "kar": {
+     "rgb": 0.5451870586119513,
+     "ir": 0.3764760447661406
+    },
+    "kar_kalan": {
+     "rgb": 1.1384245033359246,
+     "ir": 1.1579469426213655
+    },
+    "hucre_n": {
+     "temiz": 353040,
+     "rgb_karartma": 353040,
+     "ir_karartma": 353040
+    }
+   },
+   "23": {
+    "temiz": {
+     "rgb": 0.6247525181378933,
+     "ir": 0.7929748956528017
+    },
+    "kar": {
+     "rgb": 0.40568201602759507,
+     "ir": 0.3566746082248572
+    },
+    "kar_kalan": {
+     "rgb": 1.0410382197004904,
+     "ir": 1.0154176180365253
+    },
+    "hucre_n": {
+     "temiz": 78508,
+     "rgb_karartma": 78508,
+     "ir_karartma": 78508
+    }
+   }
+  },
+  "cihaz": "NVIDIA GeForce GTX 1650",
+  "zaman": "2026-12-08T11:33:19",
+  "sure_sn": 59.2
+ },
+ "20261208-121144_yolov8_dual_kapi_s1": {
+  "agirlik": "runs\\20261208-121144_yolov8_dual_kapi_s1\\egitim\\weights\\best.pt",
+  "agirlik_sha256": "45e1ff0a31a501554ef3f35546b9a8b815b8a4561bb8bb6de177a24520e2153e",
+  "ek_modul": "varyantlar.h02_uzamsal_kapi.moduller",
+  "n": 300,
+  "ornek_seed": 0,
+  "ornek_kume": "data/m3fd/sahne/train (coco.json, id sıralı; numpy default_rng(ornek_seed).choice, yerine koymasız)",
+  "ornek_ids_sha256": "e4b17e68715ce93dec55b6cc98e9997c72c4b6176f6f859351a14f6e837bdf07",
+  "ornek_ilk10": [
+   "00007.png",
+   "00014.png",
+   "00022.png",
+   "00041.png",
+   "00043.png",
+   "00045.png",
+   "00059.png",
+   "00075.png",
+   "00076.png",
+   "00081.png"
+  ],
+  "kesisim": {
+   "val_id": 0,
+   "val_ad": 0,
+   "test_id": 0,
+   "test_ad": 0
+  },
+  "imgsz": 640,
+  "tanim": "w = 2·σ(kapı logiti), letterbox dolgusu dışındaki hücrelerin ortalaması (H02 KapiOlcer ile aynı hücre tanımı). temiz: senaryo 'temiz'; kar[d]: d modalitesi bozulma.py ile TAMAMEN karartılınca w_d; kar_kalan: aynı karelerde öbür modalitenin w'si",
+  "katman": {
+   "21": {
+    "temiz": {
+     "rgb": 0.7703314914563202,
+     "ir": 0.9261222151890524
+    },
+    "kar": {
+     "rgb": 0.6932955121805332,
+     "ir": 0.7960951078510877
+    },
+    "kar_kalan": {
+     "rgb": 1.1286130811347337,
+     "ir": 1.0632000252835287
+    },
+    "hucre_n": {
+     "temiz": 1415200,
+     "rgb_karartma": 1415200,
+     "ir_karartma": 1415200
+    }
+   },
+   "22": {
+    "temiz": {
+     "rgb": 0.7664051416372458,
+     "ir": 0.9519288775981918
+    },
+    "kar": {
+     "rgb": 0.5193044917048064,
+     "ir": 0.4521857156414254
+    },
+    "kar_kalan": {
+     "rgb": 1.223719376132463,
+     "ir": 1.1749344715746843
+    },
+    "hucre_n": {
+     "temiz": 353040,
+     "rgb_karartma": 353040,
+     "ir_karartma": 353040
+    }
+   },
+   "23": {
+    "temiz": {
+     "rgb": 0.6893282228670914,
+     "ir": 0.8177545683245582
+    },
+    "kar": {
+     "rgb": 0.42212412123734294,
+     "ir": 0.36206359287976625
+    },
+    "kar_kalan": {
+     "rgb": 1.0994978759100138,
+     "ir": 1.0761608781298064
+    },
+    "hucre_n": {
+     "temiz": 78508,
+     "rgb_karartma": 78508,
+     "ir_karartma": 78508
+    }
+   }
+  },
+  "cihaz": "NVIDIA GeForce GTX 1650",
+  "zaman": "2026-12-08T23:54:55",
+  "sure_sn": 37.8
+ },
+ "20261208-131106_yolov8_dual_kapi_s2": {
+  "agirlik": "runs\\20261208-131106_yolov8_dual_kapi_s2\\egitim\\weights\\best.pt",
+  "agirlik_sha256": "b230788eb5bd33a11741893e7553ba4904557b254647d2a2c567b67eb42a9c1c",
+  "ek_modul": "varyantlar.h02_uzamsal_kapi.moduller",
+  "n": 300,
+  "ornek_seed": 0,
+  "ornek_kume": "data/m3fd/sahne/train (coco.json, id sıralı; numpy default_rng(ornek_seed).choice, yerine koymasız)",
+  "ornek_ids_sha256": "e4b17e68715ce93dec55b6cc98e9997c72c4b6176f6f859351a14f6e837bdf07",
+  "ornek_ilk10": [
+   "00007.png",
+   "00014.png",
+   "00022.png",
+   "00041.png",
+   "00043.png",
+   "00045.png",
+   "00059.png",
+   "00075.png",
+   "00076.png",
+   "00081.png"
+  ],
+  "kesisim": {
+   "val_id": 0,
+   "val_ad": 0,
+   "test_id": 0,
+   "test_ad": 0
+  },
+  "imgsz": 640,
+  "tanim": "w = 2·σ(kapı logiti), letterbox dolgusu dışındaki hücrelerin ortalaması (H02 KapiOlcer ile aynı hücre tanımı). temiz: senaryo 'temiz'; kar[d]: d modalitesi bozulma.py ile TAMAMEN karartılınca w_d; kar_kalan: aynı karelerde öbür modalitenin w'si",
+  "katman": {
+   "21": {
+    "temiz": {
+     "rgb": 0.770025508140965,
+     "ir": 0.8758465436436215
+    },
+    "kar": {
+     "rgb": 0.7070632437732409,
+     "ir": 0.757276147440236
+    },
+    "kar_kalan": {
+     "rgb": 1.1106372546448824,
+     "ir": 1.0349837311463816
+    },
+    "hucre_n": {
+     "temiz": 1415200,
+     "rgb_karartma": 1415200,
+     "ir_karartma": 1415200
+    }
+   },
+   "22": {
+    "temiz": {
+     "rgb": 0.8317657436126218,
+     "ir": 0.9824580837641339
+    },
+    "kar": {
+     "rgb": 0.5968819034523686,
+     "ir": 0.3906903907227835
+    },
+    "kar_kalan": {
+     "rgb": 1.2781986979111344,
+     "ir": 1.1693925473308067
+    },
+    "hucre_n": {
+     "temiz": 353040,
+     "rgb_karartma": 353040,
+     "ir_karartma": 353040
+    }
+   },
+   "23": {
+    "temiz": {
+     "rgb": 0.6928989170171838,
+     "ir": 0.8105301287763742
+    },
+    "kar": {
+     "rgb": 0.4613840668055798,
+     "ir": 0.3301946059170771
+    },
+    "kar_kalan": {
+     "rgb": 1.0973412487542944,
+     "ir": 0.9968478390911396
+    },
+    "hucre_n": {
+     "temiz": 78508,
+     "rgb_karartma": 78508,
+     "ir_karartma": 78508
+    }
+   }
+  },
+  "cihaz": "NVIDIA GeForce GTX 1650",
+  "zaman": "2026-12-08T23:55:33",
+  "sure_sn": 31.8
+ }
+}

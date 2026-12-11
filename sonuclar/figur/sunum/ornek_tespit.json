@@ -1,0 +1,42 @@
+{
+ "kural": "Danışman sunumu için açıklayıcı tespit görseli (yalnız VAL kümesi; test kümesine dokunmaz).\n\nKural (betimleyici, ön-kayıtsız; sunumda \"açıklayıcı örnek\" diye etiketlenir):\n  aday = hero toplu kümesi (40 val kare). Her aday ve senaryo (rgb_karartma, ir_karartma) için taban dual ve H01 (s0)\n  koşturulur; GT eşleşmesi H11.eslesme_bayrak (IoU ≥ 0.5). Gösterilen kare = senaryo başına (H01 bulunan − dual bulunan)\n  en büyük olan; eşitlikte küçük kimlik. Toplu sayımlar da yazılır (tüm adaylar üzerinden), böylece örnek seçiminin\n  genel tabloyu temsil edip etmediği görülür.\nÇıktı: sonuclar/figur/sunum/ornek_<senaryo>.jpg + ornek_tespit.json\n",
+ "kume": "val",
+ "secim": {
+  "rgb_karartma": 597,
+  "ir_karartma": 573
+ },
+ "toplam": {
+  "rgb_karartma": {
+   "gt": 466,
+   "dual": 279,
+   "h01": 385
+  },
+  "ir_karartma": {
+   "gt": 466,
+   "dual": 15,
+   "h01": 220
+  }
+ },
+ "secilen_kare": {
+  "rgb_karartma": {
+   "dual": [
+    1,
+    10
+   ],
+   "h01": [
+    8,
+    10
+   ]
+  },
+  "ir_karartma": {
+   "dual": [
+    0,
+    15
+   ],
+   "h01": [
+    9,
+    15
+   ]
+  }
+ }
+}

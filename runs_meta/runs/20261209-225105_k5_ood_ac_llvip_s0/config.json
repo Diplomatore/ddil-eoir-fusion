@@ -1,0 +1,22 @@
+{
+  "run_id": "20261209-225105_k5_ood_ac_llvip_s0",
+  "varyant": "k5_ood_ac_llvip",
+  "seed": "0",
+  "etiket": "LLVIP test paketini sha256 doğrulayıp data/ood altına aç (CPU; görüntüye bakılmaz)",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k5-damsdet-v2",
+  "asama": 3,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/k5/ood_ac.py",
+    "--veri",
+    "llvip",
+    "--run-dir",
+    "<WS>\\runs\\20261209-225105_k5_ood_ac_llvip_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-09T22:51:05",
+  "makine": "LAPTOP-SKK5GIC3"
+}

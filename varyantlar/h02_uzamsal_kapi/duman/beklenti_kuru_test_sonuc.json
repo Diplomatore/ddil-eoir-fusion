@@ -1,0 +1,266 @@
+{
+ "beklenti": "kuyruk/k4-h02.beklenti.json",
+ "hepsi_dogru": true,
+ "senaryolar": [
+  {
+   "senaryo": "a1_duman_gecer",
+   "asama": 1,
+   "kontrol_rc": 0,
+   "ozel_rc": 3,
+   "beklenen": [
+    0,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "Colab dumanı yerel duman metrikleriyle",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a2_gecer",
+   "asama": 2,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "s0: DDIL +1.5, paket +2.0, temiz −0.3 → kapı GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a2_etkisiz_kol",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "plasebo: H02 s0 = H01 s0 (kapı devreye girmemiş) → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | aralik | yolov8_dual_kapi: ort 24.46 ∉ [24.957919, 32.457919] (ALT: H02.md s0 kapısı Δ_s0(DDIL) ≥ +0.5 → H01 s0 24.457919 + 0.5 (gerekçe kartta: tek-seed DDIL farkı σ ≈ 0.62; etki +2 ise geçme ≈ %99, etki yok",
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_kapi/s0 val_map50_paket_ort=22.3 ∉ [22.2969,100.0] |"
+   ]
+  },
+  {
+   "senaryo": "a2_ddil_esik_alti",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "eşik altı: Δ_s0(DDIL) +0.3 < +0.5 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | aralik | yolov8_dual_kapi: ort 24.76 ∉ [24.957919, 32.457919] (ALT: H02.md s0 kapısı Δ_s0(DDIL) ≥ +0.5 → H01 s0 24.457919 + 0.5 (gerekçe kartta: tek-seed DDIL farkı σ ≈ 0.62; etki +2 ise geçme ≈ %99, etki yok"
+   ]
+  },
+  {
+   "senaryo": "a2_paket_sifir",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "Δ_s0(paket) = 0 (> 0 değil) → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_kapi/s0 val_map50_paket_ort=22.3 ∉ [22.2969,100.0] |"
+   ]
+  },
+  {
+   "senaryo": "a2_temiz_koruma",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "temiz koruma: Δ_s0(temiz) −2.5 < −2.0 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_kapi/s0 val_map50=32.78 ∉ [33.284362,38.284362] |"
+   ]
+  },
+  {
+   "senaryo": "a2_tavan_ddil",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "tavan (c) s0-eşli: Δ_s0(DDIL) +8.5 > +8 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | aralik | yolov8_dual_kapi: ort 32.96 ∉ [24.957919, 32.457919] (ALT: H02.md s0 kapısı Δ_s0(DDIL) ≥ +0.5 → H01 s0 24.457919 + 0.5 (gerekçe kartta: tek-seed DDIL farkı σ ≈ 0.62; etki +2 ise geçme ≈ %99, etki yok"
+   ]
+  },
+  {
+   "senaryo": "a2_tavan_temiz",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "tavan (d) s0-eşli: Δ_s0(temiz) +3.2 > +3 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_kapi/s0 val_map50=38.48 ∉ [33.284362,38.284362] |"
+   ]
+  },
+  {
+   "senaryo": "a2_tavan_tutma",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "tavan (a): p50 tutma 0.96 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_kapi/s0 val_tutma__paket_kaybi_p50=0.96 ∉ [0.0,0.95] |"
+   ]
+  },
+  {
+   "senaryo": "a2_sure",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 0,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "epoch_sure_sn 47 > 1.5 × 30.74 → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_kapi/s0 epoch_sure_sn=47 ∉ [1,46.11] |"
+   ]
+  },
+  {
+   "senaryo": "a2_param_yanlis",
+   "asama": 2,
+   "kontrol_rc": 2,
+   "ozel_rc": 2,
+   "beklenen": [
+    2,
+    null
+   ],
+   "dogru": true,
+   "aciklama": "param = H01 (kapı takılmamış) → İHLAL",
+   "ihlal_satirlari": [
+    "| 🔴 İHLAL | ikincil_aralik | yolov8_dual_kapi/s0 param_sayisi=4.362e+06 ∉ [4491608,4491608] |",
+    "| İHLAL | metrik_aralik | yolov8_dual_kapi.param_sayisi=4.362e+06 (n=1) ∉ [4491608, 4491608] | H02.md 'Yan etkiler' (≈ 4.49 M); birim_test T2 |"
+   ]
+  },
+  {
+   "senaryo": "a3_gecer",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "3 seed DDIL +1.5 → aşama 3 ve özel kapı GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a3_s1_tipi_tek_seed_yuksek",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "s1 temiz Δ +3.85 (tek seed > 3) ama Δ̄ = +2.38 ≤ 3 → GEÇMELİ (tur-1 sahte İHLAL'i tekrarlanmamalı)",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a3_s1_tipi_ddil",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 0,
+   "beklenen": [
+    0,
+    0
+   ],
+   "dogru": true,
+   "aciklama": "s1 DDIL Δ +8.6 (tek seed > 8) ama Δ̄ = +7.7 ≤ 8 → GEÇMELİ",
+   "ihlal_satirlari": []
+  },
+  {
+   "senaryo": "a3_tavan_ddil_ort",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 2,
+   "beklenen": [
+    0,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "Δ̄(DDIL) +8.4 > 8 → özel kapı İHLAL",
+   "ihlal_satirlari": [
+    "| İHLAL | capraz_tavan | yolov8_dual_kapi.val_map50_ddil_ort=32.57 (n=3) − yolov8_dual_md.val_map50_ddil_ort=24.17 (n=3) = +8.40 > 8.0 → GÖRÜLMEMİŞ KADAR İYİ: bozulma uygulanmıyor/sızıntı/kol karışması soruşturması | H02"
+   ]
+  },
+  {
+   "senaryo": "a3_tavan_temiz_ort",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 2,
+   "beklenen": [
+    0,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "Δ̄(temiz) +3.3 > 3 → özel kapı İHLAL",
+   "ihlal_satirlari": [
+    "| İHLAL | capraz_tavan | yolov8_dual_kapi.val_map50=38.33 (n=3) − yolov8_dual_md.val_map50=35.03 (n=3) = +3.30 > 3.0 → GÖRÜLMEMİŞ KADAR İYİ: bozulma uygulanmıyor/sızıntı/kol karışması soruşturması | H02.md tavan (d): Δ t"
+   ]
+  },
+  {
+   "senaryo": "a3_tavan_karartma_ort",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 2,
+   "beklenen": [
+    0,
+    2
+   ],
+   "dogru": true,
+   "aciklama": "RGB karartma ort. 34.2 > IR-only 31.83 + 2 → özel kapı İHLAL",
+   "ihlal_satirlari": [
+    "| İHLAL | capraz_tavan | yolov8_dual_kapi.val_map50__rgb_karartma=34.20 (n=3) − yolov8_ir.val_map50=31.83 (n=3) = +2.37 > 2.0 → GÖRÜLMEMİŞ KADAR İYİ: bozulma uygulanmıyor/sızıntı/kol karışması soruşturması | H02.md tavan"
+   ]
+  },
+  {
+   "senaryo": "a3_sure_uyari",
+   "asama": 3,
+   "kontrol_rc": 0,
+   "ozel_rc": 1,
+   "beklenen": [
+    0,
+    1
+   ],
+   "dogru": true,
+   "aciklama": "gecikme 13.6 > hedef 13.1 (≤ 1.5× H01) → yalnız UYARI",
+   "ihlal_satirlari": []
+  }
+ ]
+}

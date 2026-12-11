@@ -1,0 +1,265 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-09 14:38; H15.md ve H14.md mtime'larından SONRA, k4-ek-son'un hiçbir koşumu yokken; h15_h05_s1/s2 ve h14a0_dual_noop koşumu yok). Kullanıcı onayı 2026-12-09: eğitimsiz iki val tamamlaması, YEREL kuyruk (GTX 1650 + CPU, 0 L4). (1) H15 kodek × H05 s1/s2: kartın 'İsteğe bağlı (betimleyici): H05 s0 (+ H05b s1/s2 gelirse)' satırı; k4-h15-v2'deki h15_h05 s0 satırıyla AYNI komut ve 7 senaryo; H05|H01 çifti h15_kodek.py ozet'te n = 1 → 3 (kart: isteğe bağlı, tanısal; etiket kuralı çift için yazılmadı → betimleyici). (2) Taban dual × T (paket_kaybi_p{30,50}_zaman) s0–s2: H14 aşama-0 hattı (h14_asama0.py degerlendir --model dual --kol noop; H13 makinesi, H01 T satırıyla aynı boru). tahlil-H14-a0.md §7: BETİMLEYİCİ, ÖN-KAYITSIZ, karar etiketi üretmez; R_T = Δ̄_T(H01|dual) / Δ̄_0 h14_gf_T.py 'dual_T_betimleyici'. REFERANS KURALI (tahlil-H11-d2 emsali, L4 ↔ GTX farkı): bütün D/Δ/R paydaları YEREL GTX 1650 koşumlarından — H05 için h11_h05_ref_s1/s2 (20261209-135003 / 135118), H01/dual için h11_*_ref d2-v2 ve h11_* d2-v3; L4 eğitim koşumlarının val metrikleri payda/ref olmaz (yalnız tavan (f)'nin 'temiz' değeri H15 betiğinin kendi tanımıyla ebeveyn metrics.json'dan, k4-h15-v2 ile aynı). Aşama kapıları yalnız mekanik/uygulama + kart tavanları; SONUCUN YÖNÜ DURDURMAZ (H15 kartı; H14 §7 betimleyici) → yon_vs / referanslı tavan kuralı yok, gerekçe: iki satır da ön-kayıtlı yön içermiyor.",
+ "kartlar": {
+  "hipotezler/H15.md": {
+   "mtime": "2026-12-09T09:51:16"
+  },
+  "hipotezler/H14.md": {
+   "mtime": "2026-12-09T09:32:06"
+  }
+ },
+ "metrik": "ek_son_ana",
+ "metrik_tanim": "varyantlar/k4_ek_son/kos.py ekler: h15_h05 satırlarında = h15_ana = paket_U = ort(kodek_p30_U, kodek_p50_U) mAP50; h14a0_dual_noop satırlarında = h14_ana = paket_T = ort(p30_T, p50_T) mAP50; aşama 1'de 1 = ön-kontrol geçti",
+ "yon": "max",
+ "agirlik_sha256": {
+  "h05_s1": "138f583eec4d112c97b83ed3307f518664b5e4768f87c279bf32e439c9099864",
+  "h05_s2": "02c1203a45a868f4384a2bce813e45232412cb0b242d0ed69eabcb6b51acc184",
+  "dual_s0": "c17dfb50f1248eec9e3902b9d53b20469ca3f06558968b7e90b5b29e9e40051c",
+  "dual_s1": "f63c9f4fcbfc6cd956de8800295b13a2846ce687260841e8685113a939d21efc",
+  "dual_s2": "9567117240c7f3ef1345413c7c47400b28275b04c8a2ea5702540e7652e5c5d8"
+ },
+ "agirlik_kaynak": "H05 s1/s2: k4-h05b (Colab L4) → Drive <DRIVE_KOK>\\DDIL-eoir-guvenilirlik-fuzyon\\runs → yerel kopya (agirliklar.json; Drive sha256 eşitliği aşama 1'de yeniden denetlenir)",
+ "cipalar": {
+  "sure": {
+   "h15_h05_s0_sure_sn": 341.5,
+   "h14a0_h01_noop_sure_sn_ort": 139.0,
+   "_not": "süre çıpası (damgalı .done); değer/yön çıpası DEĞİL"
+  },
+  "h15_h05_s0_betimleyici": {
+   "h15_C": 0.13291942438825544,
+   "h15_f_tutma_maks": 0.8562657826232151,
+   "_not": "s0 değerleri yalnız 'tavan bantları s0'da tuttu' bilgisi; kural değil"
+  }
+ },
+ "asama": {
+  "1": {
+   "aciklama": "ön-kontrol (CPU, model yok): ağırlık sha (yerel + Drive), modeller.py kimlikleri, yerel GTX ref'leri, kodek önbelleği, komşu sha, H01 T eşi — DURDURUR",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "varyantlar/k4_ek_son/on_kontrol.py (1 = bütün denetimler tuttu)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "ek_son_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "on_kontrol.py ihlal sayısı"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "ön-uçuş (GPU): h15_h05 s1 + h14a0_dual_noop s0 — mekanik + kart tavanları — DURDURUR",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "mAP50 tanımı (yüzde)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H15 tavan (b)/(c) değerlendirme anı eşlemesi (k4-h15-v2 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "gözlem kancası denetimi (H11 deseni)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_C",
+     "alt": -3.0,
+     "ust": 1.0,
+     "kaynak": "hipotezler/H15.md tavan (d): C(M) = temiz_kT − temiz ∉ [−3.0, +1.0] (tek seed'de de DUR → İNCELE; eşik aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_tutma_maks",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H15.md tavan (f): p50 tutması > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_temiz_fark_maks",
+     "alt": -100.0,
+     "ust": -1.0,
+     "kaynak": "hipotezler/H15.md tavan (f): kodek p50 > temiz(M) − 1.0"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_f_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_f_ihlal; H13 makinesi, k4-h14-a0 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_esleme_ihlal; H13 makinesi, k4-h14-a0 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_tp_tutarsiz; H13 makinesi, k4-h14-a0 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_c_oran_fark_maks",
+     "alt": 0.0,
+     "ust": 0.001,
+     "kaynak": "H13 tavan (c) eşiği (k4-h14-a0 aşama 2/3 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50_zaman",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H14.md tavan (d): herhangi bir dolguda tutma > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_temiz_fark__paket_kaybi_p50_zaman",
+     "alt": -100.0,
+     "ust": -1.0,
+     "kaynak": "hipotezler/H14.md tavan (d): p50_f(M) > temiz(M) − 1.0"
+    },
+    {
+     "tur": "sure_orani",
+     "referans": "h14a0_dual_noop",
+     "en_cok": 4.5,
+     "kaynak": "damgalı süreler: h15_h05_s0 341.5 s / h14a0_h01_noop ort ≈ 139 s → ≈ 2.5×; > 4.5× = takılma/CPU'ya düşme şüphesi"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "tam (son aşama; kurallar bilgi amaçlı): h15_h05 s2 + h14a0_dual_noop s1/s2",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "mAP50 tanımı (yüzde)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H15 tavan (b)/(c) değerlendirme anı eşlemesi (k4-h15-v2 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "gözlem kancası denetimi (H11 deseni)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_C",
+     "alt": -3.0,
+     "ust": 1.0,
+     "kaynak": "hipotezler/H15.md tavan (d): C(M) = temiz_kT − temiz ∉ [−3.0, +1.0] (tek seed'de de DUR → İNCELE; eşik aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_tutma_maks",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H15.md tavan (f): p50 tutması > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_temiz_fark_maks",
+     "alt": -100.0,
+     "ust": -1.0,
+     "kaynak": "hipotezler/H15.md tavan (f): kodek p50 > temiz(M) − 1.0"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_f_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_f_ihlal; H13 makinesi, k4-h14-a0 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_esleme_ihlal; H13 makinesi, k4-h14-a0 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "uygulama denetimi (h13_tp_tutarsiz; H13 makinesi, k4-h14-a0 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_c_oran_fark_maks",
+     "alt": 0.0,
+     "ust": 0.001,
+     "kaynak": "H13 tavan (c) eşiği (k4-h14-a0 aşama 2/3 ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50_zaman",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H14.md tavan (d): herhangi bir dolguda tutma > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_temiz_fark__paket_kaybi_p50_zaman",
+     "alt": -100.0,
+     "ust": -1.0,
+     "kaynak": "hipotezler/H14.md tavan (d): p50_f(M) > temiz(M) − 1.0"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    }
+   ]
+  }
+ },
+ "ozel_kurallar": "Kuyruk sonrası (CPU, şef/tahlilci): `h15_kodek.py ozet` (H05|H01 çifti n = 3; kart: isteğe bağlı tanısal, etiket kuralı birincil çift için) ve `h14_gf_T.py` (dual × T hücresi + dual_T_betimleyici: Δ_T seed-eşli, R_T, R_G, R_S; tavan_bilgi R_T > 1.3 ya da Δ̄_T > Δ̄_0 + 2.0 → eşleme hatası şüphesi, İNCELE). Okuma kuru testi: varyantlar/k4_ek_son/ozet_kuru_test.py.",
+ "_degisiklik_gunlugu": []
+}

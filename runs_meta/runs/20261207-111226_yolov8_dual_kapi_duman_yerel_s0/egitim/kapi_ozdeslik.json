@@ -1,0 +1,47 @@
+{
+ "katmanlar": [
+  {
+   "i": 21,
+   "f": [
+    6,
+    16
+   ],
+   "c_mod": 64,
+   "ek_param": 18482
+  },
+  {
+   "i": 22,
+   "f": [
+    8,
+    18
+   ],
+   "c_mod": 128,
+   "ek_param": 36914
+  },
+  {
+   "i": 23,
+   "f": [
+    10,
+    20
+   ],
+   "c_mod": 256,
+   "ek_param": 73778
+  }
+ ],
+ "param_once": 4369890,
+ "gizli": 16,
+ "sinif": "varyantlar.h02_uzamsal_kapi.moduller.UzamsalKapiConcat",
+ "param_sonra": 4499064,
+ "ek_param": 129174,
+ "ozdeslik": {
+  "eval": {
+   "bit_esit": true,
+   "maks_mutlak_fark": 0.0
+  },
+  "train": {
+   "bit_esit": true,
+   "maks_mutlak_fark": 0.0
+  },
+  "gecti": true
+ }
+}

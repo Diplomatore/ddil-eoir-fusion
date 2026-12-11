@@ -1,0 +1,86 @@
+{
+ "T1_oztest": {
+  "gecti": true,
+  "ayrinti": [
+   "ÖZ-TEST GEÇTİ (bozulma-v1 (2026-11-23); 9 senaryo)",
+   "ÖZ-TEST GEÇTİ (bozulma-ek-dolgu-v1 (2026-12-08); 4 ek senaryo: deterministiklik, eşleme, dolgu)"
+  ],
+  "sure_sn": 7.6
+ },
+ "T2_esleme_yakalar": {
+  "gecti": true,
+  "ayrinti": {
+   "dogru_surumde_ihlal_yok": true,
+   "yakalandi_gri127": true,
+   "yakalandi_satir_alttan": true,
+   "yakalandi_serit_atla": true,
+   "yakalandi_disari_tasma": true,
+   "yakalandi_ters_modalite": true
+  },
+  "sure_sn": 2.8
+ },
+ "T3_bayt_yakalar": {
+  "gecti": true,
+  "ayrinti": {
+   "bozuk_sifir_dolgu_1_rc": 3,
+   "bozuk_surum_rc": 3,
+   "bozuk_param_rc": 3,
+   "gercek_rc": 0
+  },
+  "sure_sn": 40.8
+ },
+ "T4_degerlendirici_geriye_uyum": {
+  "gecti": true,
+  "ayrinti": {
+   "rc": [
+    0,
+    0
+   ],
+   "eval_ozet_ayni": true,
+   "eval_ozet_anahtar_ayni": true,
+   "preds_dosya_sayisi": [
+    9,
+    9
+   ],
+   "preds_icerik_ayni": true,
+   "tespit_var": true,
+   "bayraksiz_ek_alan_yok": true,
+   "ek_bayrak_senaryolar": [
+    "paket_kaybi_p30",
+    "paket_kaybi_p50",
+    "paket_kaybi_p30_gri",
+    "paket_kaybi_p50_gri",
+    "paket_kaybi_p30_satir",
+    "paket_kaybi_p50_satir"
+   ],
+   "ek_bayrak_surum": "bozulma-ek-dolgu-v1 (2026-12-08)",
+   "ek_kosuda_sifir_preds_ayni": true,
+   "gri_preds_sifirdan_farkli": true,
+   "ek_ad_senaryolar_icinde_rc": 0,
+   "bilinmeyen_ek_ad_reddedildi": true,
+   "eski_surum_ek_adi_reddeder": true
+  },
+  "sure_sn": 41.1
+ },
+ "T5_yardimcilar": {
+  "gecti": true,
+  "ayrinti": {
+   "kayip_uyum": "1800/1800",
+   "eslesme_esit": "500/500"
+  },
+  "sure_sn": 0.9
+ },
+ "T6_model_kaydi": {
+  "gecti": true,
+  "ayrinti": {
+   "eksik": [],
+   "sha_fark": [],
+   "model": 23
+  },
+  "sure_sn": 0.4
+ },
+ "gecti": true,
+ "sure_sn": 93.7,
+ "bozulma_sha256": "c60f6c749895764cd2c394e4746c53f9684070ee58f0d6b65224f92226ddf55f",
+ "rakip_degerlendir_sha256": "86242af4f27bf04e267f2ff0b94796bb254b63a5c400c45b6ca2a3376fac9047"
+}

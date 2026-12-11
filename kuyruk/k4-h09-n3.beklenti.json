@@ -1,0 +1,342 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-tahlilci, 2026-12-08; hipotezler/H09.md ve H09b.md 'Karar kuralı' n = 3 dalı için; kuyruk k4-h09-n3'ün hiçbir koşumu yokken, KOŞUM BAŞLATILMADI — başlatma şefin). YEREL kuyruk (GTX 1650, 0 L4). Kapsam: H09 (C0–C4 + H01 ref) ve H09b (C0, noop, C5, C6, H01-K0) koşullarının H02 s1/s2 (k4-h02b, Colab) ve H01 s1/s2 (k4-h01) best.pt'leriyle tekrarı; s0 koşumları (k4-h09, k4-h09b) aynen kullanılır, yeniden koşulmaz. Komutlar k4-h09.jsonl / k4-h09b.jsonl satırlarıyla aynı (yalnız ağırlık, seed, referans metrics yolu değişir). Ağırlıklar: H02 s1/s2 best.pt Drive'dan (<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/<id>/egitim/weights/best.pt) runs/<id>/egitim/weights/ altına kopyalandı, sha256 Drive = yerel: s1 45e1ff0a31a5…, s2 b230788eb5bd…; H01 s1/s2 best.pt yerelde (d41e636a…, 031e5ab7…). Ağırlığın Colab koşumuyla aynı olduğunun kanıtı aşama 2'deki C0 ↔ Colab metrics.json farkıdır (tavan (a)). AŞAMALAR: 1 = w̄ (h09_wbar s1, s2; ÖNCE) + kanca birim testleri (h09_birim, h09b_birim; s1, s2) = H09/H09b geçerlilik kapısı (1) ve H09 tavan (d) (w̄ örneğinde val/test kesişimi 0). 2 = kontroller: h09_kapi_C0 ve h09_h01_ref (↔ Colab metrics.json ≤ 0.05, H09 tavan (a)); h09b_C0 ve h09b_h01_noop (↔ Colab ≤ 0.05 burada; H09b tavan (a)/(b)'nin ≤ 0.01'lik aynı-cihaz denetimi h09_kapi_C0 / h09_h01_ref ile `h09b_ayristirma.py ozet` içinde yapılır — aynı kuyruğun aynı aşamasında koştukları için koşum kimlikleri önceden bilinemez). İHLAL → kuyruk DURUR (kart: DUR, İNCELE). 3 = C1, C2, C3, C4, C5, C6, H01-K0 (son aşama; kurallar bilgi amaçlı). Sonucun YÖNÜ hiçbir aşamada durdurmaz (iki kart). KAPI METRİĞİ = param_sayisi: bu kuyrukta w̄, birim ve değerlendirme koşumlarının hepsinde bulunan TEK ortak alan (koşum türleri farklı metrik yazıyor; k4-h09 'val_map50__paket_kaybi_p50', k4-h09b 'h09b_ana'). Yalnız 'metrics.json yazıldı' mekanik kanıtı içindir, değeri kural değildir; bu yüzden 'aralik', 'kollar_farkli', 'farkli_seedler_farkli' KULLANILMAZ (param_sayisi H02 kollarında özdeş → sahte plasebo İHLAL'i üretirdi). Bütün içerik kuralları koşum başına 'ikincil_aralik' (alan olmayan koşum atlanır). Plasebo yakalayıcıları: C3/C4/K0 değişen hücre oranı (maske ağırlıktan bağımsız: bozulma.py RNG + görüntü kimliği → s0 değerleriyle aynı olmalı), C5/C6 sabitlenen modalitede değişen oran ≥ 0.5; C1/C2 için p50'nin C0 ile bit-aynı olmaması özet adımında (tahlilci) denetlenir. ÖZET: `h09_kapi_mudahale.py ozet --seedler 0,1,2` → sonuclar/analiz/h09_kapi_mudahale.json (s0 sonucu dosyada n = 1 olarak duruyor; n = 3 çıktısı önce ayrı adla yazılmalı: --cikti sonuclar/analiz/h09_kapi_mudahale_n3.json) ve `h09b_ayristirma.py ozet --seedler 0,1,2 --cikti sonuclar/analiz/h09b_ayristirma_n3.json`. Etiketler kartların n = 3 kurallarıyla (3/3 koşulları dahil) betikle verilir; eşikler değişmez.",
+ "metrik": "param_sayisi",
+ "yon": "max",
+ "ebeveyn_degerleri": {
+  "kaynak": "Colab metrics.json: H02 runs/20261208-121144_yolov8_dual_kapi_s1, runs/20261208-131106_yolov8_dual_kapi_s2 (k4-h02b); H01 runs/20261207-054530_yolov8_dual_md_s1, runs/20261207-064208_yolov8_dual_md_s2 (k4-h01). s0 değerleri k4-h09.beklenti.json / k4-h09b.beklenti.json'da.",
+  "H02_s1": {
+   "val_map50": 36.877825518193305,
+   "val_map50__paket_kaybi_p30": 23.833447772657205,
+   "val_map50__paket_kaybi_p50": 20.856686106168425,
+   "val_map50__ir_karartma": 25.852934808988525,
+   "val_map50__rgb_karartma": 31.86278199682612,
+   "val_kapi_orani_p3__paket_kaybi_p50": 0.9499223298852874
+  },
+  "H02_s2": {
+   "val_map50": 34.890428558567706,
+   "val_map50__paket_kaybi_p30": 22.874690051374973,
+   "val_map50__paket_kaybi_p50": 20.612763169144365,
+   "val_map50__ir_karartma": 21.97534655083857,
+   "val_map50__rgb_karartma": 28.952653924211365,
+   "val_kapi_orani_p3__paket_kaybi_p50": 0.8782305506453372
+  },
+  "H01_s1": {
+   "val_map50": 36.270862504683336,
+   "val_map50__paket_kaybi_p30": 21.825827291259113,
+   "val_map50__paket_kaybi_p50": 19.95371604508735,
+   "val_map50__ir_karartma": 22.067399576104865
+  },
+  "H01_s2": {
+   "val_map50": 33.548746893178574,
+   "val_map50__paket_kaybi_p30": 23.0179976447801,
+   "val_map50__paket_kaybi_p50": 20.35431123342717,
+   "val_map50__ir_karartma": 22.57319097339155
+  }
+ },
+ "on_not_tahlilci": {
+  "_not": "KURAL DEĞİL; koşumdan ÖNCE kayda geçen okuma uyarıları (sonuç görülmeden; yalnız Colab metrics.json'dan). Etiketleri değiştirmez.",
+  "R_p50_paydasi": "H09 R_p50 = mean(p50 C1 − C0) / mean(p50 H01 − C0). Colab değerleriyle payda s0 +4.81, s1 −0.90, s2 −0.26 → 3-seed paydası ≈ +1.22 (s0'ın ≈ 1/4'ü). s1/s2'de H02 p50 H01'in ÜSTÜNDE: kartın 'paketin ters gitmesi' önermesi bu seed'lerde yok. R_p50 n = 3'te küçük paydaya bölündüğü için kararsız; tahlilde pay ve payda ayrı raporlanır. 3-seed paydası ≤ 0 çıkarsa R_p50 tanımsız sayılır (betik yine de hesaplar; tahlilci not düşer).",
+  "H09_onerme": "H02 n = 3 (tahlil-H02b): Δ̄ p50 (H02 − H01) = −1.21 (seed −4.80 / +0.90 / +0.26, p 0.57). H09'un açıklamaya çalıştığı 'paket −4.8' s0'a özgü; n = 3 etiketleri bu bağlamla okunur.",
+  "beklenti_bantlari": "Kartların 'Beklenen sonuç' bantları s0 için yazıldı; s1/s2 için ayrı bant yok. n = 3 etiketleri bantlara değil 'Karar kuralı' eşiklerine göre verilir."
+ },
+ "asama": {
+  "1": {
+   "aciklama": "w̄ (s1, s2) + kanca birim testleri (H09, H09b; s1, s2). H09 geçerlilik kapısı (1), H09b geçerlilik kapısı (1), H09 tavan (d).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 6
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "wbar_kesisim_toplam",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H09.md tavan (d): w̄ örneğinde val/test kimliği yok (s0: 0)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_wbar_n",
+     "alt": 300,
+     "ust": 300,
+     "kaynak": "H09.md 'Değişen tek şey' C1: 300 eğitim görüntüsü"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "birim_gecti",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "H09.md / H09b.md geçerlilik kapısı (1)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "c0_bit_esit",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "H09.md geçerlilik kapısı (1): C0 kancası kancasızla bit-eşit"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "c2_tam_bir",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "H09.md geçerlilik kapısı (1): C2'de w tam 1.0"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "c5c6_sabitlenmeyen_c0_bit_esit",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "H09b.md geçerlilik kapısı (1)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "c5c6_sapma_maks",
+     "alt": 0.0,
+     "ust": 1e-06,
+     "kaynak": "H09b.md tavan (e) eşiği (birim testinde)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "noop_bit_esit",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "H09b.md geçerlilik kapısı (1): H01 noop kancasızla bit-eşit"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h01_kanal_h02_ile_ayni",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "H09b.md geçerlilik kapısı (1): kanal sayıları katman başına aynı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "kanca_katman_sayisi",
+     "alt": 3,
+     "ust": 3,
+     "kaynak": "kanca katman 21/22/23"
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "Kontroller: h09_kapi_C0, h09_h01_ref (↔ Colab ≤ 0.05; H09 tavan (a)); h09b_C0, h09b_h01_noop (↔ Colab ≤ 0.05; aynı-cihaz ≤ 0.01 denetimi özet adımında). Not: h09_kanca_katman_sayisi aşama 2'de kural DEĞİL (h09_h01_ref kancasız → alan 0, s0 runs/20261208-133011 ile aynı); C0'ın 3 olduğu tahlilde denetlenir, aşama 3'te C1–C4 için kural.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 8
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_colab_fark__val_map50",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "H09.md tavan (a): temiz farkı ≤ 0.05 (C0 ve H01 ref)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_colab_fark__val_map50__paket_kaybi_p50",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "H09.md tavan (a): p50 farkı ≤ 0.05"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_colab_fark__val_map50__paket_kaybi_p30",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "H09.md tavan (a) toleransı, p30 (s0: +0.0013)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_colab_fark__val_map50__ir_karartma",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "H09.md tavan (a) toleransı, IR karartma (s0: +0.0062)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_colab_fark__val_map50__rgb_karartma",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "H09.md tavan (a) toleransı, RGB karartma (s0: +0.0059)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_ref_fark__val_map50__rgb_karartma",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "H09b C0 ↔ Colab (H09 tavan (a) toleransı; H09b'nin ≤ 0.01'i özet adımında)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_ref_fark__val_map50__ir_karartma",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "aynı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_ref_fark__val_map50__paket_kaybi_p30",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "H09b noop ↔ Colab H01 (aynı tolerans)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_ref_fark__val_map50__paket_kaybi_p50",
+     "alt": -0.05,
+     "ust": 0.05,
+     "kaynak": "H09b C0 / noop ↔ Colab (aynı tolerans)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_degisen_hucre_toplam",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H09b.md: H01-noop maske boş"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_kanca_katman_sayisi",
+     "alt": 3,
+     "ust": 3,
+     "kaynak": "kanca katman 21/22/23"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_kapi_orani_k21__paket_kaybi_p50",
+     "alt": 0.8682305506453372,
+     "ust": 0.9599223298852874,
+     "kaynak": "H09.md 'Yan etkiler': C0 kapı haritası Colab'ı tekrarlamalı. s1 0.9499 / s2 0.8782 (k4-h02b) zarfı ± 0.01 (ikincil_aralik seed'e özel aralık desteklemiyor; seed başına ± 0.01 denetimi tahlilde)"
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "C1, C2, C3, C4 (H02 s1/s2), C5, C6 (H02 s1/s2), H01-K0 (H01 s1/s2). Son aşama: kurallar bilgi amaçlı; etiketler `ozet --seedler 0,1,2` ile, karar deney-tahlilci'de.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 14
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 31.0,
+     "kaynak": "H09.md tavan (b) (C3) ve H09b.md tavan (c) (H01-K0): p50 > 31.0 (ayakta kalanın tek modeli aynı karelerde 29–30; hata-analizi §4). C1/C2/C4 için de üst sınır olarak geçerli"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_tutma_p50_ref_temiz",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "H09b.md tavan (c): p50 tutma > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_ref_fark__val_map50__rgb_karartma",
+     "alt": -100.0,
+     "ust": 3.0,
+     "kaynak": "H09b.md tavan (d): C5/C6 karartma C0'dan > +3.0 iyi (ref Colab; C0 ↔ Colab ≤ 0.05)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_ref_fark__val_map50__ir_karartma",
+     "alt": -100.0,
+     "ust": 3.0,
+     "kaynak": "H09b.md tavan (d)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_sabit_sapma_maks",
+     "alt": 0.0,
+     "ust": 1e-06,
+     "kaynak": "H09b.md tavan (e)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_sabitlenmeyen_bit_esit",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "H09b.md tavan (e)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_sabitlenen_degisen_orani_min",
+     "alt": 0.5,
+     "ust": 1.0,
+     "kaynak": "plasebo yakalayıcı (k4-h09b ile aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_degisen_hucre_orani__paket_kaybi_p50__k21",
+     "alt": 0.4453263579285679,
+     "ust": 0.4473263579285679,
+     "kaynak": "H09b.md tavan (f): H09 C4 p50 P3 0.446326 ± 0.001; maske ağırlıktan bağımsız (bozulma.py RNG + görüntü kimliği) → s1/s2'de de aynı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_degisen_hucre_orani__paket_kaybi_p50__k22",
+     "alt": 0.4453263579285679,
+     "ust": 0.4473263579285679,
+     "kaynak": "H09b.md tavan (f), P4"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_degisen_hucre_orani__paket_kaybi_p50__k23",
+     "alt": 0.6779109551540491,
+     "ust": 0.6799109551540491,
+     "kaynak": "H09b.md tavan (f), P5"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_degisen_hucre_orani__paket_kaybi_p50__k21",
+     "alt": 0.4453263579285679,
+     "ust": 0.4473263579285679,
+     "kaynak": "C3/C4 maske hizası ve plasebo yakalayıcı: s0 C3/C4 değeri 0.446326 (maske ağırlıktan bağımsız)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_degisen_hucre_orani__paket_kaybi_p50__k22",
+     "alt": 0.4453263579285679,
+     "ust": 0.4473263579285679,
+     "kaynak": "aynı, P4"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_degisen_hucre_orani__paket_kaybi_p50__k23",
+     "alt": 0.6779109551540491,
+     "ust": 0.6799109551540491,
+     "kaynak": "aynı, P5 (s0 0.678911)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09_kanca_katman_sayisi",
+     "alt": 3,
+     "ust": 3,
+     "kaynak": "kanca katman 21/22/23"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h09b_kanca_katman_sayisi",
+     "alt": 3,
+     "ust": 3,
+     "kaynak": "kanca katman 21/22/23"
+    }
+   ]
+  }
+ },
+ "_degisiklik_gunlugu": [
+  "2026-12-08 (deney-tahlilci): ilk ön-kayıt; kuyruk k4-h09-n3 (28 satır: a1 6 [w̄ ×2, birim ×4], a2 8 [h09 C0, H01 ref, h09b C0, noop × s1/s2], a3 14 [C1–C4, C5, C6, K0 × s1/s2]) ile birlikte, hiçbir k4-h09-n3 koşumu yokken. Koşum başlatılmadı (yerel GPU k4-h11-d2-v2/d4 ile meşgul; başlatma şefin)."
+ ]
+}

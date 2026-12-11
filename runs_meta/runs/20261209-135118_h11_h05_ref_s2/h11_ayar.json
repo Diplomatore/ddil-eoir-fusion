@@ -1,0 +1,79 @@
+{
+ "kart": "hipotezler/H11.md",
+ "model": "h05_s2",
+ "ebeveyn_run": "20261209-081111_yolov8_dual_md_dilim_s2",
+ "rakip": "yolov8_dual",
+ "ek_modul": null,
+ "kume": "sifir",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50"
+ ],
+ "agirlik": "runs/20261209-081111_yolov8_dual_md_dilim_s2/egitim/weights/best.pt",
+ "agirlik_sha256": "02c1203a45a868f4384a2bce813e45232412cb0b242d0ed69eabcb6b51acc184",
+ "referans_metrics": "<WS>\\runs\\20261209-081111_yolov8_dual_md_dilim_s2\\metrics.json",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": null,
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "mekanizma_tanim": "GT kutu merkezi (model girdi ölçeğinde y) düşen modalitenin kayıp 16-satır şeridinde mi; eşleme rakip_degerlendir.fp_say ile aynı (güven ≥ 0.25, IoU ≥ 0.5, sınıf-duyarlı açgözlü)",
+ "mekanizma_ham": {
+  "paket_kaybi_p30|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 374,
+   "gt_saglam": 1538,
+   "tp_saglam": 876,
+   "fp_kayip": 197,
+   "fp_saglam": 372,
+   "kare": 201
+  },
+  "paket_kaybi_p30|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 355,
+   "gt_saglam": 1625,
+   "tp_saglam": 945,
+   "fp_kayip": 139,
+   "fp_saglam": 379,
+   "kare": 219
+  },
+  "paket_kaybi_p50|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 448,
+   "gt_saglam": 877,
+   "tp_saglam": 532,
+   "fp_kayip": 210,
+   "fp_saglam": 240,
+   "kare": 199
+  },
+  "paket_kaybi_p50|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 697,
+   "gt_saglam": 1269,
+   "tp_saglam": 754,
+   "fp_kayip": 320,
+   "fp_saglam": 317,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 33.74853253746621,
+   "ir_dustu": 33.116978666839685,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 29.318966745315077,
+   "ir_dustu": 33.49483892426066,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 0,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T13:52:31",
+ "sure_sn": 69.6
+}

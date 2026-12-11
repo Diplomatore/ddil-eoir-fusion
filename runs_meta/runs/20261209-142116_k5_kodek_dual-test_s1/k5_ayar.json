@@ -1,0 +1,22 @@
+{
+ "alt": "kodek",
+ "model": "dual_s1",
+ "boru": "yolo",
+ "veri": "m3fd_test",
+ "kilit_belirteci": {
+  "acan": "sef",
+  "zaman": "2026-12-09T14:21:11",
+  "finalist_sha256": {
+   "k5-finalistler.md": "c0415fcd0ce5ffd5c15a5a4fa1d84388dd8175682adc4d27b9951240e41d1c61",
+   "k5-finalistler.json": "1a72aa13c74048b2a637191e16b91d44047753aaad7f1918a8c9545099e1b247",
+   "k5_modeller.py": "f7f9774b0e75622054ae53c84a3f31ba6fe0df31e1f1f4beba0607751bb165bd"
+  },
+  "not": "K5 test kilidi açıldı; finalist listesi bu sha ile donduruldu (deney-sozlesmesi D1)"
+ },
+ "finalist_sha256": {
+  "k5-finalistler.md": "c0415fcd0ce5ffd5c15a5a4fa1d84388dd8175682adc4d27b9951240e41d1c61",
+  "k5-finalistler.json": "1a72aa13c74048b2a637191e16b91d44047753aaad7f1918a8c9545099e1b247",
+  "k5_modeller.py": "f7f9774b0e75622054ae53c84a3f31ba6fe0df31e1f1f4beba0607751bb165bd"
+ },
+ "zaman": "2026-12-09T14:43:36"
+}

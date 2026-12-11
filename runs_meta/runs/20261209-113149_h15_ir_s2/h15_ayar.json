@@ -1,0 +1,188 @@
+{
+ "kart": "hipotezler/H15.md",
+ "model": "ir_s2",
+ "ebeveyn_run": "20261206-184217_yolov8_ir_s2",
+ "rakip": "yolov8_ir",
+ "boru": "yolo",
+ "agirlik": "<WS>\\runs\\20261206-184217_yolov8_ir_s2\\egitim\\weights\\best.pt",
+ "agirlik_sha256": "6e7162898eabcf3fcb942a1fb3b4cbde084cb1e72a479ad4595b889bce548e72",
+ "senaryolar": [
+  "kodek_temiz",
+  "kodek_p30_U",
+  "kodek_p50_U",
+  "kodek_p30_Z",
+  "kodek_p50_Z",
+  "kodek_p30_sifir",
+  "kodek_p50_sifir"
+ ],
+ "bolum_dir": "<WS>\\data\\m3fd\\sahne\\val",
+ "onbellek": "<WS>\\data\\kodek_onbellek\\yolo",
+ "onbellek_manifest_sha256": "65798a9398cae6fcadf348807bb0976fa8af12e5718e24af2f5e6e06f345c502",
+ "kodek_kayit_sha256": "d10dce6431d15038044e9c9335bcff056f54102ee725724992f28db8048fb824",
+ "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+ "kol_z": "Z-a",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "rakip_degerlendir_sha256": "43ef215332420df2f7005dc76e135f4baeae77da7014238aa6ade74d29e7ca74",
+ "mekanizma_ham": {
+  "kodek_p30_U|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 409,
+   "gt_saglam": 1538,
+   "tp_saglam": 896,
+   "fp_kayip": 209,
+   "fp_saglam": 545,
+   "kare": 201
+  },
+  "kodek_p30_U|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 204,
+   "gt_saglam": 1625,
+   "tp_saglam": 807,
+   "fp_kayip": 96,
+   "fp_saglam": 547,
+   "kare": 219
+  },
+  "kodek_p50_U|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 148,
+   "gt_saglam": 877,
+   "tp_saglam": 331,
+   "fp_kayip": 98,
+   "fp_saglam": 297,
+   "kare": 199
+  },
+  "kodek_p50_U|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 755,
+   "gt_saglam": 1269,
+   "tp_saglam": 771,
+   "fp_kayip": 471,
+   "fp_saglam": 382,
+   "kare": 221
+  },
+  "kodek_p30_Z|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 409,
+   "gt_saglam": 1538,
+   "tp_saglam": 896,
+   "fp_kayip": 209,
+   "fp_saglam": 545,
+   "kare": 201
+  },
+  "kodek_p30_Z|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 300,
+   "gt_saglam": 1625,
+   "tp_saglam": 946,
+   "fp_kayip": 221,
+   "fp_saglam": 591,
+   "kare": 219
+  },
+  "kodek_p50_Z|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 377,
+   "gt_saglam": 877,
+   "tp_saglam": 457,
+   "fp_kayip": 359,
+   "fp_saglam": 355,
+   "kare": 199
+  },
+  "kodek_p50_Z|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 755,
+   "gt_saglam": 1269,
+   "tp_saglam": 771,
+   "fp_kayip": 471,
+   "fp_saglam": 382,
+   "kare": 221
+  },
+  "kodek_p30_sifir|rgb": {
+   "gt_kayip": 630,
+   "tp_kayip": 409,
+   "gt_saglam": 1538,
+   "tp_saglam": 896,
+   "fp_kayip": 209,
+   "fp_saglam": 545,
+   "kare": 201
+  },
+  "kodek_p30_sifir|ir": {
+   "gt_kayip": 659,
+   "tp_kayip": 2,
+   "gt_saglam": 1625,
+   "tp_saglam": 366,
+   "fp_kayip": 0,
+   "fp_saglam": 211,
+   "kare": 219
+  },
+  "kodek_p50_sifir|ir": {
+   "gt_kayip": 1021,
+   "tp_kayip": 1,
+   "gt_saglam": 877,
+   "tp_saglam": 67,
+   "fp_kayip": 0,
+   "fp_saglam": 40,
+   "kare": 199
+  },
+  "kodek_p50_sifir|rgb": {
+   "gt_kayip": 1285,
+   "tp_kayip": 755,
+   "gt_saglam": 1269,
+   "tp_saglam": 771,
+   "fp_kayip": 471,
+   "fp_saglam": 382,
+   "kare": 221
+  }
+ },
+ "dusen_alt": {
+  "kodek_p30_U": {
+   "rgb_dustu": 33.30409777262776,
+   "ir_dustu": 20.70919217809442,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "kodek_p50_U": {
+   "rgb_dustu": 29.12777365918961,
+   "ir_dustu": 15.494500479452,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  },
+  "kodek_p30_Z": {
+   "rgb_dustu": 33.30409777262776,
+   "ir_dustu": 23.933439822446633,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "kodek_p50_Z": {
+   "rgb_dustu": 29.12777365918961,
+   "ir_dustu": 22.197413657427127,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  },
+  "kodek_p30_sifir": {
+   "rgb_dustu": 33.30409777262776,
+   "ir_dustu": 8.556489401531785,
+   "n_rgb_dustu": 201,
+   "n_ir_dustu": 219
+  },
+  "kodek_p50_sifir": {
+   "rgb_dustu": 29.12777365918961,
+   "ir_dustu": 3.9073538889708144,
+   "n_rgb_dustu": 221,
+   "n_ir_dustu": 199
+  }
+ },
+ "esleme": {
+  "denetlenen": 2940,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "kodek_sayac": {
+  "sha_denetlenen": 5880,
+  "esleme_ihlal": 0,
+  "esleme_denetlenen": 5040,
+  "ornek": [],
+  "dis4_bilgi": 684
+ },
+ "zaman": "2026-12-09T11:38:02",
+ "sure_sn": 370.2
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261208-113329_h09_birim_s0",
+  "varyant": "h09_birim",
+  "seed": "0",
+  "etiket": "H09 kanca birim testi: C0 bit-eşit (GPU+CPU), C2 tam 1.0, C1 sabit, C3/C4 maske hizası",
+  "ebeveyn": "20261208-051836_yolov8_dual_kapi_s0",
+  "hipotez": "H09",
+  "kuyruk": null,
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h09_kapi_mudahale.py",
+    "birim",
+    "--agirlik",
+    "runs/20261208-051836_yolov8_dual_kapi_s0/egitim/weights/best.pt",
+    "--run-dir",
+    "<WS>\\runs\\20261208-113329_h09_birim_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T11:33:32",
+  "makine": "LAPTOP-SKK5GIC3"
+}

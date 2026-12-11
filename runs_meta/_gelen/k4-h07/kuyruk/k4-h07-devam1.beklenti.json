@@ -1,0 +1,445 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-08; H07 KULLANICI ONAYLI (şef iletisi); hiçbir k4-h07 koşumu yokken, H07.md mtime'ından sonra). Kuyruk k4-h07 (12 satır): a1 Colab duman ×3 (Kol N, Kol D, tanı) → a2 N_s0 (ön-uçuş; N_s0 PATOLOJİ KAPISI yerleşik beklenti_kontrol ile) → a3 N_s1, N_s2 + tanı kolu s0–s2 → a4 Kol D s0–s2, her satır ÖN-KAPILI (varyantlar/h07_baskinlik_rgbcoco/on_kapi.py; sabitler aşağıda 'on_kapi', betikle birebir eşit olmalı, değilse kapı rc 3). KAYMA YOKSA KOL D KOŞMAZ: D_s0 satırı 'd0' (MANİPÜLASYON KAPISI: ΔD_s0 = D(N_s0) − 0.285 ≤ −0.05, tutmazsa n = 3 kurtarma dalı ΔD̄ = ort D(N_s) − 0.319 ≤ −0.10), D_s1/D_s2 satırları 'd12' (aynı kapı + D_s0 patoloji: temiz ≥ 32.28, epoch_sure_sn ≤ 38.425, tavan (a)–(e)); geçmezse eğitim yok, 0 L4, RUN_DIR/ON_KAPI_IHLAL.json, rc 3. SIRA SAPMASI (beyan): kartın 'Sıra' satırı N_s0 → kapı → D_s0 → patoloji → N_s1, D_s1, N_s2, D_s2 → tanı der; burada N_s1, N_s2 ve tanı kolu Kol D'den ÖNCE koşar. Neden: kartın n = 3 kurtarma dalı (ΔD̄ ≤ −0.10) ve tavan (d)'nin IR-karartma yarısı (tanı kolu ort.) aynı kuyrukta otomatik uygulanabilsin. Seed kümesi {0,1,2}, eşikler, bütçe ve satır sayısı değişmez; kapılar sonucun yönüne bakmaz. Kart dışı ek yok; yükleme birim testi yerelde GEÇTİ (varyantlar/h07_baskinlik_rgbcoco/duman/birim_test_sonuc.json). Kol N patoloji 'ebeveynden farklı' sağlaması: h07_yuklenen_tensor = 150 ve h07_agirlik_pin_ok = 1 (birim test: katman 2–10 COCO ile bit-eşit). Ebeveyn (sıfırdan hücre) değerleri bu WS'deki metrics.json'lardan doğrulandı (D 0.2850/0.3463/0.3270).",
+ "metrik": "val_map50",
+ "yon": "max",
+ "ebeveyn_degerleri": {
+  "kaynak": "hipotezler/H07.md 'Bilinen değerler'; runs/<ebeveyn>/metrics.json",
+  "taban_yolov8_dual": {
+   "run": [
+    "20261206-145017_yolov8_dual_s0",
+    "20261206-170559_yolov8_dual_s1",
+    "20261206-192142_yolov8_dual_s2"
+   ],
+   "val_map50": [
+    33.264,
+    32.416,
+    32.326
+   ],
+   "D": [
+    0.285,
+    0.346,
+    0.327
+   ],
+   "D_ort": 0.319,
+   "epoch_sure_sn": [
+    30.84,
+    30.64,
+    30.54
+   ]
+  },
+  "H01_yolov8_dual_md": {
+   "run": [
+    "20261207-044840_yolov8_dual_md_s0",
+    "20261207-054530_yolov8_dual_md_s1",
+    "20261207-064208_yolov8_dual_md_s2"
+   ],
+   "val_map50": [
+    35.284,
+    36.271,
+    33.549
+   ],
+   "epoch_sure_sn": [
+    30.74,
+    30.84,
+    31.05
+   ]
+  },
+  "sifirdan_A": [
+   1.22,
+   2.26,
+   1.75
+  ],
+  "sifirdan_c_ir_karartma": [
+   0.561,
+   0.552,
+   0.577
+  ],
+  "sifirdan_c_rgb_karartma": [
+   0.833,
+   0.884,
+   0.925
+  ],
+  "sifirdan_K": [
+   0.272,
+   0.332,
+   0.348
+  ],
+  "sifirdan_K_ort": 0.317,
+  "yolov8_rgb": {
+   "run": [
+    "20261206-133058_yolov8_rgb_s0",
+    "20261206-154644_yolov8_rgb_s1",
+    "20261206-180202_yolov8_rgb_s2"
+   ],
+   "val_map50": [
+    23.915,
+    26.448,
+    27.281
+   ],
+   "epoch_sure_sn": [
+    20.94,
+    21.04,
+    21.14
+   ]
+  }
+ },
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN (Colab L4, m3fd_duman 2 ep 320 b8): üç kol yeni paketle çalışıyor, standart şema, test_ yok, ağırlık pin'i doğru, yüklenen tensör sayısı (dual 150 / tanı 319).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "metrik tanımı (mAP50 yüzde); 2 epoch'ta ~0 (yerel duman 0.0 / 0.0 / 1.17)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h07_agirlik_pin_ok",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "hipotezler/H07.md uygulama notu: yolov8n.pt sha256 pinli (coco_agirlik.SHA256)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h07_yuklenen_tensor",
+     "alt": 150,
+     "ust": 319,
+     "kaynak": "birim test: dual RGB dalı 150 (katman 2–10, BN dahil), tanı 319/355 (yalnız sınıf dalı cv3 atlandı); kol ayrımı a2'de kesin"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 3006818,
+     "ust": 4362434,
+     "kaynak": "dual 4.362.434 (kart 'Yan etkiler'), RGB-only 3.006.818 (yerel duman, K3 yolov8_rgb ile aynı mimari)"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "ÖN-UÇUŞ = N_s0 PATOLOJİ KAPISI (kart 's0 kapıları'): temiz(N_s0) ≥ taban s0 33.26 − 3.0 = 30.26; epoch_sure_sn ≤ 1.25 × 30.84 = 38.55; tavan (a) temiz ≤ 43.7, (c) paket p30/p50 tutma ≤ 0.95 ((b), (d), (e) Kol D'ye/eşli c'ye ait → on_kapi d12); yükleme (pin, 150 tensör), param. Yön kuralı YOK (kapı sonucun yönüne bakmaz).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_dual_rgbcoco",
+     "alt": 30.26,
+     "ust": 43.7,
+     "kaynak": "hipotezler/H07.md patoloji kapısı (taban s0 33.26 − 3.0) ve tavan (a) (CFT taban val 41.71 + 2)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 38.55,
+     "kaynak": "hipotezler/H07.md patoloji: ≤ 1.25 × taban s0 30.84"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p30",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H07.md tavan (c) (cipa §6 kural 2)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H07.md tavan (c)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h07_agirlik_pin_ok",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "hipotezler/H07.md 'yükleme birim testi geçti'"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h07_yuklenen_tensor",
+     "alt": 150,
+     "ust": 150,
+     "kaynak": "birim test (1): katman 2–10, 150 tensör"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 4362434,
+     "ust": 4362434,
+     "kaynak": "hipotezler/H07.md 'Yan etkiler' (değişmemeli)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_baskinlik_D",
+     "alt": -1.5,
+     "ust": 1.5,
+     "kaynak": "mekanik: D tanımlı ve sonlu (tutma ∈ [0, ~1.2]); manipülasyon eşiği burada DEĞİL, on_kapi d0'da"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 1
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "N_s1, N_s2 + tanı kolu s0–s2. Mekanik + seed başı tavan (a), (c). Bu kapı geçmezse Kol D (a4) başlamaz.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 5
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_dual_rgbcoco",
+     "alt": 0.0,
+     "ust": 43.7,
+     "kaynak": "hipotezler/H07.md tavan (a) (ortalama); seed başı aşağıda ikincil_aralik"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_rgb_coco",
+     "alt": 0.0,
+     "ust": 43.7,
+     "kaynak": "hipotezler/H07.md tavan (a)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50",
+     "alt": 2.0,
+     "ust": 43.7,
+     "kaynak": "hipotezler/H07.md tavan (a) seed başı; alt 2.0 = kuyruk kuralı alt_sinir"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p30",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H07.md tavan (c)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H07.md tavan (c)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h07_agirlik_pin_ok",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "pin"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 75,
+     "kaynak": "patoloji tavanı (k4-h01/h02 aşama 3 ile aynı)"
+    }
+   ]
+  },
+  "4": {
+   "aciklama": "Kol D s0–s2 (son aşama; sonrasında yerleşik kapı koşmaz). Asıl kapı her satırın ÖN-KAPISI (on_kapi.py). Kurallar tahlilciye girdi.",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    },
+    {
+     "tur": "aralik",
+     "varyant": "yolov8_dual_rgbcoco_md",
+     "alt": 0.0,
+     "ust": 43.7,
+     "kaynak": "hipotezler/H07.md tavan (a)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__rgb_karartma",
+     "alt": 0.0,
+     "ust": 1.0,
+     "kaynak": "hipotezler/H07.md tavan (b) tek karartma tutması ≤ 1.00"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__ir_karartma",
+     "alt": 0.0,
+     "ust": 1.0,
+     "kaynak": "hipotezler/H07.md tavan (b)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_map50__rgb_karartma",
+     "alt": 0.0,
+     "ust": 33.83,
+     "kaynak": "hipotezler/H07.md tavan (d) IR-only + 2"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 38.425,
+     "kaynak": "hipotezler/H07.md patoloji ≤ 1.25 × H01 s0 30.74 (s0 için kapı; s1/s2 bilgi)"
+    }
+   ]
+  }
+ },
+ "on_kapi": {
+  "aciklama": "varyantlar/h07_baskinlik_rgbcoco/on_kapi.py SABIT ile birebir aynı olmalı (betik denetler). Kart 's0 kapıları' + tavan (a)–(e) + 'Bilinen değerler'.",
+  "satirlar": {
+   "d0": "D_s0 öncesi: MANİPÜLASYON KAPISI",
+   "d12": "D_s1, D_s2 öncesi: MANİPÜLASYON + D_s0 PATOLOJİ/TAVAN"
+  },
+  "sabitler": {
+   "D_taban_s0": 0.285,
+   "D_taban_ort": 0.319,
+   "manip_s0_esik": -0.05,
+   "manip_n3_esik": -0.1,
+   "K_sifirdan_ort": 0.317,
+   "temiz_D_s0_alt": 32.28,
+   "epoch_D_ust": 38.425,
+   "tavan_a_temiz": 43.7,
+   "tavan_b_kar_ort_tutma": 0.92,
+   "tavan_b_tek_tutma": 1.0,
+   "tavan_c_paket_tutma": 0.95,
+   "tavan_d_rgbkar": 33.83,
+   "tavan_d_irkar_tani_pay": 2.0,
+   "tavan_e_c_alt": -0.2,
+   "tavan_e_c_ust": 1.2,
+   "tavan_e_dK": 1.0,
+   "param": 4362434,
+   "yuklenen_tensor": 150
+  }
+ },
+ "ozel_kurallar": [
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    4
+   ],
+   "varyant": "yolov8_dual_rgbcoco_md",
+   "metrik": "val_map50",
+   "alt": 0.0,
+   "ust": 43.7,
+   "min_n": 3,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H07.md tavan (a), seed başı"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    4
+   ],
+   "varyant": "yolov8_dual_rgbcoco",
+   "metrik": "val_map50",
+   "alt": 0.0,
+   "ust": 43.7,
+   "min_n": 3,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H07.md tavan (a)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    4
+   ],
+   "varyant": "yolov8_rgb_coco",
+   "metrik": "val_map50",
+   "alt": 0.0,
+   "ust": 43.7,
+   "min_n": 3,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H07.md tavan (a)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    4
+   ],
+   "varyant": "yolov8_dual_rgbcoco_md",
+   "metrik": "val_tutma__paket_kaybi_p50",
+   "alt": 0.0,
+   "ust": 0.95,
+   "min_n": 3,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H07.md tavan (c)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    4
+   ],
+   "varyant": "yolov8_dual_rgbcoco_md",
+   "metrik": "val_tutma__paket_kaybi_p30",
+   "alt": 0.0,
+   "ust": 0.95,
+   "min_n": 3,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H07.md tavan (c)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    4
+   ],
+   "varyant": "yolov8_dual_rgbcoco_md",
+   "metrik": "val_map50_karartma_ort",
+   "alt": 0.0,
+   "ust": 33.83,
+   "min_n": 3,
+   "seviye": "UYARI",
+   "kaynak": "bilgi; tavan (b) karartma ort. tutma ≤ 0.92 on_kapi/tahlil betiğinde oran olarak"
+  },
+  {
+   "tur": "capraz_tavan",
+   "asamalar": [
+    4
+   ],
+   "varyant": "yolov8_dual_rgbcoco_md",
+   "metrik": "val_map50__ir_karartma",
+   "referans": "yolov8_rgb_coco",
+   "referans_metrik": "val_map50",
+   "en_cok": 2.0,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H07.md tavan (d) IR karartma ≤ tanı kolu temiz ort. + 2"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    4
+   ],
+   "varyant": "yolov8_dual_rgbcoco_md",
+   "metrik": "val_map50__rgb_karartma",
+   "alt": 0.0,
+   "ust": 33.83,
+   "min_n": 3,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H07.md tavan (d) RGB karartma ≤ IR-only + 2"
+  }
+ ]
+}

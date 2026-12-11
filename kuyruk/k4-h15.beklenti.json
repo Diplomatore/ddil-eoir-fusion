@@ -1,0 +1,432 @@
+{
+ "_aciklama": "ÖN-KAYIT (deney-yürütücü, 2026-12-09 09:47; H15.md mtime'ından SONRA, hiçbir h15 MODEL değerlendirmesi yokken; YOLO aşama-1 görüntü önbelleği + öz-testi foreground'da koşuldu, Kol Z seçimi aşağıda). YEREL kuyruk (GTX 1650 + CPU, 0 L4). Aşama 1 (CPU): YOLO kapısı (dogrula: önceden üretilmiş önbellek + h15_goruntu_yolo.json) + CFT önbelleği + CFT öz-testi — kart geçerlilik kapısı aşama 1: (b), (c), (d)-PSNR, (e), Kol Z. Aşama 2 (GPU): H01 s0 + dual s0 (9 senaryo) + tavan (a) sıfır p50 yeniden değerlendirmesi + kâhin K0 s0 — kapı (a), (d), (f). Aşama 3: geri kalan (YOLO → kâhin → CFT → isteğe bağlı); kurallar bilgi amaçlı. Sonucun yönü durdurmaz (kart): yon_vs / tavan(yön) kuralı YOK; bantlar yalnız ön-kayıt kopyası. Etiketler, (g) ve blok-bootstrap `h15_kodek.py ozet` ile (n = 3). BİLİNEN AÇIK İNCELE (aşama 1, YOLO, koşumdan önce ölçüldü): kartın AYNEN (c) ± 4 ölçüsü 840 kayıplı karenin 684'ünde tutmuyor (fark ≤ 3 gri düzey, kayıp satırdan +7 satıra kadar; deblok kapalıyken 0 ihlal → H.264 döngü-içi deblok kaskadı) ve (e) U p30 0.312, Z p30/p50 0.389/0.363 > 0.30 (sızıntı yapamayan S dolgusu aynı ölçüde 0.281/0.241 → düz bölge etkisi). Eşikler GEVŞETİLMEDİ: h15_bayrak_c / h15_bayrak_e kuralları kart AYNEN, kapı bu haliyle aşama 1'de DURUR. Şef İNCELE kararı (kapatma gerekçesi ya da H15b) olmadan aşama 2'ye geçilmez; kapatılırsa yeni kuyruk adıyla (k4-h15-v2) ve kaynaklı beklenti ile.",
+ "kart": "hipotezler/H15.md",
+ "kart_mtime": "2026-12-09T08:57:04",
+ "metrik": "h15_ana",
+ "metrik_tanim": "aşama 1 satırları: 1 = yapısal kapı temiz (ffmpeg sha, kayıt sha, önbellek ihlali yok, öz-test (b)/(c)-yapısal/(d)-PSNR/(e) temiz, deblok-kapalı denetim 0, Kol Z = beklenti, tam val); model satırları: paket_U = ort(p30_U, p50_U) mAP50; sıfır-ref satırları: paket_kaybi_p50 mAP50",
+ "yon": "max",
+ "kol_z": {
+  "secim": "Z-a",
+  "gerekce": "varsayılan -ec guess_mvs+deblock: zamansal pay 0.573 ≥ 0.5",
+  "kaynak": "data/kodek_onbellek/yolo/manifest.json (val 420, aşama 1)",
+  "zamansal_pay_Za": 0.5733730316922464,
+  "zamansal_pay_Zb": 0.8213349611321507,
+  "esik": 0.5,
+  "zamansal_mae_esik": 2.0,
+  "not": "Kart karar ağacı AYNEN (Z-a ≥ 0.5 → Z-a). Duman alt kümesinde (30 kare) Z-b çıkmıştı; karar val 420'nin ölçümüdür. Teşhis (karar dışı): Z-a'da kayıp satırları Kol U ile bit-eşit olan kare payı (ilk kareler hariç) 0.446 → karelerin ≈ %55'inde kod çözücü zamansal gizleme seçti. CFT önbelleği aynı seçimle (--z-secim Z-a) üretilir; kendi ağacı kayda geçer."
+ },
+ "kart_beklenti_bantlari": {
+  "_not": "Kartın 'Beklenen etki' bantları — KURAL DEĞİL (kart: sonucun yönü durdurmaz); tahlilci için ön-kayıt kopyası.",
+  "C": [
+   -2.0,
+   0.3
+  ],
+  "C_merkez": -0.6,
+  "PSNR_Y_RGB": [
+   36,
+   44
+  ],
+  "PSNR_Y_IR": [
+   38,
+   46
+  ],
+  "bayt_kayip_p30": [
+   0.22,
+   0.4
+  ],
+  "bayt_kayip_p50": [
+   0.4,
+   0.6
+  ],
+  "dilim_basi_paket": [
+   1,
+   3
+  ],
+  "D_U": {
+   "dual": [
+    2,
+    9
+   ],
+   "rgb": [
+    1,
+    5
+   ],
+   "ir": [
+    -0.5,
+    4
+   ],
+   "kolB": [
+    1.5,
+    7.5
+   ],
+   "h01": [
+    0.5,
+    6
+   ],
+   "kolA": [
+    0,
+    4.5
+   ],
+   "GF": [
+    -1,
+    3
+   ]
+  },
+  "D_U_pozitif_en_az": "18 zorunlu model-seed'in ≥ 15'i",
+  "Delta_U_H01_dual": [
+   1.4,
+   5.4
+  ],
+  "Delta_U_merkez": 3.1,
+  "R_U_H01_dual": [
+   0.25,
+   0.95
+  ],
+  "R_U_merkez": 0.55,
+  "Delta_kS": "Δ̄_0 ± 1.0 (merkez −0.2)",
+  "R_ic": [
+   0.3,
+   1.0
+  ],
+  "R_U_KolA_KolB": [
+   0.2,
+   0.9
+  ],
+  "D_Z_dual": [
+   3,
+   12
+  ],
+  "R_Z_H01_dual": [
+   0.0,
+   0.9
+  ],
+  "R_KM_U": [
+   0.25,
+   0.9
+  ],
+  "Delta_K0_U": [
+   1.0,
+   5.0
+  ],
+  "Delta_Kp_U": [
+   0.5,
+   4.0
+  ],
+  "basamak_U": [
+   6,
+   25
+  ],
+  "basamak_Z": [
+   5,
+   20
+  ],
+  "spearman_basamak_D_dual": "≤ −0.7 (P ≈ 0.7)",
+  "onsel_yakinlik": {
+   "GERÇEKÇİ-BENZERİ": 0.65,
+   "SIFIR-BENZERİ": 0.2,
+   "GERÇEKÇİDEN-SERT": 0.15
+  },
+  "onsel_etiket": {
+   "BAĞIMSIZ": 0.25,
+   "ARA": 0.55,
+   "ÇÖKTÜ": 0.12,
+   "ÇEVİRİR": 0.08
+  },
+  "aşama1_olculen_YOLO": {
+   "PSNR_Y_ort": {
+    "rgb": 44.58576397080624,
+    "ir": 46.01896734570819
+   },
+   "bayt_kayip_p30_p50": [
+    0.3022415484836673,
+    0.4994722848134656
+   ],
+   "basamak_U_Z": [
+    3.2961789960845285,
+    3.8290854242241035
+   ],
+   "_not": "betimleyici; basamak U/Z kart bandının altında (kural değil)"
+  }
+ },
+ "tavan_a_teshis_proseduru": "Tavan (a) tetiklenirse (h15_a_fark_maks > 0.01 ya da sıfır-ref h15_ana aralık dışı): (1) H11 d2 §2 preds testi — runs/<h15_{mo}_sifirref>/degerlendirme/preds_paket_kaybi_p50.json.gz ile H11 ref koşumunun (h01: 20261208-145450_h11_h01_ref_s0, dual: 20261208-231211_h11_dual_ref_s0) aynı dosyası görüntü × kutu düzeyinde karşılaştırılır. (2) preds bayt-aynı ama mAP farklı → metrik/GT yolu (coco.json, bölüm klasörü) farkı; preds farklı → girdi (scripts/analiz/h14_asama0.py bayt testi ana 9 + H11 4 ek senaryoda val 420) ve cihaz/cuDNN/torch sürümü (env/ortam-yerel.json) incelenir. (3) Teşhis bitmeden eşik gevşetilmez, aşama 3 başlamaz.",
+ "asama": {
+  "1": {
+   "aciklama": "aşama 1 (CPU, model yok): kart geçerlilik kapısı (b), (c), (d)-PSNR, (e), Kol Z — DURDURUR",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "hipotezler/H15.md geçerlilik kapısı aşama 1 (yapısal kapı = 1)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_bayrak_b",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "tavan (b) bit akışı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_bayrak_c",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "hipotezler/H15.md tavan (c) (kart AYNEN): kayıp satırların ± 4 satır dışı kodek-temizle bit-eşit; kayıplı karede gizleme satırı; iki çalıştırma bit-eşit; girdi sha"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_bayrak_c_yapisal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "tavan (c) yapısal kısım: kare sayısı, gizleme satırı, düşmeyen modalite, iki çalıştırma, girdi sha"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_c_deblok_kapali_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "(c) teşhisi: -skip_loop_filter all ile kayıp satırlar dışı bit-eşit (sızıntı/eşleme hatası yok)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_ikinci_calisma_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "tavan (c): iki çalıştırma bit-eşit"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_onbellek_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "tavan (b)/(c) önbellek üretimi"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_bayrak_e",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "hipotezler/H15.md tavan (e) (kart AYNEN): kayıp satırlarda |fark| ≤ 1 payı > 0.30 (U: kodek-temize, Z: özgün aynı kareye)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_bayrak_d_psnr",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "tavan (d): PSNR_Y < 32 dB"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_psnr_y_min",
+     "alt": 32.0,
+     "ust": 99.0,
+     "kaynak": "tavan (d): PSNR_Y < 32 dB"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_kol_z_beklentiyle_ayni",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "kart Kol Z karar ağacı: seçim model değerlendirmesinden önce beklentiye yazıldı"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "aşama 2 (GPU): H01 s0 + dual s0 (9 senaryo), sıfır p50 yeniden değerlendirmesi, kâhin K0 s0 — kapı (a), (d), (f); DURDURUR",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "mAP50 tanımı"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h15_h01_sifirref",
+     "alt": 21.310969909046417,
+     "ust": 21.33096990904642,
+     "kaynak": "hipotezler/H15.md tavan (a): H01 s0 / dual s0 paket_kaybi_p50 (sıfır) yeniden değerlendirmesi H11 yerel refinden > 0.01 → KIRMIZI BAYRAK, DUR; çıpa 20261208-145450_h11_h01_ref_s0 val_map50__paket_kaybi_p50 = 21.320970"
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h15_dual_sifirref",
+     "alt": 13.156632195562706,
+     "ust": 13.176632195562705,
+     "kaynak": "hipotezler/H15.md tavan (a): H01 s0 / dual s0 paket_kaybi_p50 (sıfır) yeniden değerlendirmesi H11 yerel refinden > 0.01 → KIRMIZI BAYRAK, DUR; çıpa 20261208-231211_h11_dual_ref_s0 val_map50__paket_kaybi_p50 = 13.166632"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_a_fark_maks",
+     "alt": 0.0,
+     "ust": 0.01,
+     "kaynak": "hipotezler/H15.md tavan (a): H01 s0 / dual s0 paket_kaybi_p50 (sıfır) yeniden değerlendirmesi H11 yerel refinden > 0.01 → KIRMIZI BAYRAK, DUR"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "tavan (b)/(c): değerlendirme anı eşleme (girdi sha, kayıp kümesi, düşmeyen modalite = kodek-temiz, kS şerit dışı = kodek-temiz, U ± 16 satır (deblok kaskadı erimi) dışı = kodek-temiz)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "gözlem kancası denetimi (H11 deseni)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_f_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H13 (f) uygulama denetimi (kâhin kolları)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_maske_hash_esit",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "tavan (b): H13 maskesi U/Z/kS'de bayt-aynı (alınan bit akışından türetilen harita = düşürülen liste, KodekKaynak eşlemesi)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H13 eşleme"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_C",
+     "alt": -3.0,
+     "ust": 1.0,
+     "kaynak": "tavan (d): C(M) = temiz_kT − temiz ∉ [−3.0, +1.0] (kart seed ortalaması der; tek seed'de aşım da DUR → İNCELE, eşik aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_tutma_maks",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "tavan (f): kodek p50 / temiz(M) > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_temiz_fark_maks",
+     "alt": -100.0,
+     "ust": -1.0,
+     "kaynak": "tavan (f): kodek p50 > temiz(M) − 1.0"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_p50_maks",
+     "alt": 0.0,
+     "ust": 31.0,
+     "kaynak": "tavan (f): H01 + K0 p50 > 31.0 (H13 (d)); yalnız kâhin K0 s0"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 5
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "aşama 3 (tam; son aşama, kurallar bilgi amaçlı): YOLO → kâhin → CFT → isteğe bağlı",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "mAP50 tanımı"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "tavan (b)/(c): değerlendirme anı eşleme (girdi sha, kayıp kümesi, düşmeyen modalite = kodek-temiz, kS şerit dışı = kodek-temiz, U ± 16 satır (deblok kaskadı erimi) dışı = kodek-temiz)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_tp_tutarsiz",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "gözlem kancası denetimi (H11 deseni)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_f_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H13 (f) uygulama denetimi (kâhin kolları)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_maske_hash_esit",
+     "alt": 1,
+     "ust": 1,
+     "kaynak": "tavan (b): H13 maskesi U/Z/kS'de bayt-aynı (alınan bit akışından türetilen harita = düşürülen liste, KodekKaynak eşlemesi)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h13_esleme_ihlal",
+     "alt": 0,
+     "ust": 0,
+     "kaynak": "H13 eşleme"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_C",
+     "alt": -3.0,
+     "ust": 1.0,
+     "kaynak": "tavan (d): C(M) = temiz_kT − temiz ∉ [−3.0, +1.0] (kart seed ortalaması der; tek seed'de aşım da DUR → İNCELE, eşik aynı)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_tutma_maks",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "tavan (f): kodek p50 / temiz(M) > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_temiz_fark_maks",
+     "alt": -100.0,
+     "ust": -1.0,
+     "kaynak": "tavan (f): kodek p50 > temiz(M) − 1.0"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "h15_f_p50_maks",
+     "alt": 0.0,
+     "ust": 31.0,
+     "kaynak": "tavan (f): H01 + K0 p50 > 31.0 (H13 (d)); yalnız kâhin K0 s0"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 25
+    }
+   ]
+  }
+ },
+ "ozel_kurallar": "(g) ve etiketler n = 3 sonrası `h15_kodek.py ozet` (KIRMIZI BAYRAK → etiket yok, İNCELE). Kart (d) 'seed ortalaması' der: kapıda tek seed C aşımı da DUR → İNCELE (eşik aynı, yalnız erken)."
+}

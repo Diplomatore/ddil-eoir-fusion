@@ -1,0 +1,22 @@
+{
+  "run_id": "20261209-135002_h11_agirlik_h05t_s0",
+  "varyant": "h11_agirlik_h05t",
+  "seed": "0",
+  "etiket": "H11 dalga 3 (H05-tamamlama; Colab k4-h05b) · H05 s1/s2 best.pt Drive → runs/<id>/egitim/weights/ + sha256 (agirlik_kopyala --dalga 3; ÖNKOŞUL h05t_hazirla.py)",
+  "ebeveyn": null,
+  "hipotez": "H11",
+  "kuyruk": "k4-h11-h05t",
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "varyantlar/h11_dolgu/agirlik_kopyala.py",
+    "--dalga",
+    "3",
+    "--run-dir",
+    "<WS>\\runs\\20261209-135002_h11_agirlik_h05t_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-09T13:50:02",
+  "makine": "LAPTOP-SKK5GIC3"
+}

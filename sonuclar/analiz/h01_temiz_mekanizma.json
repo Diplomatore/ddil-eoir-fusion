@@ -1,0 +1,272 @@
+{
+ "kosum": {
+  "20261207-044840_yolov8_dual_md_s0": {
+   "kol": "h01",
+   "seed": 0,
+   "map50": 34.80677530113693,
+   "ap50_sinif": {
+    "People": 63.334016690239736,
+    "Car": 78.45403919447035,
+    "Bus": 19.32236080750932,
+    "Motorcycle": 16.068874281473875,
+    "Lamp": 2.2896370614037176,
+    "Truck": 29.37172377172456
+   },
+   "truck_gt": {
+    "tp": 8,
+    "kacirma": 9,
+    "sinif_karisikligi": 20
+   },
+   "truck_gt_car_karisik": 20,
+   "truck_gt_toplam": 37,
+   "car_gt_truck_karisik": 0,
+   "people_gt": {
+    "tp": 1510,
+    "konum": 579,
+    "kacirma": 335,
+    "sinif_karisikligi": 3
+   },
+   "car_gt": {
+    "tp": 1405,
+    "konum": 162,
+    "kacirma": 257,
+    "sinif_karisikligi": 3
+   }
+  },
+  "20261207-054530_yolov8_dual_md_s1": {
+   "kol": "h01",
+   "seed": 1,
+   "map50": 35.49303828254177,
+   "ap50_sinif": {
+    "People": 57.87006780661652,
+    "Car": 78.48681374019965,
+    "Bus": 23.132540647681793,
+    "Motorcycle": 16.64889565879665,
+    "Lamp": 2.8502850285028503,
+    "Truck": 33.96962681345316
+   },
+   "truck_gt": {
+    "tp": 11,
+    "kacirma": 9,
+    "sinif_karisikligi": 17
+   },
+   "truck_gt_car_karisik": 17,
+   "truck_gt_toplam": 37,
+   "car_gt_truck_karisik": 3,
+   "people_gt": {
+    "tp": 1201,
+    "konum": 376,
+    "kacirma": 849,
+    "sinif_karisikligi": 1
+   },
+   "car_gt": {
+    "tp": 1381,
+    "kacirma": 256,
+    "sinif_karisikligi": 4,
+    "konum": 186
+   }
+  },
+  "20261207-064208_yolov8_dual_md_s2": {
+   "kol": "h01",
+   "seed": 2,
+   "map50": 33.2110930068883,
+   "ap50_sinif": {
+    "People": 65.69342385565716,
+    "Car": 78.01442924086423,
+    "Bus": 19.560747654807063,
+    "Motorcycle": 12.834616795012835,
+    "Lamp": 2.492416871744978,
+    "Truck": 20.670923623243535
+   },
+   "truck_gt": {
+    "tp": 7,
+    "konum": 1,
+    "kacirma": 10,
+    "sinif_karisikligi": 19
+   },
+   "truck_gt_car_karisik": 18,
+   "truck_gt_toplam": 37,
+   "car_gt_truck_karisik": 0,
+   "people_gt": {
+    "tp": 1593,
+    "konum": 565,
+    "kacirma": 267,
+    "sinif_karisikligi": 2
+   },
+   "car_gt": {
+    "tp": 1392,
+    "konum": 193,
+    "kacirma": 239,
+    "sinif_karisikligi": 3
+   }
+  },
+  "20261206-145017_yolov8_dual_s0": {
+   "kol": "taban",
+   "seed": 0,
+   "map50": 32.99930472779918,
+   "ap50_sinif": {
+    "People": 62.04762976152322,
+    "Car": 76.39042565530188,
+    "Bus": 18.81188118811881,
+    "Motorcycle": 17.17821782178218,
+    "Lamp": 2.1306394677204574,
+    "Truck": 21.437034472348497
+   },
+   "truck_gt": {
+    "sinif_karisikligi": 23,
+    "tp": 6,
+    "kacirma": 8
+   },
+   "truck_gt_car_karisik": 23,
+   "truck_gt_toplam": 37,
+   "car_gt_truck_karisik": 0,
+   "people_gt": {
+    "tp": 1580,
+    "konum": 633,
+    "kacirma": 212,
+    "sinif_karisikligi": 2
+   },
+   "car_gt": {
+    "tp": 1368,
+    "konum": 207,
+    "kacirma": 249,
+    "sinif_karisikligi": 3
+   }
+  },
+  "20261206-170559_yolov8_dual_s1": {
+   "kol": "taban",
+   "seed": 1,
+   "map50": 31.903390256096376,
+   "ap50_sinif": {
+    "People": 63.173274875391606,
+    "Car": 75.61019786755342,
+    "Bus": 18.81188118811881,
+    "Motorcycle": 14.809596344249812,
+    "Lamp": 0.432416279857362,
+    "Truck": 18.58297498140726
+   },
+   "truck_gt": {
+    "tp": 6,
+    "sinif_karisikligi": 20,
+    "kacirma": 11
+   },
+   "truck_gt_car_karisik": 20,
+   "truck_gt_toplam": 37,
+   "car_gt_truck_karisik": 0,
+   "people_gt": {
+    "tp": 1496,
+    "konum": 583,
+    "kacirma": 343,
+    "sinif_karisikligi": 5
+   },
+   "car_gt": {
+    "tp": 1328,
+    "konum": 208,
+    "kacirma": 290,
+    "sinif_karisikligi": 1
+   }
+  },
+  "20261206-192142_yolov8_dual_s2": {
+   "kol": "taban",
+   "seed": 2,
+   "map50": 31.920243594765008,
+   "ap50_sinif": {
+    "People": 63.420076313128796,
+    "Car": 76.90281177999529,
+    "Bus": 20.792079207920793,
+    "Motorcycle": 15.575019040365573,
+    "Lamp": 2.0739022908340963,
+    "Truck": 12.757572936345483
+   },
+   "truck_gt": {
+    "tp": 5,
+    "konum": 2,
+    "sinif_karisikligi": 15,
+    "kacirma": 15
+   },
+   "truck_gt_car_karisik": 15,
+   "truck_gt_toplam": 37,
+   "car_gt_truck_karisik": 1,
+   "people_gt": {
+    "tp": 1519,
+    "konum": 568,
+    "kacirma": 337,
+    "sinif_karisikligi": 3
+   },
+   "car_gt": {
+    "tp": 1368,
+    "konum": 186,
+    "kacirma": 268,
+    "sinif_karisikligi": 5
+   }
+  }
+ },
+ "sinif_katki_mAP": {
+  "People": {
+   "seed": [
+    0.21439782145275288,
+    -0.8838678447958479,
+    0.3788912570880605
+   ],
+   "ort": -0.09685958875167817
+  },
+  "Car": {
+   "seed": [
+    0.343935589861412,
+    0.4794359787743711,
+    0.18526957681149034
+   ],
+   "ort": 0.33621371514909115
+  },
+  "Bus": {
+   "seed": [
+    0.0850799365650848,
+    0.7201099099271637,
+    -0.205221925518955
+   ],
+   "ort": 0.19998930699109785
+  },
+  "Motorcycle": {
+   "seed": [
+    -0.18489059005138428,
+    0.30654988575780645,
+    -0.4567337075587898
+   ],
+   "ort": -0.11169147061745588
+  },
+  "Lamp": {
+   "seed": [
+    0.02649959894721003,
+    0.40297812477424805,
+    0.06975243015181361
+   ],
+   "ort": 0.16641005129109057
+  },
+  "Truck": {
+   "seed": [
+    1.3224482165626774,
+    2.56444197200765,
+    1.3188917811496754
+   ],
+   "ort": 1.7352606565733344
+  }
+ },
+ "toplam_delta": [
+  1.8074705733377527,
+  3.589648026445392,
+  1.2908494121232899
+ ],
+ "truck_disi_5sinif_katki": [
+  0.4850223567750755,
+  1.0252060544377415,
+  -0.02804236902638034
+ ],
+ "d_ece": {
+  "20261207-044840_yolov8_dual_md_s0": 0.06044854468521604,
+  "20261207-054530_yolov8_dual_md_s1": 0.07219468203276869,
+  "20261207-064208_yolov8_dual_md_s2": 0.05489833119383826,
+  "20261206-145017_yolov8_dual_s0": 0.05904633469819048,
+  "20261206-170559_yolov8_dual_s1": 0.055136312036093725,
+  "20261206-192142_yolov8_dual_s2": 0.07129065168539328
+ }
+}

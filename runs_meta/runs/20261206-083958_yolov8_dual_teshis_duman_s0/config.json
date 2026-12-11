@@ -1,0 +1,42 @@
+{
+  "run_id": "20261206-083958_yolov8_dual_teshis_duman_s0",
+  "varyant": "yolov8_dual_teshis_duman",
+  "seed": "0",
+  "etiket": "teşhis duman: yeni --cache False/--close-mosaic 0 yolu",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k3-teshis-v1",
+  "asama": 1,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 1,
+    "sabit_sn": 600
+  },
+  "komut": [
+    "python",
+    "scripts/rakip_kos.py",
+    "--rakip",
+    "yolov8_dual",
+    "--bolme",
+    "duman",
+    "--seed",
+    "0",
+    "--epochs",
+    "2",
+    "--imgsz",
+    "320",
+    "--batch",
+    "8",
+    "--cache",
+    "False",
+    "--close-mosaic",
+    "0",
+    "--bozulma",
+    "yok",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261206-083958_yolov8_dual_teshis_duman_s0"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-06T08:40:02",
+  "makine": "fbd5b8970923"
+}

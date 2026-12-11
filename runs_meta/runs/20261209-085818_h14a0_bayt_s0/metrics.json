@@ -1,0 +1,15 @@
+{
+ "h14_ana": 1,
+ "h14_bayt_gecti": 1,
+ "h14_bayt_n_kare": 420,
+ "h14_bayt_ana_farkli": 0,
+ "h14_bayt_h11_farkli": 0,
+ "h14_T_ihlal": 0,
+ "h14_dolgu_modulu_farkli": 0,
+ "h14_T_kayip_degisen_oran__paket_kaybi_p30_zaman": 0.8651511617143879,
+ "h14_T_kayip_degisen_oran__paket_kaybi_p50_zaman": 0.8680404439231933,
+ "egitim_sure_sn": 0.0,
+ "param_sayisi": 0,
+ "cihaz": "cpu",
+ "alt_grup": {}
+}

@@ -1,0 +1,283 @@
+{
+ "T1_ayni_u_esli_kume": {
+  "gecti": true,
+  "sentetik_uyusmayan_batch": 0,
+  "h01_md_sayim_eslesme": {
+   "0": {
+    "epoch": 100,
+    "uyusmayan": [],
+    "n_uyusmayan": 0
+   },
+   "1": {
+    "epoch": 100,
+    "uyusmayan": [],
+    "n_uyusmayan": 0
+   },
+   "2": {
+    "epoch": 100,
+    "uyusmayan": [],
+    "n_uyusmayan": 0
+   }
+  },
+  "sinirlar_kart": [
+   0.075,
+   0.15,
+   0.22499999999999998,
+   0.3
+  ]
+ },
+ "T2_oranlar": {
+  "gecti": true,
+  "goruntu": 400000,
+  "oran_rgb_tam": 0.07466,
+  "oran_rgb_blok": 0.07489,
+  "oran_ir_tam": 0.07537,
+  "oran_ir_blok": 0.07519,
+  "oran_toplam_bozma": 0.30011,
+  "oran_temiz": 0.69989,
+  "ikisi": 0,
+  "duman_akisi_2ep": {
+   "sayim": {
+    "goruntu": 128,
+    "rgb_tam": 8,
+    "rgb_blok": 13,
+    "ir_tam": 12,
+    "ir_blok": 7
+   },
+   "oran": {
+    "rgb_tam": 0.0625,
+    "rgb_blok": 0.1016,
+    "ir_tam": 0.0938,
+    "ir_blok": 0.0547
+   },
+   "kart_2_pm002_icinde": false,
+   "not": "n=128 ile σ ≈ 0.023; ±0.02 bandı n küçük olduğu için yalnız rapor (asıl ölçüt sentetik 400k)"
+  }
+ },
+ "T3_blok_geometrisi": {
+  "gecti": true,
+  "n_maske": 20000,
+  "c_oran": {
+   "32": 0.3306,
+   "48": 0.3357,
+   "64": 0.3338
+  },
+  "faz_ve_sekil_dogru": true,
+  "q_min": 0.2,
+  "q_maks": 0.6,
+  "q_ort": 0.4003,
+  "piksel_oran_ort": 0.4007,
+  "piksel_oran_min": 0.0921,
+  "piksel_oran_maks": 0.7266,
+  "oran_005_075_disinda": 0,
+  "oran_disinda_pay": 0.0,
+  "izgara_hucre_ici_sabit": true,
+  "izgara_denetlenen": 200,
+  "deterministik": true,
+  "cpu_cuda_bit_esit": true
+ },
+ "T4_tam_genislik_bant": {
+  "gecti": true,
+  "bant_640": 39,
+  "n": 20000,
+  "bant_orani_640": 0.00195,
+  "esik": 0.01,
+  "bant_320_rapor": 220,
+  "n_320": 8000,
+  "bant_orani_320_rapor": 0.0275,
+  "not": "kart sınırı q^(640/c) ≤ 0.6^10 640 içindir; 320'de satır başına hücre sayısı yarıya iner (duman çözünürlüğü)"
+ },
+ "T5_dokunmama": {
+  "gecti": true,
+  "sayim": {
+   "rgb_tam": 161,
+   "rgb_blok": 187,
+   "ir_tam": 161,
+   "ir_blok": 186,
+   "temiz": 1705
+  },
+  "ihlal": [],
+  "blok_maskesi_bos_ya_da_tam_rapor": 0
+ },
+ "T6_geriye_uyum_H01": {
+  "gecti": true,
+  "adim_pay0_vs_h01_fark_batch": 0,
+  "trainer_pay0_vs_MDTrainer_fark_batch": 0,
+  "pay05_blok_olmayan_goruntu": 109,
+  "pay05_blok_olmayan_h01den_farkli": 0,
+  "md_sayim_rgb_ir_esit": true,
+  "md_sayim_ornek_pay05": {
+   "goruntu": 43,
+   "rgb_tam": 6,
+   "rgb_blok": 6,
+   "ir_tam": 1,
+   "ir_blok": 2,
+   "ikisi": 0,
+   "rgb_sifir": 12,
+   "ir_sifir": 3,
+   "blok_piksel_toplam": 3.647500030696392,
+   "bant": 3,
+   "batch": 6
+  }
+ },
+ "T7_kuresel_rng": {
+  "gecti": true,
+  "torch_ayni": true,
+  "numpy_ayni": true,
+  "random_ayni": true
+ },
+ "T8_kod_bagimsizligi": {
+  "gecti": true,
+  "egit_py_bozulma_ice_aktarim": [],
+  "sys_modules_bozulma": []
+ },
+ "T9_kanal_kimligi": {
+  "gecti": true,
+  "gorunur": "m3fd_duman\\train\\images_rgb\\00004.png",
+  "ir": "m3fd_duman\\train\\images_ir\\00004.png",
+  "tensor_sekli": [
+   4,
+   768,
+   1024
+  ],
+  "k0_R": true,
+  "k1_G": true,
+  "k2_B": true,
+  "k3_IR": true,
+  "k3_IR_degil_gri": true
+ },
+ "T10_duman_enstruman": {
+  "gecti": true,
+  "egitim": {
+   "goruntu": 128,
+   "rgb_tam": 8,
+   "rgb_blok": 13,
+   "ir_tam": 12,
+   "ir_blok": 7,
+   "ikisi": 0,
+   "bant": 1,
+   "preprocess_batch_cagri": 16,
+   "batch_epoch_basina": 8,
+   "epochs": 2
+  },
+  "oran": {
+   "rgb_tam": 0.0625,
+   "rgb_blok": 0.1016,
+   "ir_tam": 0.0938,
+   "ir_blok": 0.0547
+  },
+  "ihlal_sayisi": 0,
+  "ihlal_ilk": [],
+  "blok_oran_disi": [],
+  "bozulma_sys_modules_egitimde": [],
+  "trainer_mro": [
+   "__main__.DilimTrainer",
+   "ultralytics.models.yolo.detect.train.DetectionTrainer",
+   "ultralytics.engine.trainer.BaseTrainer"
+  ],
+  "blok_ornek_ilk3": [
+   {
+    "epoch": 0,
+    "batch": 0,
+    "i": 2,
+    "mod": "rgb_blok",
+    "oran": 0.3808,
+    "bant": false,
+    "c": 32,
+    "oy": 3,
+    "ox": 29,
+    "q": 0.3294,
+    "izgara": [
+     11,
+     11
+    ]
+   },
+   {
+    "epoch": 0,
+    "batch": 0,
+    "i": 3,
+    "mod": "rgb_blok",
+    "oran": 0.4644,
+    "bant": false,
+    "c": 48,
+    "oy": 5,
+    "ox": 36,
+    "q": 0.422,
+    "izgara": [
+     7,
+     8
+    ]
+   },
+   {
+    "epoch": 0,
+    "batch": 1,
+    "i": 1,
+    "mod": "ir_blok",
+    "oran": 0.1388,
+    "bant": false,
+    "c": 48,
+    "oy": 12,
+    "ox": 8,
+    "q": 0.2039,
+    "izgara": [
+     7,
+     7
+    ]
+   }
+  ],
+  "preprocess_cagri_beklenen": 16,
+  "dogrulayici": {
+   "cagri": 6,
+   "goruntu": 96,
+   "rgb_tamamen_0": 0,
+   "ir_tamamen_0": 0,
+   "kanal_sayisi": 4
+  },
+  "gorseller": {
+   "ilk_batch.png": true,
+   "blok_ornek_batch.png": true
+  }
+ },
+ "T11_duman_metrics": {
+  "gecti": true,
+  "run_id": "20261208-110921_yolov8_dual_md_dilim_duman_yerel_s0",
+  "param_sayisi": 4362434,
+  "val_map50": 0.0,
+  "turetilmis": {
+   "val_map50_karartma_ort": 0.0,
+   "val_map50_paket_ort": 0.0,
+   "val_map50_gorulmemis_ort": 0.0,
+   "val_map50_ddil_ort": 0.0,
+   "val_map50_paket_p30_eksi_p50": 0.0
+  },
+  "sayaclar": {
+   "md_goruntu_toplam": 128,
+   "md_oran_rgb_tam": 0.0625,
+   "md_oran_rgb_blok": 0.1015625,
+   "md_oran_ir_tam": 0.09375,
+   "md_oran_ir_blok": 0.0546875,
+   "md_oran_temiz": 0.6875,
+   "md_ikisi_birden": 0,
+   "md_blok_piksel_orani_ort": 0.4279526278376579,
+   "md_tam_genislik_bant_orani": 0.05
+  },
+  "test_anahtari": [],
+  "kosum_ayar_dilim": {
+   "mod": "blok",
+   "pay": 0.5,
+   "hucre": [
+    32,
+    48,
+    64
+   ],
+   "q_aralik": [
+    0.2,
+    0.6
+   ]
+  },
+  "egit_betigi": "varyantlar/h05_dilim_dropout/egit.py",
+  "epoch_sure_sn": 32.23
+ },
+ "hepsi_gecti": true,
+ "n_test": 11
+}

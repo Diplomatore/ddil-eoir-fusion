@@ -1,0 +1,33 @@
+{
+  "run_id": "20261208-144244_h11_duman_yerel_cft_s0",
+  "varyant": "h11_duman_yerel_cft",
+  "seed": "0",
+  "etiket": "H11 yerel duman: CFT uyarlayıcı yolu (yerel duman ağırlığı last.pt), p50 sıfır + p50 satır, m3fd_duman/train",
+  "ebeveyn": "20261207-143338_cft_ft20_duman_yerel_s0",
+  "hipotez": "H11",
+  "kuyruk": null,
+  "asama": 1,
+  "kural": null,
+  "komut": [
+    "<WS>/env/.venv/Scripts/python.exe",
+    "scripts/analiz/h11_dolgu.py",
+    "degerlendir",
+    "--model",
+    "kolB_s0",
+    "--kume",
+    "ek",
+    "--senaryolar",
+    "paket_kaybi_p50,paket_kaybi_p50_satir",
+    "--agirlik",
+    "runs/20261207-143338_cft_ft20_duman_yerel_s0/egitim/weights/last.pt",
+    "--referans-metrics",
+    "runs/20261207-143338_cft_ft20_duman_yerel_s0/metrics.json",
+    "--bolum-dir",
+    "data/m3fd_duman/train",
+    "--run-dir",
+    "<WS>\\runs\\20261208-144244_h11_duman_yerel_cft_s0"
+  ],
+  "cwd": "<WS>",
+  "baslangic": "2026-12-08T14:42:47",
+  "makine": "LAPTOP-SKK5GIC3"
+}

@@ -1,0 +1,408 @@
+{
+ "kart": "hipotezler/H13.md",
+ "model": "h01",
+ "seed": 1,
+ "kol": "K0",
+ "ebeveyn_run": "20261207-054530_yolov8_dual_md_s1",
+ "agirlik": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261207-054530_yolov8_dual_md_s1/egitim/weights/best.pt",
+ "agirlik_sha256": "d41e636a0d1abfca9533be9dadc0066eddc893e7458ab4ee5e376d00e2855bfd",
+ "senaryolar": [
+  "paket_kaybi_p30",
+  "paket_kaybi_p50",
+  "paket_kaybi_p30_gri",
+  "paket_kaybi_p50_gri",
+  "paket_kaybi_p30_satir",
+  "paket_kaybi_p50_satir"
+ ],
+ "bolum_dir": "/content/data/m3fd/sahne/test",
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_ek_surum": "bozulma-ek-dolgu-v2 (2026-12-09; v1 gri/satir bayt-aynı + H14 zaman)",
+ "bozulma_sha256": "0c78aa141349214e94f96a55ec52609f70c4b090b01dcd0688a9201f212efba0",
+ "maske_uretici": "h09_kapi_mudahale.Mudahale.hucre_maske (H09b K0 ile aynı); kayıt = ana senaryonun bozulma RNG'si",
+ "maske_esik": 0.5,
+ "kanca": "h09b_ayristirma.concat_kanca_tak (model.model[21|22|23] Concat)",
+ "h01_kanal": {
+  "21": [
+   64,
+   64
+  ],
+  "22": [
+   128,
+   128
+  ],
+  "23": [
+   256,
+   256
+  ]
+ },
+ "kol_tanimi": {
+  "noop": "maske boş",
+  "K0": "düşen × (1 − M_m)",
+  "KR": "düşen × (1 − M_m); ayakta kalan × (1 + M_m) (= × 2)",
+  "Kp": "düşen × (1 − p̂) bütün hücreler; p̂ = Σ kayıp satır / h1 (bozulma kaydı)",
+  "K0kay": "K0, şerit kümesi (k + s) mod n_şerit; s = random.Random(sha256('<id>|<bozulma_seed>|h13kay')[:8]).randint(1, n−1)"
+ },
+ "mudahale_ozet": {
+  "paket_kaybi_p30": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1194080,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 1194080,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 298520,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 298520,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 125525,
+    "maske_orani": 0.4506469354931357,
+    "degisen_hucre": 125525,
+    "degisen_hucre_orani": 0.4506469354931357
+   }
+  },
+  "paket_kaybi_p30_gri": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1194080,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 1194080,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 298520,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 298520,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 125525,
+    "maske_orani": 0.4506469354931357,
+    "degisen_hucre": 125525,
+    "degisen_hucre_orani": 0.4506469354931357
+   }
+  },
+  "paket_kaybi_p30_satir": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1194080,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 1194080,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 298520,
+    "maske_orani": 0.26792894479866736,
+    "degisen_hucre": 298520,
+    "degisen_hucre_orani": 0.26792894479866736
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 125525,
+    "maske_orani": 0.4506469354931357,
+    "degisen_hucre": 125525,
+    "degisen_hucre_orani": 0.4506469354931357
+   }
+  },
+  "paket_kaybi_p50": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1989280,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 1989280,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 497320,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 497320,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 188095,
+    "maske_orani": 0.6752793095525303,
+    "degisen_hucre": 188095,
+    "degisen_hucre_orani": 0.6752793095525303
+   }
+  },
+  "paket_kaybi_p50_gri": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1989280,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 1989280,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 497320,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 497320,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 188095,
+    "maske_orani": 0.6752793095525303,
+    "degisen_hucre": 188095,
+    "degisen_hucre_orani": 0.6752793095525303
+   }
+  },
+  "paket_kaybi_p50_satir": {
+   "21": {
+    "kare": 831,
+    "hucre": 4456704,
+    "maske_hucre": 1989280,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 1989280,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "22": {
+    "kare": 831,
+    "hucre": 1114176,
+    "maske_hucre": 497320,
+    "maske_orani": 0.44635676948704694,
+    "degisen_hucre": 497320,
+    "degisen_hucre_orani": 0.44635676948704694
+   },
+   "23": {
+    "kare": 831,
+    "hucre": 278544,
+    "maske_hucre": 188095,
+    "maske_orani": 0.6752793095525303,
+    "degisen_hucre": 188095,
+    "degisen_hucre_orani": 0.6752793095525303
+   }
+  }
+ },
+ "maske_hash": {
+  "paket_kaybi_p30": {
+   "dolgu_ozet_sha256": {
+    "sifir": "e621ea13b5a82e97b81196d6e095e47d541b8637c294e997ad001fe4792414ba",
+    "gri": "e621ea13b5a82e97b81196d6e095e47d541b8637c294e997ad001fe4792414ba",
+    "satir": "e621ea13b5a82e97b81196d6e095e47d541b8637c294e997ad001fe4792414ba"
+   },
+   "n": {
+    "sifir": 831,
+    "gri": 831,
+    "satir": 831
+   }
+  },
+  "paket_kaybi_p50": {
+   "dolgu_ozet_sha256": {
+    "sifir": "81eb3ea03bc3c49b36a34a9f589013e48b3ff858ce89aa15264bf8c644df176d",
+    "gri": "81eb3ea03bc3c49b36a34a9f589013e48b3ff858ce89aa15264bf8c644df176d",
+    "satir": "81eb3ea03bc3c49b36a34a9f589013e48b3ff858ce89aa15264bf8c644df176d"
+   },
+   "n": {
+    "sifir": 831,
+    "gri": 831,
+    "satir": 831
+   }
+  }
+ },
+ "maske_hash_esit": true,
+ "f_denetim": {
+  "denetlenen": 14958,
+  "ihlal": 0,
+  "ornek": []
+ },
+ "kp": {
+  "sapma_maks": 0.0,
+  "phat_ozet": {}
+ },
+ "kay": {
+  "serit_farkli": 0,
+  "piksel_farkli": 0,
+  "hucre_farkli_kare": {
+   "21": 0,
+   "22": 0,
+   "23": 0
+  },
+  "kismi_serit_kare": 0,
+  "kaydirma_aralik_disi": 0,
+  "ortusme_ozet": {},
+  "k23_not": "stride-32 hücresi iki şeridi kapsar; tek sayılı kaydırma şerit eşleşmesini değiştirir (betimleyici)"
+ },
+ "referanslar": {},
+ "mekanizma_ham": {
+  "paket_kaybi_p30|rgb": {
+   "gt_kayip": 983,
+   "tp_kayip": 474,
+   "gt_saglam": 2305,
+   "tp_saglam": 1344,
+   "fp_kayip": 108,
+   "fp_saglam": 417,
+   "kare": 404
+  },
+  "paket_kaybi_p30|ir": {
+   "gt_kayip": 1134,
+   "tp_kayip": 565,
+   "gt_saglam": 2652,
+   "tp_saglam": 1560,
+   "fp_kayip": 156,
+   "fp_saglam": 655,
+   "kare": 427
+  },
+  "paket_kaybi_p50|ir": {
+   "gt_kayip": 1733,
+   "tp_kayip": 849,
+   "gt_saglam": 1697,
+   "tp_saglam": 969,
+   "fp_kayip": 249,
+   "fp_saglam": 526,
+   "kare": 410
+  },
+  "paket_kaybi_p50|rgb": {
+   "gt_kayip": 1763,
+   "tp_kayip": 838,
+   "gt_saglam": 1881,
+   "tp_saglam": 989,
+   "fp_kayip": 177,
+   "fp_saglam": 351,
+   "kare": 421
+  },
+  "paket_kaybi_p30_gri|rgb": {
+   "gt_kayip": 983,
+   "tp_kayip": 496,
+   "gt_saglam": 2305,
+   "tp_saglam": 1438,
+   "fp_kayip": 95,
+   "fp_saglam": 464,
+   "kare": 404
+  },
+  "paket_kaybi_p30_gri|ir": {
+   "gt_kayip": 1134,
+   "tp_kayip": 586,
+   "gt_saglam": 2652,
+   "tp_saglam": 1569,
+   "fp_kayip": 158,
+   "fp_saglam": 629,
+   "kare": 427
+  },
+  "paket_kaybi_p50_gri|ir": {
+   "gt_kayip": 1733,
+   "tp_kayip": 903,
+   "gt_saglam": 1697,
+   "tp_saglam": 989,
+   "fp_kayip": 250,
+   "fp_saglam": 474,
+   "kare": 410
+  },
+  "paket_kaybi_p50_gri|rgb": {
+   "gt_kayip": 1763,
+   "tp_kayip": 857,
+   "gt_saglam": 1881,
+   "tp_saglam": 1074,
+   "fp_kayip": 171,
+   "fp_saglam": 356,
+   "kare": 421
+  },
+  "paket_kaybi_p30_satir|rgb": {
+   "gt_kayip": 983,
+   "tp_kayip": 491,
+   "gt_saglam": 2305,
+   "tp_saglam": 1429,
+   "fp_kayip": 105,
+   "fp_saglam": 450,
+   "kare": 404
+  },
+  "paket_kaybi_p30_satir|ir": {
+   "gt_kayip": 1134,
+   "tp_kayip": 595,
+   "gt_saglam": 2652,
+   "tp_saglam": 1616,
+   "fp_kayip": 175,
+   "fp_saglam": 596,
+   "kare": 427
+  },
+  "paket_kaybi_p50_satir|ir": {
+   "gt_kayip": 1733,
+   "tp_kayip": 924,
+   "gt_saglam": 1697,
+   "tp_saglam": 1042,
+   "fp_kayip": 273,
+   "fp_saglam": 459,
+   "kare": 410
+  },
+  "paket_kaybi_p50_satir|rgb": {
+   "gt_kayip": 1763,
+   "tp_kayip": 861,
+   "gt_saglam": 1881,
+   "tp_saglam": 1055,
+   "fp_kayip": 165,
+   "fp_saglam": 357,
+   "kare": 421
+  }
+ },
+ "dusen_alt": {
+  "paket_kaybi_p30": {
+   "rgb_dustu": 43.65777597724986,
+   "ir_dustu": 41.90973873292989,
+   "n_rgb_dustu": 404,
+   "n_ir_dustu": 427
+  },
+  "paket_kaybi_p50": {
+   "rgb_dustu": 38.76186441561007,
+   "ir_dustu": 39.53403468905972,
+   "n_rgb_dustu": 421,
+   "n_ir_dustu": 410
+  },
+  "paket_kaybi_p30_gri": {
+   "rgb_dustu": 46.93806291878719,
+   "ir_dustu": 45.88781187245852,
+   "n_rgb_dustu": 404,
+   "n_ir_dustu": 427
+  },
+  "paket_kaybi_p50_gri": {
+   "rgb_dustu": 40.769059781339074,
+   "ir_dustu": 43.31728365252251,
+   "n_rgb_dustu": 421,
+   "n_ir_dustu": 410
+  },
+  "paket_kaybi_p30_satir": {
+   "rgb_dustu": 46.08315627303688,
+   "ir_dustu": 47.05300117817027,
+   "n_rgb_dustu": 404,
+   "n_ir_dustu": 427
+  },
+  "paket_kaybi_p50_satir": {
+   "rgb_dustu": 40.06857399961831,
+   "ir_dustu": 43.1591986894299,
+   "n_rgb_dustu": 421,
+   "n_ir_dustu": 410
+  }
+ },
+ "esleme": {
+  "ihlal": 0,
+  "denetlenen": 3324,
+  "ornek": []
+ },
+ "zaman": "2026-12-09T15:50:20",
+ "sure_sn": 423.7
+}

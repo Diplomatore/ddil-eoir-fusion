@@ -1,0 +1,28 @@
+{
+ "1_ozdeslik": true,
+ "2_md_sayim_bayt": true,
+ "2_train_batch_bayt": true,
+ "2_ornek_maske_u": true,
+ "3_md_oranlar_h05_ile_ayni": true,
+ "4_bozulma_yok": true,
+ "5_kapi_egitildi_ema": true,
+ "5_kapi_son_katman_maks_abs": [
+  0.0001538991928100586,
+  0.0003440380096435547,
+  0.0001558065414428711
+ ],
+ "6_param": true,
+ "gecti": true,
+ "karsilastirilan": {
+  "h06": "20261208-124747_yolov8_dual_md_dilim_kapi_duman_yerel_s0",
+  "h05": "20261208-110921_yolov8_dual_md_dilim_duman_yerel_s0",
+  "train_batch_sha": {
+   "train_batch0.jpg": "49daf5c6ebc9",
+   "train_batch0_ir.jpg": "3bb9a3fd7a8b",
+   "train_batch1.jpg": "376d15e0df10",
+   "train_batch1_ir.jpg": "122c7370a276",
+   "train_batch2.jpg": "a0adc34375d8",
+   "train_batch2_ir.jpg": "20be946c1583"
+  }
+ }
+}

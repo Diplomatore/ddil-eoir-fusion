@@ -1,0 +1,42 @@
+{
+ "p_d": 0.3,
+ "dilim_modu": "blok",
+ "dilim_pay": 0.5,
+ "hucre": [
+  32,
+  48,
+  64
+ ],
+ "q_aralik": [
+  0.2,
+  0.6
+ ],
+ "epochlar": {
+  "0": {
+   "goruntu": 64,
+   "rgb_tam": 6,
+   "rgb_blok": 7,
+   "ir_tam": 4,
+   "ir_blok": 4,
+   "ikisi": 0,
+   "rgb_sifir": 13,
+   "ir_sifir": 8,
+   "blok_piksel_toplam": 5.2504784017801285,
+   "bant": 1,
+   "batch": 8
+  },
+  "1": {
+   "goruntu": 64,
+   "rgb_tam": 2,
+   "rgb_blok": 6,
+   "ir_tam": 8,
+   "ir_blok": 3,
+   "ikisi": 0,
+   "rgb_sifir": 8,
+   "ir_sifir": 11,
+   "blok_piksel_toplam": 3.30857415497303,
+   "bant": 0,
+   "batch": 8
+  }
+ }
+}

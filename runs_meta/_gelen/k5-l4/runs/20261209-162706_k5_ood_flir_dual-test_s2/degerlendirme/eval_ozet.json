@@ -1,0 +1,171 @@
+{
+ "rakip": "yolov8_dual",
+ "agirlik": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261206-192142_yolov8_dual_s2/egitim/weights/best.pt",
+ "bolum": "/content/data/ood/flir/test",
+ "n_goruntu": 1013,
+ "imgsz": 640,
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "cihaz": "NVIDIA L4",
+ "param_sayisi": 4362434,
+ "fp_guven_esigi": 0.25,
+ "senaryo": {
+  "temiz": {
+   "map50": 39.70869402495107,
+   "map5095": 20.17514970621288,
+   "ap50_sinif": {
+    "People": 24.74727673011757,
+    "Car": 54.670111319784574
+   },
+   "fp": 314,
+   "fppi": 0.3099703849950642,
+   "duyarlilik_c25": 0.25513303365326206,
+   "n_tespit": 20252,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "rgb_karartma": {
+   "map50": 21.55624260009645,
+   "map5095": 11.020850889115886,
+   "ap50_sinif": {
+    "People": 23.394966535979165,
+    "Car": 19.71751866421373
+   },
+   "fp": 801,
+   "fppi": 0.790720631786772,
+   "duyarlilik_c25": 0.14421090997448668,
+   "n_tespit": 24589,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "ir_karartma": {
+   "map50": 12.107248460794084,
+   "map5095": 6.35138432319817,
+   "ap50_sinif": {
+    "People": 0.49504950495049505,
+    "Car": 23.719447416637674
+   },
+   "fp": 35,
+   "fppi": 0.034550839091806514,
+   "duyarlilik_c25": 0.05382092090875957,
+   "n_tespit": 4101,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "paket_kaybi_p30": {
+   "map50": 10.356150802727619,
+   "map5095": 4.6086290311714535,
+   "ap50_sinif": {
+    "People": 9.312043979664383,
+    "Car": 11.400257625790855
+   },
+   "fp": 724,
+   "fppi": 0.7147087857847977,
+   "duyarlilik_c25": 0.0867452314421091,
+   "n_tespit": 25503,
+   "dusen_modalite": {
+    "rgb": 491,
+    "ir": 522
+   }
+  },
+  "paket_kaybi_p50": {
+   "map50": 4.214611250260544,
+   "map5095": 1.7265088847470391,
+   "ap50_sinif": {
+    "People": 5.913666279244099,
+    "Car": 2.5155562212769897
+   },
+   "fp": 1388,
+   "fppi": 1.3701875616979269,
+   "duyarlilik_c25": 0.04677438950309804,
+   "n_tespit": 26269,
+   "dusen_modalite": {
+    "rgb": 491,
+    "ir": 522
+   }
+  },
+  "gurultu": {
+   "map50": 0.023455522809806062,
+   "map5095": 0.0066954244164117846,
+   "ap50_sinif": {
+    "People": 0.02152389151958674,
+    "Car": 0.025387154100025386
+   },
+   "fp": 0,
+   "fppi": 0.0,
+   "duyarlilik_c25": 0.0,
+   "n_tespit": 535,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "bulaniklik": {
+   "map50": 5.627174980439335,
+   "map5095": 2.973343523645373,
+   "ap50_sinif": {
+    "People": 3.6789474493717114,
+    "Car": 7.57540251150696
+   },
+   "fp": 132,
+   "fppi": 0.13030602171767028,
+   "duyarlilik_c25": 0.02733568217713522,
+   "n_tespit": 8007,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "sis": {
+   "map50": 24.657028937354347,
+   "map5095": 13.113777071342827,
+   "ap50_sinif": {
+    "People": 21.00334902500051,
+    "Car": 28.31070884970819
+   },
+   "fp": 259,
+   "fppi": 0.25567620927936824,
+   "duyarlilik_c25": 0.1386222816182724,
+   "n_tespit": 9650,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  },
+  "ir_kontrast_kaybi": {
+   "map50": 24.584197299664485,
+   "map5095": 12.616570928783311,
+   "ap50_sinif": {
+    "People": 5.742428638872637,
+    "Car": 43.42596596045633
+   },
+   "fp": 256,
+   "fppi": 0.2527147087857848,
+   "duyarlilik_c25": 0.15757502126108613,
+   "n_tespit": 15016,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  }
+ },
+ "fp_kurali": {
+  "surum": "k5-ood-fppi-v1 (2026-12-09)",
+  "degerlendirilen_kategoriler": [
+   0,
+   1
+  ],
+  "yoksay_bolge_sayisi": 746,
+  "kural": "GT kategorisi dışı tahmin sayılmaz; iscrowd bölgesiyle kesişim/tespit-alanı ≥ 0.5 olan eşleşmemiş tahmin FP sayılmaz; crowd GT duyarlılık paydasına girmez (pycocotools ile aynı)"
+ },
+ "gecikme_ms": 12.663079999583715,
+ "gecikme_ucuca_ms": 18.666492000193102,
+ "gecikme_n": 100,
+ "degerlendirme_sure_sn": 305.7
+}

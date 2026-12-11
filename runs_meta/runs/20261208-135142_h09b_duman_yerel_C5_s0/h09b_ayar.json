@@ -1,0 +1,167 @@
+{
+ "kart": "hipotezler/H09b.md",
+ "kosul": "C5",
+ "agirlik": "runs/20261208-051836_yolov8_dual_kapi_s0/egitim/weights/best.pt",
+ "agirlik_sha256": "dec2b20cdfa20b613ba8d652627d21aabe6025069a7d0d54c602d8846d634e31",
+ "wbar": "<WS>\\sonuclar\\analiz\\h09_wbar.json",
+ "wbar_anahtar": "20261208-051836_yolov8_dual_kapi_s0",
+ "wbar_temiz_kullanilan": {
+  "21": {
+   "rgb": 0.7919002348801185,
+   "ir": 0.8978044156882641
+  },
+  "22": {
+   "rgb": 0.72404825870558,
+   "ir": 0.9132112744657895
+  },
+  "23": {
+   "rgb": 0.6247525181378933,
+   "ir": 0.7929748956528017
+  }
+ },
+ "ek_modul": "varyantlar.h02_uzamsal_kapi.moduller",
+ "senaryolar": [
+  "rgb_karartma",
+  "ir_karartma"
+ ],
+ "bolum_dir": "data/m3fd_duman/val",
+ "referans_metrics": "runs/20261208-131227_h09_kapi_C0_s0/metrics.json",
+ "maske_esik": 0.5,
+ "maske_uretici": "h09_kapi_mudahale.Mudahale.hucre_maske",
+ "mudahale_ozet": {
+  "ir_karartma": {
+   "21": {
+    "kare": 32,
+    "hucre": 172032,
+    "w_rgb_ort_uygulanan": 1.0835892671630496,
+    "w_ir_ort_uygulanan": 0.897804441906157,
+    "w_rgb_ort_ogrenilmis": 1.0835892671630496,
+    "w_ir_ort_ogrenilmis": 0.8757810110137576,
+    "w_min": 0.06771454960107803,
+    "w_max": 1.7036547660827637
+   },
+   "22": {
+    "kare": 32,
+    "hucre": 43008,
+    "w_rgb_ort_uygulanan": 1.1147911718913488,
+    "w_ir_ort_uygulanan": 0.9132112775530133,
+    "w_rgb_ort_ogrenilmis": 1.1147911718913488,
+    "w_ir_ort_ogrenilmis": 0.43748889082954046,
+    "w_min": 0.16126218438148499,
+    "w_max": 1.7484164237976074
+   },
+   "23": {
+    "kare": 32,
+    "hucre": 10752,
+    "w_rgb_ort_uygulanan": 1.0019203623135884,
+    "w_ir_ort_uygulanan": 0.7929749261765253,
+    "w_rgb_ort_ogrenilmis": 1.0019203623135884,
+    "w_ir_ort_ogrenilmis": 0.43140595725604464,
+    "w_min": 0.31391456723213196,
+    "w_max": 1.6131449937820435
+   }
+  },
+  "rgb_karartma": {
+   "21": {
+    "kare": 32,
+    "hucre": 172032,
+    "w_rgb_ort_uygulanan": 0.7919002714611235,
+    "w_ir_ort_uygulanan": 1.03379126673653,
+    "w_rgb_ort_ogrenilmis": 0.8026903896104722,
+    "w_ir_ort_ogrenilmis": 1.03379126673653,
+    "w_min": 0.2694145143032074,
+    "w_max": 1.648698091506958
+   },
+   "22": {
+    "kare": 32,
+    "hucre": 43008,
+    "w_rgb_ort_uygulanan": 0.7240482511974516,
+    "w_ir_ort_uygulanan": 1.1353306032362438,
+    "w_rgb_ort_ogrenilmis": 0.5675891595227378,
+    "w_ir_ort_ogrenilmis": 1.1353306032362438,
+    "w_min": 0.2124059647321701,
+    "w_max": 1.7918444871902466
+   },
+   "23": {
+    "kare": 32,
+    "hucre": 10752,
+    "w_rgb_ort_uygulanan": 0.6247524988083613,
+    "w_ir_ort_uygulanan": 0.9880137585458302,
+    "w_rgb_ort_ogrenilmis": 0.4570760201840174,
+    "w_ir_ort_ogrenilmis": 0.9880137585458302,
+    "w_min": 0.4779188632965088,
+    "w_max": 1.5230133533477783
+   }
+  }
+ },
+ "tavan_e_denetim": {
+  "ir_karartma": {
+   "21": {
+    "sabitlenen": "ir",
+    "olu": "ir",
+    "wbar_temiz": 0.8978044156882641,
+    "sapma_maks": 2.3379576497006838e-08,
+    "sabitlenmeyen_bit_esit": true,
+    "degisen": 172032,
+    "hucre": 172032,
+    "degisen_orani": 1.0
+   },
+   "22": {
+    "sabitlenen": "ir",
+    "olu": "ir",
+    "wbar_temiz": 0.9132112744657895,
+    "sapma_maks": 1.1602173111135983e-08,
+    "sabitlenmeyen_bit_esit": true,
+    "degisen": 43008,
+    "hucre": 43008,
+    "degisen_orani": 1.0
+   },
+   "23": {
+    "sabitlenen": "ir",
+    "olu": "ir",
+    "wbar_temiz": 0.7929748956528017,
+    "sapma_maks": 6.374389793784019e-09,
+    "sabitlenmeyen_bit_esit": true,
+    "degisen": 10752,
+    "hucre": 10752,
+    "degisen_orani": 1.0
+   }
+  },
+  "rgb_karartma": {
+   "21": {
+    "sabitlenen": "rgb",
+    "olu": "rgb",
+    "wbar_temiz": 0.7919002348801185,
+    "sapma_maks": 1.7347006942003418e-08,
+    "sabitlenmeyen_bit_esit": true,
+    "degisen": 172032,
+    "hucre": 172032,
+    "degisen_orani": 1.0
+   },
+   "22": {
+    "sabitlenen": "rgb",
+    "olu": "rgb",
+    "wbar_temiz": 0.72404825870558,
+    "sapma_maks": 1.8314955108067466e-09,
+    "sabitlenmeyen_bit_esit": true,
+    "degisen": 43008,
+    "hucre": 43008,
+    "degisen_orani": 1.0
+   },
+   "23": {
+    "sabitlenen": "rgb",
+    "olu": "rgb",
+    "wbar_temiz": 0.6247525181378933,
+    "sapma_maks": 3.3769992358045897e-09,
+    "sabitlenmeyen_bit_esit": true,
+    "degisen": 10752,
+    "hucre": 10752,
+    "degisen_orani": 1.0
+   }
+  }
+ },
+ "h01_kanal": {},
+ "dusen_alt": {},
+ "zaman": "2026-12-08T13:51:56",
+ "sure_sn": 11.1
+}

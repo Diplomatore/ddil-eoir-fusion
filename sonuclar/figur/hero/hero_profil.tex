@@ -1,0 +1,37 @@
+% Otomatik üretildi: hero_figur.py ciz — veri hero_profil.dat (hero_toplu.json, n = 40 kare)
+% Gerekli: \usepackage{pgfplots} \usepgfplotslibrary{groupplots} \pgfplotsset{compat=1.17}
+\providecommand{\herodat}{hero_profil.dat}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.6cm},width=6.2cm,height=4.4cm,ymode=log,
+ xtick={0,...,6},xticklabels={{kayıp şerit içi},{1–8},{9–16},{17–32},{33–64},{65–128},{>128}},xticklabel style={font=\tiny,rotate=35,anchor=east},
+ xlabel={en yakın kayıp satıra uzaklık (px)},ylabel={göreli $|\Delta A|$},label style={font=\scriptsize},tick label style={font=\tiny},
+ legend style={font=\tiny,cells={anchor=west}},legend columns=2]
+\nextgroupplot[title={ilk evrişim (düşen dal)},title style={font=\scriptsize},legend to name=heroleg]
+\addplot[black,solid,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=dual_conv_sifir] {\herodat};
+\addlegendentry{taban dual, sıfır}
+\addplot[gray,solid,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=dual_conv_gri] {\herodat};
+\addlegendentry{taban dual, gri 128}
+\addplot[orange!80!black,solid,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=dual_conv_satir] {\herodat};
+\addlegendentry{taban dual, önceki satır}
+\addplot[blue!70!black,solid,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=dual_conv_U] {\herodat};
+\addlegendentry{taban dual, H.264 (Kol U)}
+\addplot[black,dashed,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=h01_conv_sifir] {\herodat};
+\addlegendentry{H01 (dropout), sıfır}
+\addplot[gray,dashed,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=h01_conv_gri] {\herodat};
+\addlegendentry{H01 (dropout), gri 128}
+\addplot[orange!80!black,dashed,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=h01_conv_satir] {\herodat};
+\addlegendentry{H01 (dropout), önceki satır}
+\addplot[blue!70!black,dashed,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=h01_conv_U] {\herodat};
+\addlegendentry{H01 (dropout), H.264 (Kol U)}
+\nextgroupplot[title={boyun P3 (füzyon sonrası)},title style={font=\scriptsize}]
+\addplot[black,solid,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=dual_P3_sifir] {\herodat};
+\addplot[gray,solid,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=dual_P3_gri] {\herodat};
+\addplot[orange!80!black,solid,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=dual_P3_satir] {\herodat};
+\addplot[blue!70!black,solid,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=dual_P3_U] {\herodat};
+\addplot[black,dashed,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=h01_P3_sifir] {\herodat};
+\addplot[gray,dashed,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=h01_P3_gri] {\herodat};
+\addplot[orange!80!black,dashed,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=h01_P3_satir] {\herodat};
+\addplot[blue!70!black,dashed,mark=*,mark size=0.8pt,unbounded coords=jump] table[x=kutu_no,y=h01_P3_U] {\herodat};
+\end{groupplot}
+\end{tikzpicture}
+% gösterge: \ref{heroleg}

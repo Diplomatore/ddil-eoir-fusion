@@ -1,0 +1,12 @@
+[
+ {
+  "augment": true,
+  "rect": false,
+  "sarildi_md": true
+ },
+ {
+  "augment": false,
+  "rect": true,
+  "sarildi_md": false
+ }
+]

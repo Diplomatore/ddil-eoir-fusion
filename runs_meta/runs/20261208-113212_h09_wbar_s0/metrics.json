@@ -1,0 +1,21 @@
+{
+ "val_wbar_n": 300,
+ "wbar_kesisim_toplam": 0,
+ "egitim_sure_sn": 0.0,
+ "param_sayisi": 4491608,
+ "cihaz": "NVIDIA GeForce GTX 1650",
+ "degerlendirme_sure_sn": 59.2,
+ "alt_grup": {},
+ "wbar_temiz_rgb_k21": 0.7919002348801185,
+ "wbar_temiz_ir_k21": 0.8978044156882641,
+ "wbar_kar_rgb_k21": 0.784048889746701,
+ "wbar_kar_ir_k21": 0.8471978278453907,
+ "wbar_temiz_rgb_k22": 0.72404825870558,
+ "wbar_temiz_ir_k22": 0.9132112744657895,
+ "wbar_kar_rgb_k22": 0.5451870586119513,
+ "wbar_kar_ir_k22": 0.3764760447661406,
+ "wbar_temiz_rgb_k23": 0.6247525181378933,
+ "wbar_temiz_ir_k23": 0.7929748956528017,
+ "wbar_kar_rgb_k23": 0.40568201602759507,
+ "wbar_kar_ir_k23": 0.3566746082248572
+}

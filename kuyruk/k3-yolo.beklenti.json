@@ -1,0 +1,243 @@
+{
+  "_aciklama": "ÖN-KAYIT (rakip-kurucu, 2026-11-23; kuyruk başlamadan ÖNCE yazıldı, sonradan değiştirilmez). Kuyruk k3-yolo: dual-stream YOLOv8n orta-füzyon + RGB-only + IR-only (YOLOv11-RGBT@9cc2e208). Metrikler YÜZDE (0-100). Aşamalar: 1 duman (Colab, m3fd_duman, 2 ep, 320) · 2 ön-uçuş (sahne, 640, 20 ep, tüm kollar, dual 2 seed) · 3 KALİBRASYON (lit8020 rastgele 80/20, 300 ep — uygulama doğrulaması; geçmezse sahne tam koşumları BAŞLAMAZ) · 4 tam (sahne, 100 ep [kullanıcı kararı 2026-11-26, bütçe; literatür 300 ep], 3 kol × 3 seed). 'ozel_kurallar' çapraz-koşum tavanlarıdır (§6 kural 1); SK/beklenti_kontrol.py onları okumaz, scripts/beklenti_ozel.py uygular (defter hücre 6 + şef).",
+  "metrik": "val_map50",
+  "yon": "max",
+  "asama": {
+    "1": {
+      "aciklama": "DUMAN — kod/veri/pin yolu Colab'da çalışıyor mu (3 kol, 1 seed, 2 epoch, imgsz 320, 64/32 görüntü)",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "aralik",
+          "alt": 0.0,
+          "ust": 100.0,
+          "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde); 2 epoch'ta ~0 beklenir (yerel duman 2026-11-23: 0.00)"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 3
+        }
+      ]
+    },
+    "2": {
+      "aciklama": "ÖN-UÇUŞ — tam kod yolu (sahne, 640, batch 16, SGD, 20 epoch; kosinüs/lineer çizelge 20 epoch'a sıkışır), bütün kollar, dual 2 seed; bozulma değerlendirmesi dahil",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "yolov8_dual_onucus",
+          "alt": 15.0,
+          "ust": 80.2,
+          "kaynak": "Üst: sahne bölmesindeki en iyi bildirilen değer DAMSDet 80.2 (Guo vd. 2024 T1) — 20 epoch'luk YOLOv8n'in bunu aşması sızıntı işaretidir. Alt: tam koşum beklentisi ≈55-70 (YOLOv7-RGB 69.0/IR 60.5 aynı bölme, DAMSDet T1; zxSplit sahne bölmesinde YOLOv5 RGB 60.2/IR 57.2, EME T3); 20/300 epoch ve sıfırdan eğitim için ~%25'e gevşetildi → yalnız 'öğreniyor' kanıtı"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "yolov8_rgb_onucus",
+          "alt": 12.0,
+          "ust": 80.2,
+          "kaynak": "aynı gerekçe; tek modalite (YOLOv7-RGB 69.0, DAMSDet T1) — kısaltılmış eğitim gevşetmesi"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "yolov8_ir_onucus",
+          "alt": 10.0,
+          "ust": 80.2,
+          "kaynak": "aynı gerekçe; IR-only daha düşük (YOLOv7-IR 60.5, DAMSDet T1) — kısaltılmış eğitim gevşetmesi"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "val_tutma__paket_kaybi_p50",
+          "alt": 0.0,
+          "ust": 0.95,
+          "kaynak": "§6 tavan kuralı 2: %50 kayıpta tutma >%95 'görülmemiş kadar iyi' (FlexibleFusion çok-sınıflı FLIR en iyi %91.8, zhao_2026_flexiblefusion T3) → bozulma uygulanmıyor/sızıntı denetimi"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sure_sn",
+          "alt": 1,
+          "ust": 60,
+          "kaynak": "L4 patoloji tavanı: rakip-kurucu tahmini dual ≈25-30 s/epoch (2948 görüntü, batch 16, AMP, RAM önbellek); 60 s üstü = veri yükleyici darboğazı/AMP kapalı/yanlış GPU → kalibrasyon 300 ep + 9 × 100 ep tam koşum bütçeyi (≈9-11 L4-sa planı) ikiye katlar, kullanıcı kararı gerekir (rakip/KURULUM.md §Bütçe). [2026-11-26: yalnız metin güncellendi (300→100 ep kararı); sınır aynı]"
+        },
+        {
+          "tur": "sure_orani",
+          "referans": "yolov8_dual_onucus",
+          "en_cok": 1.3
+        },
+        {
+          "tur": "min_kosum",
+          "n": 4
+        }
+      ]
+    },
+    "3": {
+      "aciklama": "KALİBRASYON — uygulama doğrulaması: yolov8_dual rastgele 80/20 (3360/840, seed 0) bölmede, literatür protokolü (640, 300 ep, batch 16, ön-eğitimsiz). R2(b)/§4.3(a). Bu kapı geçilmezse sahne tam koşumları (aşama 4) BAŞLATILMAZ.",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "yolov8_dual_kalib",
+          "alt": 78.1,
+          "ust": 82.76,
+          "kaynak": "Ning vd. 2025 Sensors T3/6 çift-omurga YOLOv8n 79.7; Wan vd. 2025 YOLOv11-RGBT T11 orta-füzyon YOLOv8n 81.16; tolerans ±1.6 (bağımsız gruplar arası yarı-aralık, literatur-cipa §4.3) → [79.7−1.6, 81.16+1.6]. Not: liste aynı değil (Liang 8:2 yayımlanmamış) → protokol düzeyi replikasyon"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "val_tutma__paket_kaybi_p50",
+          "alt": 0.0,
+          "ust": 0.95,
+          "kaynak": "§6 tavan kuralı 2"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "epoch_sure_sn",
+          "alt": 1,
+          "ust": 70,
+          "kaynak": "L4 patoloji tavanı (3360 görüntü ≈ sahne ×1.14)"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 1
+        }
+      ]
+    },
+    "4": {
+      "aciklama": "TAM — sahne bölmesi, 100 ep (KULLANICI KARARI 2026-11-26, bütçe; literatür protokolü 300 ep — sapma rakip/KURULUM.md P1'de ve makalede beyan edilir; K4 varyantları da aynı 100 ep ile eğitilir), 3 kol × seed {0,1,2}; mekanik kurallar + gevşek makullük aralıkları (sahne bölmesinde YOLOv8 literatür değeri YOK → ana kapı SARI-gerekçeli, R2)",
+      "kurallar": [
+        {
+          "tur": "sonlu"
+        },
+        {
+          "tur": "farkli_seedler_farkli"
+        },
+        {
+          "tur": "kollar_farkli"
+        },
+        {
+          "tur": "min_kosum",
+          "n": 9
+        },
+        {
+          "tur": "aralik",
+          "varyant": "yolov8_dual",
+          "alt": 45.0,
+          "ust": 80.2,
+          "kaynak": "Üst: DAMSDet 80.2 (sahne bölmesi SOTA, Guo vd. 2024 T1). Alt: sahne/segment bölmelerinde tek-modalite YOLO 57-69 (YOLOv7-RGB 69.0/IR 60.5 DAMSDet T1; YOLOv5 RGB 60.2/IR 57.2 zxSplit EME T3); YOLOv8n daha küçük ve ön-eğitimsiz → ~7-10 puan pay; 2026-11-26: 300→100 ep (kullanıcı kararı, koşum öncesi) → ön-eğitimsiz YOLOv8n 100 epoch'ta yakınsama tamamlanmayabilir, alt sınır 5 puan gevşetildi (yalnız patoloji alt sınırı; kalibrasyon kapısı uygulama doğruluğunu 300 ep'te ayrıca sınar)"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "yolov8_rgb",
+          "alt": 40.0,
+          "ust": 80.2,
+          "kaynak": "aynı; tek modalite RGB; 2026-11-26: 300→100 ep (kullanıcı kararı, koşum öncesi) → ön-eğitimsiz YOLOv8n 100 epoch'ta yakınsama tamamlanmayabilir, alt sınır 5 puan gevşetildi (yalnız patoloji alt sınırı; kalibrasyon kapısı uygulama doğruluğunu 300 ep'te ayrıca sınar)"
+        },
+        {
+          "tur": "aralik",
+          "varyant": "yolov8_ir",
+          "alt": 35.0,
+          "ust": 80.2,
+          "kaynak": "aynı; tek modalite IR (YOLOv7-IR 60.5); 2026-11-26: 300→100 ep (kullanıcı kararı, koşum öncesi) → ön-eğitimsiz YOLOv8n 100 epoch'ta yakınsama tamamlanmayabilir, alt sınır 5 puan gevşetildi (yalnız patoloji alt sınırı; kalibrasyon kapısı uygulama doğruluğunu 300 ep'te ayrıca sınar)"
+        },
+        {
+          "tur": "ikincil_aralik",
+          "metrik": "val_tutma__paket_kaybi_p50",
+          "alt": 0.0,
+          "ust": 0.95,
+          "kaynak": "§6 tavan kuralı 2"
+        }
+      ]
+    }
+  },
+  "ozel_kurallar": [
+    {
+      "tur": "capraz_tavan",
+      "asamalar": [
+        2
+      ],
+      "varyant": "yolov8_dual_onucus",
+      "metrik": "val_map50__ir_karartma",
+      "referans": "yolov8_rgb_onucus",
+      "referans_metrik": "val_map50",
+      "en_cok": 2.0,
+      "seviye": "İHLAL",
+      "kaynak": "literatur-cipa §6 tavan kuralı 1: IR tamamen kararmışken füzyon ≤ RGB-only + 2.0 (M3FD füzyon kazancı rastgele bölmede +3…+4, Wan 2025 T11; sahne bölmesinde ≤0, DAMSDet T1)"
+    },
+    {
+      "tur": "capraz_tavan",
+      "asamalar": [
+        2
+      ],
+      "varyant": "yolov8_dual_onucus",
+      "metrik": "val_map50__rgb_karartma",
+      "referans": "yolov8_ir_onucus",
+      "referans_metrik": "val_map50",
+      "en_cok": 2.0,
+      "seviye": "İHLAL",
+      "kaynak": "§6 tavan kuralı 1 (RGB kararması ↔ IR-only)"
+    },
+    {
+      "tur": "capraz_tavan",
+      "asamalar": [
+        4
+      ],
+      "varyant": "yolov8_dual",
+      "metrik": "val_map50__ir_karartma",
+      "referans": "yolov8_rgb",
+      "referans_metrik": "val_map50",
+      "en_cok": 2.0,
+      "seviye": "İHLAL",
+      "kaynak": "§6 tavan kuralı 1"
+    },
+    {
+      "tur": "capraz_tavan",
+      "asamalar": [
+        4
+      ],
+      "varyant": "yolov8_dual",
+      "metrik": "val_map50__rgb_karartma",
+      "referans": "yolov8_ir",
+      "referans_metrik": "val_map50",
+      "en_cok": 2.0,
+      "seviye": "İHLAL",
+      "kaynak": "§6 tavan kuralı 1"
+    },
+    {
+      "tur": "metrik_aralik",
+      "asamalar": [
+        4
+      ],
+      "varyant": "yolov8_rgb",
+      "metrik": "val_tutma__ir_karartma",
+      "alt": 0.999,
+      "ust": 1.001,
+      "seviye": "İHLAL",
+      "kaynak": "mekanik: RGB-only model IR görmez → IR kararmasında temizle birebir aynı olmalı (yerel doğrulama 2026-11-23: 11.46=11.46)"
+    },
+    {
+      "tur": "metrik_aralik",
+      "asamalar": [
+        4
+      ],
+      "varyant": "yolov8_ir",
+      "metrik": "val_tutma__rgb_karartma",
+      "alt": 0.999,
+      "ust": 1.001,
+      "seviye": "İHLAL",
+      "kaynak": "mekanik: IR-only model RGB görmez"
+    }
+  ],
+  "_degisiklik_gunlugu": [
+    "2026-11-26 (rakip-kurucu; KOŞUMDAN ÖNCE — kuyruk hiç başlatılmadı, runs/ altında k3-yolo koşumu yok): KULLANICI KARARI (bütçe seçeneği a): sahne bölmesi tam koşumları (aşama 4) 300→100 epoch. Kalibrasyon (aşama 3, lit8020) 300 ep KALIR; kollar/seed'ler değişmez. Bu dosyada değişenler: _aciklama, asama.2 epoch_sure_sn gerekçe METNİ (sınır aynı: 60 s), asama.4 aciklama + aralik alt sınırları dual 50→45, rgb 45→40, ir 40→35 (gerekçe: 1/3 epoch bütçesi, sıfırdan eğitim). Üst sınırlar, aşama 1–3 sınırları ve ozel_kurallar DEĞİŞMEDİ. Önceki sürüm: 2026-11-23 ön-kaydı. Ayrıntı rakip/KURULUM.md §Protokol farkları P1."
+  ]
+}

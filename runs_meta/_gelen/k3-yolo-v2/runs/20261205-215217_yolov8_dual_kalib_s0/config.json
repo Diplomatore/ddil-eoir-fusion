@@ -1,0 +1,36 @@
+{
+  "run_id": "20261205-215217_yolov8_dual_kalib_s0",
+  "varyant": "yolov8_dual_kalib",
+  "seed": "0",
+  "etiket": "YOLOv11-RGBT yolov8n orta-füzyon kalibrasyon lit8020 resmî protokol 300ep",
+  "ebeveyn": null,
+  "hipotez": null,
+  "kuyruk": "k3-yolo-v2-devam1",
+  "asama": 3,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 30,
+    "alt_sinir": {
+      "val_map50": 2.0
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 2400
+  },
+  "komut": [
+    "python",
+    "scripts/rakip_kos.py",
+    "--rakip",
+    "yolov8_dual",
+    "--bolme",
+    "lit8020",
+    "--seed",
+    "0",
+    "--epochs",
+    "300",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261205-215217_yolov8_dual_kalib_s0"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-05T21:52:19",
+  "makine": "1708f53c6fcf"
+}

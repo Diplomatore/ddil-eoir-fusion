@@ -1,0 +1,16 @@
+{
+ "birim_gecti": 1,
+ "c5c6_sabitlenmeyen_c0_bit_esit": 1,
+ "c5c6_sabitlenen_tam_wbar": 1,
+ "c5c6_sapma_maks": 2.3379576497006838e-08,
+ "noop_bit_esit": 1,
+ "k0_yalniz_dusen_dilim_maskeli_hucre": 1,
+ "k0_maske_hizali": 1,
+ "h01_kanal_h02_ile_ayni": 1,
+ "kanca_katman_sayisi": 3,
+ "egitim_sure_sn": 0.0,
+ "param_sayisi": 4491608,
+ "param_sayisi_h01": 4362434,
+ "cihaz": "NVIDIA GeForce GTX 1650",
+ "alt_grup": {}
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "20261207-044840_yolov8_dual_md_s0",
+  "varyant": "yolov8_dual_md",
+  "seed": "0",
+  "etiket": "H01 modalite-dropout p_d=0.30 (RGB %15 / IR %15; MDTrainer.preprocess_batch) · sahne 100ep, cache=False, close_mosaic=0 · ebeveyn yolov8_dual (eşli koşum 20261206-145017_yolov8_dual_s0)",
+  "ebeveyn": "yolov8_dual",
+  "hipotez": "H01",
+  "kuyruk": "k4-h01",
+  "asama": 2,
+  "kural": {
+    "nan_kes": true,
+    "min_adim": 30,
+    "alt_sinir": {
+      "val_map50": 2.0
+    },
+    "sabit_sn": 900,
+    "ilerleme_zorunlu_sn": 2400
+  },
+  "komut": [
+    "python",
+    "scripts/rakip_kos.py",
+    "--rakip",
+    "yolov8_dual_md",
+    "--bolme",
+    "sahne",
+    "--seed",
+    "0",
+    "--epochs",
+    "100",
+    "--cache",
+    "False",
+    "--close-mosaic",
+    "0",
+    "--modalite-dropout",
+    "0.30",
+    "--run-dir",
+    "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261207-044840_yolov8_dual_md_s0"
+  ],
+  "cwd": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon",
+  "baslangic": "2026-12-07T04:48:42",
+  "makine": "779b95b8e593"
+}

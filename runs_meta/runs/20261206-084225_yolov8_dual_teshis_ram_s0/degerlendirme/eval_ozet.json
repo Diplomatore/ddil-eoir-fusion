@@ -1,0 +1,38 @@
+{
+ "rakip": "yolov8_dual",
+ "agirlik": "<DRIVE_KOK>/DDIL-eoir-guvenilirlik-fuzyon/runs/20261206-084225_yolov8_dual_teshis_ram_s0/egitim/weights/best.pt",
+ "bolum": "/content/data/m3fd/lituyum8020/test",
+ "n_goruntu": 840,
+ "imgsz": 640,
+ "bozulma_surum": "bozulma-v1 (2026-11-23)",
+ "bozulma_seed": 0,
+ "cihaz": "NVIDIA L4",
+ "param_sayisi": 4362434,
+ "fp_guven_esigi": 0.25,
+ "senaryo": {
+  "temiz": {
+   "map50": 47.53598528738542,
+   "map5095": 28.992015076352168,
+   "ap50_sinif": {
+    "People": 62.60880923327468,
+    "Car": 74.53243105937382,
+    "Bus": 56.978416448718825,
+    "Motorcycle": 28.429642597750288,
+    "Lamp": 20.726223321308055,
+    "Truck": 41.94038906388686
+   },
+   "fp": 1940,
+   "fppi": 2.3095238095238093,
+   "duyarlilik_c25": 0.623637156563454,
+   "n_tespit": 122190,
+   "dusen_modalite": {
+    "rgb": 0,
+    "ir": 0
+   }
+  }
+ },
+ "gecikme_ms": 12.136043499822335,
+ "gecikme_ucuca_ms": 19.77443700002368,
+ "gecikme_n": 100,
+ "degerlendirme_sure_sn": 57.4
+}

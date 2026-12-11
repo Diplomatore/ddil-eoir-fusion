@@ -1,0 +1,9 @@
+{
+ "adim": 2,
+ "epoch_toplam": 20,
+ "loss": 6.5412,
+ "val_map50": 2.964,
+ "val_map5095": 1.099,
+ "asama": "egitim",
+ "zaman": "2026-12-02T21:05:16"
+}

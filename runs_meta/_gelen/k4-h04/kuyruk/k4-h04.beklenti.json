@@ -1,0 +1,701 @@
+{
+ "_aciklama": "ÖN-KAYIT (uret_k4_h04_beklenti.py ile ÜRETİLDİ; hipotezler/H04.md mtime'ından SONRA, k3-cft-v2 bittikten sonra, kuyruk k4-h04 hiç başlatılmadan ÖNCE). Taban-bağımlı eşikler formülle: temiz(CFT taban s0) ve MDE_DDIL^CFT = max(1.3, 3.04·σ_DDIL(CFT taban, n=3)) (kart 'Öldürme kuralı'). Aşamalar: 1 = Colab duman (cft_ft20_md_duman, cft_ft20_duman; m3fd_duman 2 ep 320, taban s0 best.pt); 2 = ön-uçuş = s0 Kol A + Kol B (20 ep) = KARTIN s0 KAPISI; 3 = s1, s2 iki kol. KURAL AYRIMI: (1) yerleşik beklenti_kontrol (kuyruk.py aşama kapısı) yalnız SEED-BAŞI kurallar: mekanik, param, md_oran_ikisi, tutma tavanları (b)/(c) (iki kol, kart 'herhangi bir seed'), epoch patoloji tavanı, plasebo (kollar_farkli: A ve B aynı seed'de bit-bit aynıysa dropout devreye girmemiş). (2) A−B EŞLİ farklar ve kola özgü kurallar ozel_kurallar'da (scripts/beklenti_ozel.py; esli_fark/esli_oran/seed_aralik). Aşama 2 özel kuralları = s0 kapısının eşli kısmı: kuyruk.py aşamalar arasında beklenti_ozel'i çağırmadığı için her aşama-3 satırı eğitimden önce bunu koşar (varyant_kos.py --on-kapi → on_kapi.py); İHLAL ya da eksik veri → koşum BAŞLAMAZ (rc 3, 0 L4). Aşama 3 özel kuralları: tavanlar (Δ̄, 3 seed) İHLAL = kırmızı bayrak (kart: İNCELE); öldürme/TUT göstergeleri UYARI (bilgi) — TUT/ÖLDÜR/İNCELE kararı, t-testi, blok tutarlılığı deney-tahlilci'de. Kol B − CFT taban farkları tanı (referans k3-cft-v2). Defter hücre 6: --kuyruklar k4-h04,k3-cft-v2.",
+ "metrik": "val_map50_ddil_ort",
+ "yon": "max",
+ "taban": {
+  "kuyruk": "k3-cft-v2",
+  "varyant": "cft",
+  "run_id": {
+   "0": "20261207-081613_cft_s0",
+   "1": "20261207-124014_cft_s1",
+   "2": "20261207-170535_cft_s2"
+  },
+  "val_map50": {
+   "0": 41.509787,
+   "1": 43.028442,
+   "2": 40.575374
+  },
+  "val_map50_ddil_ort": {
+   "0": 20.920299,
+   "1": 21.665689,
+   "2": 21.40493
+  },
+  "sigma_DDIL": 0.378257,
+  "MDE_DDIL": {
+   "deger": 1.3,
+   "formul": "max(1.3, 3.04 · σ_DDIL) = max(1.3, 3.04 · 0.3783 = 1.1499) = 1.3000",
+   "kaynak": "hipotezler/H04.md 'Öldürme kuralı' (formül önceden sabit); σ = statistics.stdev (n−1), n=3"
+  },
+  "temiz_s0": 41.509787,
+  "gecerlilik_alt_sinir": {
+   "deger": 38.509787,
+   "formul": "temiz(CFT taban s0) − 3.0 = 41.5098 − 3.0"
+  },
+  "param_sayisi": 206225635,
+  "kaynak": "runs/{20261207-081613_cft_s0,20261207-124014_cft_s1,20261207-170535_cft_s2}/.done metrics (rc 0); üretim 2026-12-08T00:34:06"
+ },
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN (Colab L4): yeni köprü (varyant_kos.py → egit.py → rakip_kos.py --sadece-degerlendir) iki kolda çalışıyor; taban s0 best.pt bulundu, soyulmuş, anchor korundu (egit.py E2/E3 tutmazsa eğitim başlamaz); metrics.json standart şemada + H04 alanları, test_ yok; iki kol farklı (dropout devrede).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 206225635,
+     "ust": 206225635,
+     "kaynak": "hipotezler/H04.md 'Yan etkiler' (param değişmemeli, ≈206.2 M); kesin değer CFT taban metrics.json (3 seed aynı: 206225635)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ikisi",
+     "alt": 0.0,
+     "ust": 0.0,
+     "kaynak": "hipotezler/H04.md 'Değişen tek şey': iki modalite aynı görüntüde asla birlikte sıfırlanmaz (md_sayim.json)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "son_epoch",
+     "alt": 2,
+     "ust": 2,
+     "kaynak": "kuyruk satırı --epochs 2 (birincil ağırlık = son epoch)"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "ÖN-UÇUŞ = s0 Kol A + Kol B (sahne, 20 ep) = hipotezler/H04.md 's0 kapısı'. Burada seed-başı kısım (mekanik, plasebo, tutma tavanları (b)/(c), param, patoloji). Eşli kısım (Δ_s0 karartma ≥ +2.0, Δ_s0 temiz ≥ −2.0, tavanlar (a)/(d)/(e)/(f), geçerlilik temiz(B_s0) ≥ taban s0 − 3.0 ve epoch oranı ≤ 1.5, dropout oranları) ozel_kurallar asamalar [2]'de; aşama-3 satırları --on-kapi ile sınar. İHLAL → s1/s2 eğitilmez; etki koşulu → ÖLDÜR (n=1), geçerlilik → İNCELE (kart).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 206225635,
+     "ust": 206225635,
+     "kaynak": "hipotezler/H04.md 'Yan etkiler' (param değişmemeli, ≈206.2 M); kesin değer CFT taban metrics.json (3 seed aynı: 206225635)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ikisi",
+     "alt": 0.0,
+     "ust": 0.0,
+     "kaynak": "hipotezler/H04.md 'Değişen tek şey': iki modalite aynı görüntüde asla birlikte sıfırlanmaz (md_sayim.json)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "son_epoch",
+     "alt": 20,
+     "ust": 20,
+     "kaynak": "hipotezler/H04.md: 20 ep ince ayar, birincil = son epoch"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__rgb_karartma",
+     "alt": 0.0,
+     "ust": 1.0,
+     "kaynak": "hipotezler/H04.md tavan (b): herhangi bir seed'de tek karartma senaryosunun tutma oranı > 1.00 (iki kol)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__ir_karartma",
+     "alt": 0.0,
+     "ust": 1.0,
+     "kaynak": "hipotezler/H04.md tavan (b) (iki kol)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p30",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H04.md tavan (c): val_tutma__paket_kaybi_p30 > 0.95 (cipa §6 kural 2, mimariden bağımsız)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H04.md tavan (c): val_tutma__paket_kaybi_p50 > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 235.67,
+     "kaynak": "patoloji tavanı = 1.5 × CFT ön-uçuş epoch süresi 157.11 s (L4; kart bütçe satırı 157 s). Kartın eşli 1.5× kuralı ozel_kurallar'da (esli_oran)"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — s1, s2 iki kol. Son aşama (kuyruk.py bundan sonra kapı koşmaz; hücre 6 bilgi amaçlı). Burada yalnız seed-başı kurallar; Δ̄ tavanları ve öldürme göstergeleri ozel_kurallar asamalar [3] (s0+s1+s2). beklenti_kontrol yalnız bu aşamanın koşumlarını sayar → min_kosum 4 (+ aşama 2'deki s0 = 6).",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.0,
+     "ust": 100.0,
+     "kaynak": "metrik tanımı gereği mAP50 ∈ [0,100] (yüzde)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "param_sayisi",
+     "alt": 206225635,
+     "ust": 206225635,
+     "kaynak": "hipotezler/H04.md 'Yan etkiler' (param değişmemeli, ≈206.2 M); kesin değer CFT taban metrics.json (3 seed aynı: 206225635)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "md_oran_ikisi",
+     "alt": 0.0,
+     "ust": 0.0,
+     "kaynak": "hipotezler/H04.md 'Değişen tek şey': iki modalite aynı görüntüde asla birlikte sıfırlanmaz (md_sayim.json)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "son_epoch",
+     "alt": 20,
+     "ust": 20,
+     "kaynak": "hipotezler/H04.md: 20 ep"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__rgb_karartma",
+     "alt": 0.0,
+     "ust": 1.0,
+     "kaynak": "hipotezler/H04.md tavan (b): herhangi bir seed'de tek karartma senaryosunun tutma oranı > 1.00 (iki kol)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__ir_karartma",
+     "alt": 0.0,
+     "ust": 1.0,
+     "kaynak": "hipotezler/H04.md tavan (b) (iki kol)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p30",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H04.md tavan (c): val_tutma__paket_kaybi_p30 > 0.95 (cipa §6 kural 2, mimariden bağımsız)"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "val_tutma__paket_kaybi_p50",
+     "alt": 0.0,
+     "ust": 0.95,
+     "kaynak": "hipotezler/H04.md tavan (c): val_tutma__paket_kaybi_p50 > 0.95"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "epoch_sure_sn",
+     "alt": 1,
+     "ust": 235.67,
+     "kaynak": "patoloji tavanı = 1.5 × CFT ön-uçuş epoch süresi 157.11 s (L4; kart bütçe satırı 157 s). Kartın eşli 1.5× kuralı ozel_kurallar'da (esli_oran)"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 4
+    }
+   ]
+  }
+ },
+ "ozel_kurallar": [
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    1
+   ],
+   "varyant": "cft_ft20_md_duman",
+   "metrik": "md_oran_toplam",
+   "alt": 0.05,
+   "ust": 0.6,
+   "seviye": "UYARI",
+   "eksik_seviye": "UYARI",
+   "kaynak": "duman: Kol A'da sıfırlama gerçekleşti (64 görüntü × 2 ep; beklenen ≈0.30, küçük örneklem)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    1
+   ],
+   "varyant": "cft_ft20_duman",
+   "metrik": "md_oran_toplam",
+   "alt": 0.0,
+   "ust": 0.0,
+   "seviye": "İHLAL",
+   "eksik_seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md: Kol B p_d = 0"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50_karartma_ort",
+   "seedler": [
+    "0"
+   ],
+   "alt": 2.0,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md s0 kapısı ETKİ: Δ_s0(karartma ort.) ≥ +2.0 → tutmazsa DUR, ÖLDÜR (n=1)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50",
+   "seedler": [
+    "0"
+   ],
+   "alt": -2.0,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md s0 kapısı ETKİ: Δ_s0(temiz) ≥ −2.0"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50_ddil_ort",
+   "seedler": [
+    "0"
+   ],
+   "ust": 15.0,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md tavan (d): Δ(DDIL) > +15 (n=1'de s0-eşli; kart 's0 kapısı: tavan bayrağı yok')"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50",
+   "seedler": [
+    "0"
+   ],
+   "ust": 3.0,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md tavan (e): Δ(temiz) > +3 (s0-eşli)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50_karartma_ort",
+   "seedler": [
+    "0"
+   ],
+   "ust": 20.0,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md tavan (f): Δ(karartma ort.) > +20 (s0-eşli)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "metrik": "val_tutma_karartma_ort",
+   "seedler": [
+    "0"
+   ],
+   "alt": 0.0,
+   "ust": 0.92,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md tavan (a): Kol A karartma ort./temiz > 0.92 (FlexibleFusion 0.87; GF 0.88)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20",
+   "metrik": "val_map50",
+   "seedler": [
+    "0"
+   ],
+   "alt": 38.509787,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md s0 GEÇERLİLİK: temiz(B_s0) ≥ temiz(CFT taban s0) − 3.0 = 41.5098 − 3.0 (taban 20261207-081613_cft_s0) → tutmazsa DUR, İNCELE (H04b otomatik açılmaz)"
+  },
+  {
+   "tur": "esli_oran",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "epoch_sure_sn",
+   "seedler": [
+    "0"
+   ],
+   "ust": 1.5,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md s0 GEÇERLİLİK: epoch_sure_sn(A_s0) ≤ 1.5 × B_s0"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "metrik": "md_oran_rgb",
+   "seedler": [
+    "0"
+   ],
+   "alt": 0.14,
+   "ust": 0.16,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md 'Değişen tek şey': RGB %15 (2948 × 20 = 58.960 örnek, binom σ ≈ 0.0015 → ±0.01 ≈ 6.8σ)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20_md",
+   "metrik": "md_oran_ir",
+   "seedler": [
+    "0"
+   ],
+   "alt": 0.14,
+   "ust": 0.16,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md 'Değişen tek şey': IR %15"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    2
+   ],
+   "varyant": "cft_ft20",
+   "metrik": "md_oran_toplam",
+   "seedler": [
+    "0"
+   ],
+   "alt": 0.0,
+   "ust": 0.0,
+   "seviye": "İHLAL",
+   "eksik_seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md: Kol B p_d = 0 (aynı betik)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50_ddil_ort",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "ust": 15.0,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md tavan (d): Δ̄(A−B, DDIL) > +15"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "ust": 3.0,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md tavan (e): Δ̄(A−B, temiz) > +3 — tek seed farkı tetiklemez (tur-1 dersi)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50_karartma_ort",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "ust": 20.0,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md tavan (f): Δ̄(A−B, karartma ort.) > +20"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "metrik": "val_tutma_karartma_ort",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": 0.0,
+   "ust": 0.92,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md tavan (a): HERHANGİ bir seed'de Kol A karartma ort./temiz > 0.92"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "metrik": "md_oran_rgb",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": 0.14,
+   "ust": 0.16,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md 'Değişen tek şey' (her seed)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "metrik": "md_oran_ir",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": 0.14,
+   "ust": 0.16,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md 'Değişen tek şey' (her seed)"
+  },
+  {
+   "tur": "seed_aralik",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20",
+   "metrik": "md_oran_toplam",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": 0.0,
+   "ust": 0.0,
+   "seviye": "İHLAL",
+   "kaynak": "hipotezler/H04.md: Kol B p_d = 0 (her seed)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50_karartma_ort",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": 3.0,
+   "seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md ÖLDÜR (i): Δ̄(karartma ort.) < +3.0"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50_ddil_ort",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": 1.3,
+   "seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md ÖLDÜR (ii) / TUT: Δ̄(DDIL) < MDE_DDIL^CFT = 1.3000 (formül taban.MDE_DDIL)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": -1.0,
+   "seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md ÖLDÜR (iii): Δ̄(temiz) < −1.0 (temiz koruma)"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "val_map50_bozulma_ort",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": 0.0,
+   "seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md TUT koşulu: Δ̄(mPC) ≥ 0"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20",
+   "referans": "cft",
+   "metrik": "val_map50",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": -3.0,
+   "seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md TUT koşulu 'Kol B geçerli': Δ̄(temiz, B − CFT taban) ≥ −3.0 (değilse İNCELE dalı); referans k3-cft-v2"
+  },
+  {
+   "tur": "esli_fark",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20",
+   "referans": "cft",
+   "metrik": "val_map50_ddil_ort",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": -3.0,
+   "ust": 3.0,
+   "seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md ince ayar tanısı: |Δ̄(DDIL, B − taban)| > 3 → 'ince ayar kendi başına dayanıklılığı değiştiriyor' notu (karar vermez)"
+  },
+  {
+   "tur": "esli_oran",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "epoch_sure_sn",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "ust": 1.25,
+   "seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md 'Yan etkiler': epoch_sure_sn > 1.25 × B ise uyarı"
+  },
+  {
+   "tur": "esli_oran",
+   "asamalar": [
+    3
+   ],
+   "varyant": "cft_ft20_md",
+   "referans": "cft_ft20",
+   "metrik": "gecikme_ms",
+   "seedler": [
+    "0",
+    "1",
+    "2"
+   ],
+   "alt": 0.8,
+   "ust": 1.25,
+   "seviye": "UYARI",
+   "kaynak": "hipotezler/H04.md 'Yan etkiler': gecikme_ms değişmemeli (aynı mimari; ölçüm gürültüsü payı ±%25)"
+  }
+ ],
+ "_degisiklik_gunlugu": [
+  "2026-12-08 00:34 uret_k4_h04_beklenti.py: ilk üretim (taban k3-cft-v2: s0=20261207-081613_cft_s0, s1=20261207-124014_cft_s1, s2=20261207-170535_cft_s2; σ_DDIL=0.3783, MDE=1.3000, temiz_s0=41.5098)."
+ ]
+}
