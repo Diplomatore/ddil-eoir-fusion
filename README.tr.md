@@ -2,73 +2,104 @@
 
 [English](README.md) | **Türkçe**
 
-Bu depo, aşağıdaki çalışmanın kodunu, ön-kayıtlı hipotez kartlarını, koşum kuyruklarını, koşum meta
-verilerini ve dondurulmuş sonuç dosyalarını içerir. Veri, model ağırlıkları ve rakiplerin kodu depoda **yoktur**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero_dark.svg">
+  <img alt="Sol: ModDrop, YOLOv8n ve CFT'de dört test kümesinde DDIL kayıp ortalamasını tabana göre artırıyor (segment-ayrık +9,0/+8,3, tam test +13,3/+11,4, LLVIP +10,0/+28,4, FLIR +12,5/+13,8 mAP50). Sağ: sıfır dolguda ModDrop geç füzyonun (−3,5) ve BlockDrop'un (−11,5) gerisinde; gerçekçi gizlemede geç füzyonu geçiyor (+4,7), BlockDrop'la eşit." src="assets/hero_light.svg">
+</picture>
+
+## Temel bulgular
+1. **Eğitimde bir kamerayı rastgele kapatmak (ModDrop), füzyon dedektörünü bağlantı kaybına dayanıklı kılar.**
+   İki mimaride (YOLOv8n orta füzyon ve CFT), kilitli M3FD test kümesinde ve eğitimde hiç görülmemiş iki veri
+   setinde (LLVIP, FLIR) işe yarar. Ek parametre ve ek gecikme yoktur.
+2. **Kaybolan görüntü bölgelerini siyah pikselle doldurmak yanlış sıralama verir.** Sıfır dolguda eğitimsiz geç füzyon
+   ve blok bırakma artırımı ModDrop'tan iyi görünür. Gerçekçi gizlemede (zamansal kopya, gerçek H.264 kod çözücü)
+   ModDrop önde ya da eşittir. Hata val ve testte ayrı ayrı görüldü.
+3. **Kısmi kayıptaki ModDrop kazancının yaklaşık %58'i gerçek kodekte korunur.** DDIL dayanıklılığı sıfır dolguyla
+   değil, gerçekçi gizlemeyle ölçülmeli.
 
 > `<MAKALE_KÜNYESİ — yazarlar, başlık, dergi, yıl, DOI (kabul sonrası doldurulacak)>`
 
-## Özet
-RGB ve termal (IR) kamerayı birleştiren füzyon dedektörleri genellikle eksiksiz kare çiftleriyle eğitilip
-ölçülür. DDIL (engellenmiş, bozulmuş, kesintili, sınırlı) bağlantılarda ise bir akış tamamen kaybolabilir ya
-da eksik dilimlerle gelebilir. Bu çalışma iki soruyu sorar: füzyon dedektörü böyle bağlantılar için nasıl
-eğitilmeli ve ölçülürken kayıp nasıl canlandırılmalı?
+## Sonuçlar
 
-- **Bulgu 1: modalite bırakma işe yarıyor.** Eğitimde bir kamerayı rastgele kapatmak (ModDrop), iki mimaride
-  (çift akış YOLOv8n orta füzyon ve CFT) DDIL kayıp ortalamasını tabana göre artırır: segment-ayrık M3FD test
-  alt kümesinde **+9,0 / +8,3 mAP50** (tam test +13,3 / +11,4; Holm düzeltmeli p = ,0009 / ,0024). Kazanç iki
-  veri-dışı kümede (LLVIP, FLIR) 4/4 karşılaştırmada korunur, gerçek H.264 dilim kaybında yaklaşık %58'i kalır.
-  Parametre ve gecikme değişmez.
-- **Bulgu 2: sıfır dolgu yanıltıyor.** Kaybolan bölgeler siyah (sıfır) piksellerle doldurulduğunda eğitimsiz
-  geç füzyon önde, blok bırakma artırımı ise en iyi görünür. Gerçekçi gizlemede (zamansal kopya, gerçek kod
-  çözücü) sıralama tersine döner: ModDrop geç füzyonu geçer ya da eşitler. Sıralama hatası val ve testte ayrı
-  ayrı tekrarlandı.
+**ModDrop − taban, DDIL kayıp ortalaması (Δ mAP50, 3 seed ortalaması, 3/3 seed pozitif)**
 
-Kapsam: katkı yeni bir mimari değil; doğrulanmış bir eğitim reçetesi ve bir değerlendirme protokolüdür.
-Sınırlılıklar: tek kodek ayarı (QP 23, FFmpeg gizleme), n = 3 seed, sentetik paket kaybı, M3FD segment
-örtüşmesi ve CFT replikasyon açığı (bkz. `sonuclar/karar.md`).
+| Mimari | M3FD test, segment-ayrık (456 kare) | M3FD test, tam (831) | LLVIP | FLIR |
+|---|---|---|---|---|
+| YOLOv8n orta füzyon | **+9,01** (p ,0012) | +13,34 (Holm p ,0009) | +9,96 (Holm p ,027) | +12,49 (Holm p ,001) |
+| CFT | **+8,34** (p ,0043) | +11,38 (Holm p ,0024) | +28,35 (Holm p ,001) | +13,84 (Holm p ,0008) |
 
-## Deney protokolü
-- **Önce tekrarla, sonra geç.** Tabanlar, varyantlardan önce literatür değerlerine karşı tekrarlandı
-  (`sonuclar/replikasyon.md`, `rakip/TESHIS-kalib-2026-12-06.md`).
-- **Ön-kayıt.** Her müdahale koşumdan önce hipotez kartı olarak yazıldı (`hipotezler/H*.md`): değişen tek
-  etken, mekanizma, beklenen yön ve büyüklük, öldürme kuralı. Reddedilen hipotezler de saklanır.
-- **Kilitli test.** Tüm seçim yalnız val üzerinde yapıldı. Test kümesi K5'te açık bir kilitle bir kez açıldı
-  (`DDIL_TEST_KILIDI=ACIK`; sonuçlar `runs_meta/**/test_kilitli.json`).
-- **Seed ve istatistik.** ≥3 seed, seed-eşli karşılaştırma, blok-bootstrap güven aralıkları, ön-kayıtlı aile
-  için Holm düzeltmesi (`sonuclar/tahlil-K5.md`, `sonuclar/analiz/k5_tahlil.json`).
-- **Kademeli koşum.** Her kuyruk duman → ön-uçuş → tam sırasıyla koştu; koşumdan önce yazılan beklenti dosyası
-  her aşamadan sonra otomatik denetlendi (`kuyruk/*.beklenti.json`, `tools/beklenti_kontrol.py`).
+Segment-ayrık = eğitimle kayıt segmenti paylaşmayan test kareleri (ön-kayıtlı birincil alt küme; seed-eşli t testi).
+Holm p: ön-kayıtlı T1 (M3FD) ve T2 (LLVIP/FLIR) aileleri.
+
+**Paket kaybı: dolgu her karşılaştırmayı nasıl değiştiriyor (M3FD tam test, Δ mAP50)**
+
+| Dolgu | ModDrop − taban | ModDrop − geç füzyon | BlockDrop − ModDrop |
+|---|---|---|---|
+| sıfır (siyah) | +7,94 | −3,47 | **+11,53** |
+| gri | +6,44 | −1,06 | −0,15 |
+| önceki satır | +4,09 | +0,28 | −0,03 |
+| zamansal kopya | +3,13 | **+4,71** | — |
+| gerçek H.264 kodek | +4,63 | — | −1,39 (1 seed) |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ladder_dark.svg">
+  <img alt="Dolguya göre paket kaybı mAP50: ModDrop sıfır dolguda 4 model içinde 3., önceki satır ve zamansal kopyada 1.; gerçek H.264 kodekte ModDrop 42,2, BlockDrop 40,6 (1 seed), taban 37,6." src="assets/ladder_light.svg">
+</picture>
+
+Geç füzyon sütunu ortak tahmin hattından (blok-bootstrap), kodek satırı ayrı bir koşumdan gelir (H.264 QP 23, FFmpeg
+gizleme). Tam tablolar: `sonuclar/tahlil-K5.md`; çizilen her sayı ve JSON anahtarı: `assets/data/figure_values.csv`.
+
+## Hat
+
+```mermaid
+flowchart LR
+  A["RGB + termal<br/>kare çifti"] --> B{"DDIL kaybı"}
+  B -->|"tam kamera"| C["karartma<br/>(RGB ya da IR)"]
+  B -->|"paket / dilim"| D["kayıp dilimler<br/>%30 · %50"]
+  D --> E["dolgu<br/>sıfır · gri · önceki satır ·<br/>zamansal kopya · gerçek H.264"]
+  C --> F["füzyon dedektörü<br/>YOLOv8n / CFT<br/>± ModDrop"]
+  E --> F
+  F --> G["mAP50"]
+```
+
+## Protokol
+- **Önce tekrarla.** Tabanlar, varyantlardan önce literatür değerlerine karşı tekrarlandı (`sonuclar/replikasyon.md`).
+- **Ön-kayıt.** Her müdahale, koşumdan önce tek değişen etkeni, beklenen etkisi ve öldürme kuralıyla kart olarak yazıldı
+  (`hipotezler/H*.md`); reddedilen kartlar saklanır.
+- **Kilitli test.** Seçim yalnız val'de; test kümesi K5'te bir kez açıldı (`runs_meta/**/test_kilitli.json`).
+- **İstatistik.** 3 seed, seed-eşli testler, blok-bootstrap güven aralıkları, Holm düzeltmesi (`sonuclar/analiz/k5_tahlil.json`).
+- **Kademeli koşum.** duman → ön-uçuş → tam; her aşama beklenti dosyasına karşı denetlendi (`kuyruk/*.beklenti.json`).
+
+Sınırlılıklar: tek kodek ayarı, n = 3 seed, sentetik paket kaybı, M3FD segment örtüşmesi, CFT replikasyon açığı
+(`sonuclar/karar.md`).
 
 ## Depo yapısı
 | Yol | İçerik |
 |---|---|
-| `scripts/` | veri hazırlama, DDIL/bozulma üreteci (`bozulma.py`, `BOZULMA.md`), rakip köprüleri, değerlendirici, K5 analizi |
-| `varyantlar/` | varyantlar (her hipoteze bir klasör); rakip kodu hiç düzenlenmez |
-| `hipotezler/` | ön-kayıtlı hipotez kartları H01–H16, budama ve öncelik notları |
-| `kuyruk/` | koşum kuyrukları (`*.jsonl`) ve beklenti dosyaları (`*.beklenti.json`) |
-| `runs_meta/` | koşum başına meta veri (metrics.json, damgalar, ayarlar); tahminler ve ağırlıklar hariç |
-| `sonuclar/` | sıralama tabloları, tur tahlilleri, K5 kararı (`karar.md`), figürlerin kaynak verisi |
-| `colab/` | NVIDIA L4 üzerinde kullanılan Colab defterleri ve paket hazırlayıcı |
-| `rakip/` | rakip kurulum notları, uyumluluk yamaları (`YAMALAR.md`), indirme betiği (`getir.sh`) |
-| `data/` | veri manifesti, bölmeler, bütünlük/sızıntı raporları (görüntü yok) |
-| `env/` | sürümü sabitlenmiş ortamlar (`requirements*.lock`, ölçülen donanım) |
-| `tools/` | kalp atışlı koşum sarmalayıcı, kuyruk çalıştırıcı, beklenti denetleyici, sıralama tablosu, replikasyon kapısı |
-| `gunluk/`, `notlar/`, `orkestrasyon_durumu.md` | deney günlüğü, literatür çıpası, kronolojik çalışma günlüğü |
+| `scripts/` | veri hazırlama, DDIL/bozulma üreteci (`bozulma.py`), rakip köprüleri, değerlendirici, K5 analizi |
+| `varyantlar/` | her hipoteze bir klasör; rakip kodu hiç düzenlenmez |
+| `hipotezler/` | ön-kayıtlı hipotez kartları H01–H16 |
+| `kuyruk/` | koşum kuyrukları (`*.jsonl`) ve beklenti dosyaları |
+| `runs_meta/` | koşum başına meta veri (metrikler, damgalar, ayarlar); tahmin ve ağırlık yok |
+| `sonuclar/` | sıralama tabloları, tahliller, K5 kararı (`karar.md`) |
+| `assets/` | README figürleri ve üreticisi (`assets/scripts/make_figures.py`) |
+| `colab/`, `env/`, `tools/` | L4 defterleri, sabitlenmiş ortamlar, koşum sarmalayıcı / kuyruk / denetleyiciler |
+| `rakip/`, `data/` | rakip kurulumu ve yamalar; veri manifesti, bölmeler, sızıntı raporları (görüntü yok) |
+| `gunluk/`, `notlar/` | deney günlüğü ve notlar |
 
 ## Yeniden üretim
-1. Ortam: `env/KURULUM.md` (Python 3.11, torch 2.5.1+cu121; Colab L4 kilit dosyaları `env/` altında).
-2. Rakipler: `bash rakip/getir.sh`, ardından ağırlıklar `rakip/KURULUM.md`'deki gibi.
-3. Veri: M3FD, LLVIP ve FLIR-aligned resmî kaynaklarından indirilip `scripts/veri_hazirla.py` ve
-   `scripts/ood_hazirla.py` ile hazırlanır; `data/data_manifest.md` ile karşılaştırılır.
-4. Koşumlar: `kuyruk/` altındaki kuyruklar `python tools/kuyruk.py kos <kuyruk> --kademeli` ile çalıştırılır.
+1. Ortam: `env/KURULUM.md` (Python 3.11, torch 2.5.1+cu121).
+2. Rakipler: `bash rakip/getir.sh`, ağırlıklar `rakip/KURULUM.md`'deki gibi.
+3. Veri: M3FD, LLVIP, FLIR-aligned resmî kaynaklarından indirilir; `scripts/veri_hazirla.py`, `scripts/ood_hazirla.py`
+   ile hazırlanır; `data/data_manifest.md` ile karşılaştırılır.
+4. Koşumlar: `python tools/kuyruk.py kos <kuyruk> --kademeli`.
+5. Figürler: `python assets/scripts/make_figures.py` (matplotlib; yalnız `sonuclar/analiz/k5_tahlil.json` okunur).
 
 ## Veri ve lisanslar
-Veri setleri yeniden dağıtılmaz. M3FD: açık veri lisansı beyanı yok (atıf: Liu vd., CVPR 2022). LLVIP: ticari
-olmayan akademik kullanım, atıf zorunlu. FLIR-aligned: kendi koşulları geçerli. DAMSDet bölme listeleri:
-Apache-2.0. Rakip kodu: CFT ve YOLOv11-RGBT (AGPL-3.0), DAMSDet (Apache-2.0); sabit commit'lerde indirilir.
-
-Kişisel mutlak yollar `<WS>` (depo kökü) ve `<DRIVE_KOK>` gibi yer tutucularla değiştirildi; değişen dosyalar
-ve önceki/sonraki SHA-256 değerleri `HIJYEN_DEGISIKLIKLERI.json`'da listelidir. Hiçbir sayı değiştirilmedi.
+Veri setleri yeniden dağıtılmaz ve burada veri seti görüntüsü gösterilmez. M3FD: açık veri lisansı beyanı yok (atıf: Liu
+vd., CVPR 2022). LLVIP: ticari olmayan akademik kullanım, atıf zorunlu. FLIR-aligned: kendi koşulları. DAMSDet bölme
+listeleri: Apache-2.0. Rakip kodu: CFT ve YOLOv11-RGBT (AGPL-3.0), DAMSDet (Apache-2.0); sabit commit'lerde indirilir.
+Kişisel yollar yer tutucularla değiştirildi (`<WS>`, `<DRIVE_KOK>`); bkz. `HIJYEN_DEGISIKLIKLERI.json`. Hiçbir sayı değiştirilmedi.
 
 ## İletişim
 Kürşat Küçükay (sorumlu yazar), OSTİM Teknik Üniversitesi.

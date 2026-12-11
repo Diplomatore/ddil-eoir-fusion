@@ -1,0 +1,33 @@
+# derived by assets/scripts/make_figures.py; source = file:key/path
+figure,source,value
+hero_a,sonuclar/analiz/k5_tahlil.json:fark/h01-dual/seg456/ddil/ort,9.0097
+hero_a,sonuclar/analiz/k5_tahlil.json:fark/kolA-kolB/seg456/ddil/ort,8.3357
+hero_a,sonuclar/analiz/k5_tahlil.json:fark/h01-dual/tam/ddil/ort,13.3392
+hero_a,sonuclar/analiz/k5_tahlil.json:fark/kolA-kolB/tam/ddil/ort,11.3847
+hero_a,sonuclar/analiz/k5_tahlil.json:fark/llvip:h01-dual/ddil/ort,9.9561
+hero_a,sonuclar/analiz/k5_tahlil.json:fark/llvip:kolA-kolB/ddil/ort,28.3504
+hero_a,sonuclar/analiz/k5_tahlil.json:fark/flir:h01-dual/ddil/ort,12.4943
+hero_a,sonuclar/analiz/k5_tahlil.json:fark/flir:kolA-kolB/ddil/ort,13.8431
+hero_b,sonuclar/analiz/k5_tahlil.json:bootstrap/H01-GF paket sifir/preds_nokta,-3.4652
+hero_b,sonuclar/analiz/k5_tahlil.json:bootstrap/H01-GF paket zaman/preds_nokta,4.7111
+hero_b (sign flipped),sonuclar/analiz/k5_tahlil.json:fark/h05-h01/tam/paket/ort,11.5273
+hero_b (sign flipped),sonuclar/analiz/k5_tahlil.json:fark/h05-h01/tam/paket_gri/ort,-0.1464
+hero_b (sign flipped),sonuclar/analiz/k5_tahlil.json:fark/h05-h01/tam/paket_satir/ort,-0.0326
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/h01/paket/ort,31.9406
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/h01/paket_gri/ort,36.8134
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/h01/paket_satir/ort,38.5600
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/h01/paket_zaman/ort,43.0647
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/gf/paket/ort,35.4058
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/gf/paket_gri/ort,37.8746
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/gf/paket_satir/ort,38.2831
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/gf/paket_zaman/ort,38.3537
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/dual/paket/ort,24.1095
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/dual/paket_gri/ort,30.4079
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/dual/paket_satir/ort,34.4878
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/dual/paket_zaman/ort,39.9204
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/h05/paket/ort,43.7086
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/h05/paket_gri/ort,36.6333
+ladder,sonuclar/analiz/k5_tahlil.json:gf_test/h05/paket_satir/ort,38.4999
+ladder (codec),sonuclar/analiz/k5_tahlil.json:kodek/h01/paket_U/ort,42.2270
+ladder (codec),sonuclar/analiz/k5_tahlil.json:kodek/dual/paket_U/ort,37.5949
+ladder (codec),sonuclar/analiz/k5_tahlil.json:kodek/h05/paket_U/ort,40.5694
