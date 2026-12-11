@@ -8,14 +8,19 @@
 </picture>
 
 ## Temel bulgular
-1. **Eğitimde bir kamerayı rastgele kapatmak (ModDrop), füzyon dedektörünü bağlantı kaybına dayanıklı kılar.**
-   İki mimaride (YOLOv8n orta füzyon ve CFT), kilitli M3FD test kümesinde ve eğitimde hiç görülmemiş iki veri
-   setinde (LLVIP, FLIR) işe yarar. Ek parametre ve ek gecikme yoktur.
-2. **Kaybolan görüntü bölgelerini siyah pikselle doldurmak yanlış sıralama verir.** Sıfır dolguda eğitimsiz geç füzyon
-   ve blok bırakma artırımı ModDrop'tan iyi görünür. Gerçekçi gizlemede (zamansal kopya, gerçek H.264 kod çözücü)
-   ModDrop önde ya da eşittir. Hata val ve testte ayrı ayrı görüldü.
-3. **Kısmi kayıptaki ModDrop kazancının yaklaşık %58'i gerçek kodekte korunur.** DDIL dayanıklılığı sıfır dolguyla
-   değil, gerçekçi gizlemeyle ölçülmeli.
+1. **Eğitimde kameralardan birini rastgele kapatmak, dedektörü bağlantı kopmalarına karşı belirgin biçimde
+   dayanıklı kılıyor.** Bu yönteme ModDrop deniyor: eğitim sırasında iki kameradan biri ara ara karartılır, ağ da
+   bir kamera gerçekten gittiğinde işini sürdürmeyi öğrenir. Denediğimiz iki dedektörde de (küçük YOLOv8n ve daha
+   büyük CFT) işe yaradı; hem ayrılmış M3FD test kümesinde hem de modellerin hiç görmediği iki veri setinde (LLVIP,
+   FLIR). Model büyümüyor, yavaşlamıyor.
+2. **Kaybı nasıl canlandırdığınız, hangi yöntemin iyi görüneceğini belirliyor.** Dayanıklılık testlerinin çoğu
+   görüntünün kaybolan kısımlarını siyahla doldurur. Bu durumda basit bir geç füzyon ve blokları maskeleyen bir
+   artırım (BlockDrop) ModDrop'u geçiyor gibi görünür. Aynı boşluklar gerçek bir alıcının yapacağı gibi, komşu
+   kareden kopyalanarak ya da gerçek bir H.264 akışı çözülerek doldurulduğunda tablo tersine döner: ModDrop önde ya da
+   başa baş. Bunu önce doğrulama kümesinde, sonra test kümesinde ayrı ayrı gördük.
+3. **Kazanç gerçek bir kod çözücüden de sağ çıkıyor.** Kısmi kayıpta ModDrop'un üstünlüğünün yaklaşık %58'i, kareler
+   gerçek bir H.264 kod çözücüden geçtiğinde de korunuyor. Çıkarımımız şu: bağlantı kaybına dayanıklılığı siyah
+   şeritlerle değil, gerçekçi gizlemeyle sınayın.
 
 > `<MAKALE_KÜNYESİ — yazarlar, başlık, dergi, yıl, DOI (kabul sonrası doldurulacak)>`
 

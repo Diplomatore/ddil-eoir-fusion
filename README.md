@@ -8,14 +8,17 @@
 </picture>
 
 ## Key findings
-1. **Switching off one camera at random during training (ModDrop) makes the fusion detector robust to link loss.**
-   It works in two architectures (YOLOv8n mid-fusion and CFT), on the locked M3FD test set and on two datasets never
-   seen in training (LLVIP, FLIR). No extra parameters, no extra latency.
-2. **Filling lost image regions with black pixels gives the wrong ranking.** Under zero fill, a training-free late
-   fusion and a block-dropout augmentation look better than ModDrop. With realistic concealment (temporal copy, a
-   real H.264 decoder) ModDrop leads or ties. The error appeared separately on validation and test.
-3. **About 58 % of the ModDrop gain under partial loss survives a real codec.** Evaluate DDIL robustness with
-   realistic concealment, not with zero fill.
+1. **Training with one camera randomly switched off makes the detector much harder to break.** We call this ModDrop:
+   during training, one of the two cameras is blanked now and then, so the network learns to keep working when a camera
+   really drops out. It helped both detectors we tried (the small YOLOv8n and the larger CFT), on the held-out M3FD test
+   set and on two datasets the models never saw (LLVIP, FLIR). The model stays the same size and runs just as fast.
+2. **How you simulate the loss decides which method looks best.** Most robustness tests fill the missing parts of an
+   image with black. In that setting, a simple late-fusion baseline and a block-masking augmentation (BlockDrop) both
+   seem to beat ModDrop. Fill the same gaps the way a real receiver would, by copying from a neighbouring frame or by
+   decoding an actual H.264 stream, and the picture flips: ModDrop comes out ahead or level. We saw this first on the
+   validation set and then again on the test set.
+3. **The gain survives a real codec.** Roughly 58 % of ModDrop's advantage under partial loss remains when the frames go
+   through a real H.264 decoder. Our takeaway: test link-loss robustness with realistic concealment, not with black stripes.
 
 > `<PAPER_CITATION — authors, title, journal, year, DOI (to be filled after acceptance)>`
 
